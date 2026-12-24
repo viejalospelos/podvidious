@@ -1,0 +1,23 @@
+import 'package:podtube/app/core/either/either.dart';
+import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/models/audio_quality.dart';
+import 'package:podtube/app/application/models/download_task.dart';
+import 'package:podtube/app/application/models/engine_versions.dart';
+
+abstract class DownloadEngine {
+  /// Cambios de cada descarga. Al suscribirse llega el estado actual.
+  Stream<DownloadTask> get tasks;
+
+  /// Encola una descarga y devuelve el id de su tarea.
+  Future<Either<Failure, int>> enqueue(String url, AudioQuality quality);
+
+  Future<String> audioDirectory();
+
+  Future<Either<Failure, EngineVersions>> versions();
+
+  /// Descarga la última versión de yt-dlp. Devuelve si había una nueva y cuál.
+  Future<Either<Failure, ({bool updated, String version})>> update();
+
+  /// Reinicia la app para cargar la versión descargada.
+  Future<void> restart();
+}
