@@ -1,0 +1,28 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:podtube/app/providers.dart';
+import 'package:podtube/app/application/models/app_settings.dart';
+import 'package:podtube/app/application/models/audio_quality.dart';
+import 'package:podtube/app/application/models/audio_variant.dart';
+
+final settingsControllerProvider =
+    NotifierProvider<SettingsController, AppSettings>(SettingsController.new);
+
+/// Ajustes guardados. Cada cambio se persiste.
+class SettingsController extends Notifier<AppSettings> {
+  @override
+  AppSettings build() => ref.watch(initialSettingsProvider);
+
+  Future<void> setInstanceUrl(String url) =>
+      _save(state.copyWith(instanceUrl: url));
+
+  Future<void> setQuality(AudioQuality quality) =>
+      _save(state.copyWith(quality: quality));
+
+  Future<void> setVariant(AudioVariant variant) =>
+      _save(state.copyWith(variant: variant));
+
+  Future<void> _save(AppSettings settings) {
+    state = settings;
+    return ref.read(settingsRepositoryProvider).save(settings);
+  }
+}

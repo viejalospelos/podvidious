@@ -3,16 +3,29 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/my_app.dart';
 import 'package:podtube/app/providers.dart';
+import 'package:podtube/app/application/models/app_settings.dart';
 
 import 'fakes.dart';
 
-Future<void> pumpApp(WidgetTester tester, {required bool hasSession}) async {
+Future<void> pumpApp(
+  WidgetTester tester, {
+  bool hasSession = false,
+  String? instanceUrl = 'http://casa:3000',
+  FakeInstanceRepository? instance,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         audioHandlerProvider.overrideWithValue(FakeAudioHandler()),
         downloadEngineProvider.overrideWithValue(FakeDownloadEngine()),
         hasSessionProvider.overrideWithValue(hasSession),
+        initialSettingsProvider.overrideWithValue(
+          AppSettings(instanceUrl: instanceUrl),
+        ),
+        settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
+        instanceRepositoryProvider.overrideWithValue(
+          instance ?? FakeInstanceRepository(),
+        ),
       ],
       child: const MyApp(),
     ),
@@ -64,5 +77,35 @@ void main() {
 
     expect(find.widgetWithText(AppBar, 'Configuración'), findsOneWidget);
     expect(find.textContaining('yt-dlp 2026.1.1'), findsOneWidget);
+  });
+
+  testWidgets('primer arranque: pide la instancia y entra al conectar', (
+    tester,
+  ) async {
+    final instance = FakeInstanceRepository();
+    await pumpApp(tester, instanceUrl: null, instance: instance);
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await tester.enterText(find.byType(TextField), '192.168.1.10:3000/');
+    await tester.tap(find.text('Probar y guardar'));
+    await tester.pumpAndSettle();
+
+    expect(instance.checked, ['http://192.168.1.10:3000']);
+    expect(find.widgetWithText(AppBar, 'Populares'), findsOneWidget);
+  });
+
+  testWidgets('si la instancia falla, se queda y lo explica', (tester) async {
+    await pumpApp(
+      tester,
+      instanceUrl: null,
+      instance: FakeInstanceRepository(error: 'Sin conexión'),
+    );
+
+    await tester.enterText(find.byType(TextField), 'casa:3000');
+    await tester.tap(find.text('Probar y guardar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sin conexión'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 }

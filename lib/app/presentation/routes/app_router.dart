@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:podtube/app/providers.dart';
+import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
 import 'package:podtube/app/presentation/modules/channels/views/channels_view.dart';
 import 'package:podtube/app/presentation/modules/feed/views/feed_view.dart';
 import 'package:podtube/app/presentation/modules/playlists/views/playlists_view.dart';
@@ -9,8 +10,11 @@ import 'package:podtube/app/presentation/modules/popular/views/popular_view.dart
 import 'package:podtube/app/presentation/modules/queue/views/queue_view.dart';
 import 'package:podtube/app/presentation/modules/search/views/search_view.dart';
 import 'package:podtube/app/presentation/modules/settings/views/settings_view.dart';
+import 'package:podtube/app/presentation/modules/setup/views/setup_view.dart';
 import 'package:podtube/app/presentation/modules/shell/views/shell_view.dart';
 import 'package:podtube/app/presentation/routes/app_tab.dart';
+
+const setupPath = '/setup';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   // El router vuelve a evaluar `redirect` cuando se abre o cierra la sesión.
@@ -24,6 +28,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: visibleTabs().first.path,
     refreshListenable: refresh,
     redirect: (context, state) {
+      // Primer arranque: sin instancia no hay nada que enseñar.
+      if (ref.read(settingsControllerProvider).instanceUrl == null) {
+        return setupPath;
+      }
+      if (state.uri.path == '/') return visibleTabs().first.path;
+
       final segment = state.uri.pathSegments.firstOrNull;
       final tab = AppTab.values.where((t) => t.name == segment).firstOrNull;
       if (tab != null && !visibleTabs().contains(tab)) {
@@ -32,6 +42,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(path: setupPath, builder: (context, state) => const SetupView()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => ShellView(shell: shell),
         branches: [

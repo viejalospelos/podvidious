@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
+import 'package:podtube/app/presentation/modules/settings/views/widgets/audio_card.dart';
 import 'package:podtube/app/presentation/modules/settings/views/widgets/engine_card.dart';
+import 'package:podtube/app/presentation/modules/settings/views/widgets/instance_card.dart';
 import 'package:podtube/app/presentation/routes/app_tab.dart';
 
 class SettingsView extends StatelessWidget {
@@ -12,7 +14,7 @@ class SettingsView extends StatelessWidget {
       tab: AppTab.settings,
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: const [EngineCard()],
+        children: const [InstanceCard(), AudioCard(), EngineCard()],
       ),
     );
   }
