@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/my_app.dart';
 import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/application/models/app_settings.dart';
+import 'package:podtube/app/application/models/session.dart';
 
 import 'fakes.dart';
 
@@ -12,13 +13,21 @@ Future<void> pumpApp(
   bool hasSession = false,
   String? instanceUrl = 'http://casa:3000',
   FakeInstanceRepository? instance,
+  FakeSessionRepository? sessions,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         audioHandlerProvider.overrideWithValue(FakeAudioHandler()),
         downloadEngineProvider.overrideWithValue(FakeDownloadEngine()),
-        hasSessionProvider.overrideWithValue(hasSession),
+        sessionRepositoryProvider.overrideWithValue(
+          sessions ?? FakeSessionRepository(),
+        ),
+        initialSessionProvider.overrideWithValue(
+          hasSession
+              ? const Session(token: 't', sessionId: 's', username: 'pepe')
+              : null,
+        ),
         initialSettingsProvider.overrideWithValue(
           AppSettings(instanceUrl: instanceUrl),
         ),
@@ -76,7 +85,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(AppBar, 'Configuración'), findsOneWidget);
-    expect(find.textContaining('yt-dlp 2026.1.1'), findsOneWidget);
+    // La última tarjeta queda fuera de la pantalla.
+    final engine = find.textContaining('yt-dlp 2026.1.1');
+    await tester.scrollUntilVisible(
+      engine,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(engine, findsOneWidget);
   });
 
   testWidgets('primer arranque: pide la instancia y entra al conectar', (
@@ -107,5 +123,26 @@ void main() {
 
     expect(find.text('Sin conexión'), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
+  });
+
+  testWidgets('iniciar y cerrar sesión cambia las pestañas', (tester) async {
+    final sessions = FakeSessionRepository();
+    await pumpApp(tester, sessions: sessions);
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Iniciar sesión'));
+    await tester.pumpAndSettle();
+    expect(sessions.started, 'http://casa:3000');
+
+    sessions.incoming.add(Uri.parse('podtube://auth?token=x'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sesión iniciada como pepe'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Configuración'), findsOneWidget);
+    expect(tabLabels(tester), hasLength(5));
+
+    await tester.tap(find.text('Cerrar sesión'));
+    await tester.pumpAndSettle();
+    expect(tabLabels(tester), ['Populares', 'Cola', 'Ajustes']);
   });
 }

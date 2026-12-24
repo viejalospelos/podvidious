@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
 import 'package:go_router/go_router.dart';
-import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/presentation/global/widgets/mini_player.dart';
 import 'package:podtube/app/presentation/routes/app_tab.dart';
 

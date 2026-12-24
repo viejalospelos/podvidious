@@ -24,3 +24,12 @@ const variantHelp =
 const engineTitle = 'Motor de descarga';
 
 String connectedMsg(String version) => 'Conectado: Invidious $version';
+
+const sessionTitle = 'Sesión';
+const loginLabel = 'Iniciar sesión';
+const logoutLabel = 'Cerrar sesión';
+const loginHelp =
+    'Se abre tu instancia en el navegador. La app solo recibe un token para '
+    'leer tus suscripciones y listas.';
+
+String loggedInMsg(String username) => 'Sesión iniciada como $username';

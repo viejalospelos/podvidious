@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:audio_service/audio_service.dart';
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/contracts/download_engine.dart';
 import 'package:podtube/app/application/contracts/instance_repository.dart';
+import 'package:podtube/app/application/contracts/session_repository.dart';
+import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/application/contracts/settings_repository.dart';
 import 'package:podtube/app/application/models/app_settings.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
@@ -60,4 +64,31 @@ class FakeInstanceRepository implements InstanceRepository {
         ? Either.right('2026.1.1')
         : Either.left(Failure(error!));
   }
+}
+
+class FakeSessionRepository implements SessionRepository {
+  final incoming = StreamController<Uri>.broadcast();
+  String? started;
+
+  @override
+  Stream<Uri> get links => incoming.stream;
+
+  @override
+  Future<Session?> load() async => null;
+
+  @override
+  Future<Either<Failure, void>> startLogin(String instanceUrl) async {
+    started = instanceUrl;
+    return Either.right(null);
+  }
+
+  @override
+  Future<Either<Failure, Session>?> completeLogin(
+    String instanceUrl,
+    Uri link,
+  ) async =>
+      Either.right(const Session(token: 't', sessionId: 's', username: 'pepe'));
+
+  @override
+  Future<bool> logout(String instanceUrl, Session session) async => true;
 }

@@ -12,3 +12,7 @@ const settingsTitle = 'Configuración';
 const settingsTabLabel = 'Ajustes';
 const searchTitle = 'Buscar';
 const comingSoonMsg = 'Todavía no está disponible';
+
+const notRevokedMsg =
+    'Sesión cerrada en el móvil, pero no se pudo revocar el token en la '
+    'instancia. Puedes borrarlo desde su gestor de tokens.';
