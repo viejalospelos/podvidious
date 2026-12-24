@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/presentation/modules/prototype/controller/prototype_controller.dart';
-import 'package:podtube/app/presentation/modules/prototype/text/texts.dart';
+import 'package:podtube/app/presentation/modules/settings/controller/engine_controller.dart';
+import 'package:podtube/app/presentation/modules/settings/text/texts.dart';
 
 /// Versión de yt-dlp y su actualización.
 class EngineCard extends ConsumerWidget {
@@ -9,8 +9,8 @@ class EngineCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(prototypeControllerProvider);
-    final controller = ref.read(prototypeControllerProvider.notifier);
+    final state = ref.watch(engineControllerProvider);
+    final controller = ref.read(engineControllerProvider.notifier);
     final versions = state.versions;
 
     return Card(
@@ -22,7 +22,7 @@ class EngineCard extends ConsumerWidget {
           children: [
             Text(
               versions == null
-                  ? state.engineError ?? loadingEngineMsg
+                  ? state.error ?? loadingEngineMsg
                   : 'yt-dlp ${versions.active} (APK: ${versions.bundled})'
                         '${versions.pending == null ? '' : '\nPendiente: ${versions.pending}'}',
             ),

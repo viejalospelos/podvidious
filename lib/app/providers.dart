@@ -17,3 +17,6 @@ final episodesRepositoryProvider = Provider<EpisodesRepository>(
 final audioHandlerProvider = Provider<AudioHandler>(
   (ref) => throw UnimplementedError(),
 );
+
+/// Hasta que exista el login, nunca hay sesión.
+final hasSessionProvider = Provider<bool>((ref) => false);

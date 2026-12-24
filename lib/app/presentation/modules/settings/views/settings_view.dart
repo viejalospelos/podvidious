@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
+import 'package:podtube/app/presentation/modules/settings/views/widgets/engine_card.dart';
+import 'package:podtube/app/presentation/routes/app_tab.dart';
+
+class SettingsView extends StatelessWidget {
+  const SettingsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return TabScaffold(
+      tab: AppTab.settings,
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [EngineCard()],
+      ),
+    );
+  }
+}

@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:podtube/app/providers.dart';
+import 'package:podtube/app/presentation/modules/channels/views/channels_view.dart';
+import 'package:podtube/app/presentation/modules/feed/views/feed_view.dart';
+import 'package:podtube/app/presentation/modules/playlists/views/playlists_view.dart';
+import 'package:podtube/app/presentation/modules/popular/views/popular_view.dart';
+import 'package:podtube/app/presentation/modules/queue/views/queue_view.dart';
+import 'package:podtube/app/presentation/modules/search/views/search_view.dart';
+import 'package:podtube/app/presentation/modules/settings/views/settings_view.dart';
+import 'package:podtube/app/presentation/modules/shell/views/shell_view.dart';
+import 'package:podtube/app/presentation/routes/app_tab.dart';
+
+final appRouterProvider = Provider<GoRouter>((ref) {
+  // El router vuelve a evaluar `redirect` cuando se abre o cierra la sesión.
+  final refresh = ValueNotifier(0);
+  ref.listen(hasSessionProvider, (_, _) => refresh.value++);
+
+  List<AppTab> visibleTabs() =>
+      AppTab.visible(hasSession: ref.read(hasSessionProvider));
+
+  final router = GoRouter(
+    initialLocation: visibleTabs().first.path,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final segment = state.uri.pathSegments.firstOrNull;
+      final tab = AppTab.values.where((t) => t.name == segment).firstOrNull;
+      if (tab != null && !visibleTabs().contains(tab)) {
+        return visibleTabs().first.path;
+      }
+      return null;
+    },
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => ShellView(shell: shell),
+        branches: [
+          for (final tab in AppTab.values)
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: tab.path,
+                  builder: (context, state) => _view(tab),
+                  routes: [
+                    // Dentro de cada pestaña, para no perder las barras.
+                    GoRoute(
+                      path: 'search',
+                      builder: (context, state) => const SearchView(),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+        ],
+      ),
+    ],
+  );
+
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
+
+Widget _view(AppTab tab) => switch (tab) {
+  AppTab.popular => const PopularView(),
+  AppTab.feed => const FeedView(),
+  AppTab.playlists => const PlaylistsView(),
+  AppTab.channels => const ChannelsView(),
+  AppTab.queue => const QueueView(),
+  AppTab.settings => const SettingsView(),
+};

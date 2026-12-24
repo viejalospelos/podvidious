@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/presentation/modules/prototype/views/prototype_view.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:podtube/app/presentation/routes/app_router.dart';
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       title: 'Podtube',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.deepOrange),
@@ -14,7 +15,7 @@ class MyApp extends StatelessWidget {
         colorSchemeSeed: Colors.deepOrange,
         brightness: Brightness.dark,
       ),
-      home: const PrototypeView(),
+      routerConfig: ref.watch(appRouterProvider),
     );
   }
 }

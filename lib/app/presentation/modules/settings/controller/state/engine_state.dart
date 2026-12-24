@@ -1,0 +1,13 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:podtube/app/application/models/engine_versions.dart';
+
+part 'engine_state.freezed.dart';
+
+@freezed
+abstract class EngineState with _$EngineState {
+  const factory EngineState({
+    EngineVersions? versions,
+    String? error,
+    @Default(false) bool updating,
+  }) = _EngineState;
+}
