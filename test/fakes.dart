@@ -13,6 +13,8 @@ import 'package:podtube/app/application/models/video_page.dart';
 import 'package:podtube/app/application/models/video_availability.dart';
 import 'package:podtube/app/application/services/channel_timeline.dart';
 import 'package:podtube/app/application/contracts/instance_repository.dart';
+import 'package:podtube/app/application/contracts/playlist_repository.dart';
+import 'package:podtube/app/application/models/playlist.dart';
 import 'package:podtube/app/application/contracts/session_repository.dart';
 import 'package:podtube/app/application/contracts/video_repository.dart';
 import 'package:podtube/app/application/models/video.dart';
@@ -277,4 +279,30 @@ class FakeChannelRepository implements ChannelRepository {
 
   @override
   Future<String?> avatar(String instanceUrl, String channelId) async => null;
+}
+
+class FakePlaylistRepository implements PlaylistRepository {
+  FakePlaylistRepository({this.lists = const [], this.pages = const []});
+
+  final List<Playlist> lists;
+  final List<List<Video>> pages;
+  FailureCode? error;
+  final requested = <(String, int)>[];
+
+  @override
+  Future<Either<Failure, List<Playlist>>> playlists(
+    String instanceUrl,
+    Session session,
+  ) async => error == null ? Either.right(lists) : Either.left(Failure(error!));
+
+  @override
+  Future<Either<Failure, List<Video>>> videos(
+    String instanceUrl,
+    Session session,
+    String playlistId, {
+    int page = 1,
+  }) async {
+    requested.add((playlistId, page));
+    return Either.right(page <= pages.length ? pages[page - 1] : const []);
+  }
 }

@@ -21,6 +21,7 @@ Future<void> pumpApp(
   String? languageCode,
   FakeVideoRepository? videos,
   FakeChannelRepository? channels,
+  FakePlaylistRepository? playlists,
 }) async {
   LocaleSettings.setLocaleSync(locale);
   await tester.pumpWidget(
@@ -42,6 +43,9 @@ Future<void> pumpApp(
           AppSettings(instanceUrl: instanceUrl, languageCode: languageCode),
         ),
         settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
+        playlistRepositoryProvider.overrideWithValue(
+          playlists ?? FakePlaylistRepository(),
+        ),
         channelRepositoryProvider.overrideWithValue(
           channels ?? FakeChannelRepository(),
         ),

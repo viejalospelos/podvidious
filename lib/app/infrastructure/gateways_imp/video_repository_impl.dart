@@ -138,6 +138,7 @@ List<Video> videosFromJson(
   List<Object?> items,
   String instanceUrl, {
   bool streams = false,
+  bool partial = false,
 }) => [
   for (final item in items)
     if (item case {'videoId': final String id, 'title': final String title})
@@ -152,7 +153,7 @@ List<Video> videosFromJson(
         views: item['viewCount'] as int?,
         live: item['liveNow'] == true,
         upcoming: item['isUpcoming'] == true,
-        partial: item['type'] == 'shortVideo',
+        partial: partial || item['type'] == 'shortVideo',
         recorded:
             streams &&
             item['liveNow'] != true &&

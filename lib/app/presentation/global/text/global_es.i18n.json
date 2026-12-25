@@ -53,5 +53,11 @@
   "gotIt": "Entendido",
   "emptyFeed": "No hay novedades de tus suscripciones",
   "membersTitle": "Solo para miembros",
-  "reasonMembers": "Este vídeo es para quienes pagan la suscripción del canal, así que la app no puede descargarlo."
+  "reasonMembers": "Este vídeo es para quienes pagan la suscripción del canal, así que la app no puede descargarlo.",
+  "noPlaylists": "No tienes listas guardadas",
+  "emptyPlaylist": "La lista está vacía",
+  "videoCount": {
+    "one": "{n} vídeo",
+    "other": "{n} vídeos"
+  }
 }

@@ -53,5 +53,11 @@
   "gotIt": "Got it",
   "emptyFeed": "Nothing new from your subscriptions",
   "membersTitle": "Members only",
-  "reasonMembers": "This video is for paying channel members, so the app cannot download it."
+  "reasonMembers": "This video is for paying channel members, so the app cannot download it.",
+  "noPlaylists": "You have no saved playlists",
+  "emptyPlaylist": "The playlist is empty",
+  "videoCount": {
+    "one": "{n} video",
+    "other": "{n} videos"
+  }
 }

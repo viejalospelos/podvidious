@@ -4,6 +4,7 @@ import 'package:podtube/app/application/contracts/download_engine.dart';
 import 'package:podtube/app/application/contracts/channel_repository.dart';
 import 'package:podtube/app/application/contracts/episodes_repository.dart';
 import 'package:podtube/app/application/contracts/instance_repository.dart';
+import 'package:podtube/app/application/contracts/playlist_repository.dart';
 import 'package:podtube/app/application/contracts/session_repository.dart';
 import 'package:podtube/app/application/contracts/video_repository.dart';
 import 'package:podtube/app/application/contracts/settings_repository.dart';
@@ -13,6 +14,7 @@ import 'package:podtube/app/infrastructure/gateways_imp/download_engine_impl.dar
 import 'package:podtube/app/infrastructure/gateways_imp/channel_repository_impl.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/episodes_repository_impl.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/instance_repository_impl.dart';
+import 'package:podtube/app/infrastructure/gateways_imp/playlist_repository_impl.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/video_repository_impl.dart';
 
 final downloadEngineProvider = Provider<DownloadEngine>(
@@ -54,4 +56,8 @@ final videoRepositoryProvider = Provider<VideoRepository>(
 
 final channelRepositoryProvider = Provider<ChannelRepository>(
   (ref) => ChannelRepositoryImpl(),
+);
+
+final playlistRepositoryProvider = Provider<PlaylistRepository>(
+  (ref) => PlaylistRepositoryImpl(),
 );

@@ -30,6 +30,12 @@ enum AppTab {
   String get path => '/$name';
   String get searchPath => '$path/search';
 
+  /// Los vídeos de una lista, dentro de la pestaña Listas.
+  static String playlistPath(String id, String title) => Uri(
+    path: '${playlists.path}/list/$id',
+    queryParameters: {'title': title},
+  ).toString();
+
   /// Los vídeos de un canal, dentro de la pestaña Canales.
   static String channelPath(String id, String name) => Uri(
     path: '${channels.path}/channel/$id',
