@@ -1,10 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:app_links/app_links.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podvidious/app/my_app.dart';
+import 'package:podvidious/app/bootstrap.dart';
+import 'package:podvidious/app/presentation/modules/splash/views/splash_view.dart';
 import 'package:podvidious/app/providers.dart';
 import 'package:podvidious/app/generated/translations.g.dart';
 import 'package:podvidious/app/presentation/global/controllers/queue/queue_controller.dart';
@@ -15,9 +18,26 @@ import 'package:podvidious/app/infrastructure/gateways_imp/settings_repository_i
 import 'package:podvidious/app/infrastructure/services/database/app_database.dart';
 import 'package:podvidious/app/infrastructure/services/audio/podvidious_audio_handler.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+void main() {
+  final binding = WidgetsFlutterBinding.ensureInitialized();
 
+  // Hasta que el icono esté cargado se sigue viendo la pantalla de Android: así
+  // no hay un parpadeo en blanco entre las dos.
+  binding.deferFirstFrame();
+  SplashView.icon
+      .resolve(ImageConfiguration.empty)
+      .addListener(
+        ImageStreamListener(
+          (_, _) => binding.allowFirstFrame(),
+          onError: (_, _) => binding.allowFirstFrame(),
+        ),
+      );
+
+  runApp(const Bootstrap(initialize: _initialize));
+}
+
+/// Todo lo que hace falta antes de enseñar la primera pantalla.
+Future<ProviderContainer> _initialize() async {
   final session = await AudioSession.instance;
   await session.configure(const AudioSessionConfiguration.speech());
 
@@ -41,8 +61,6 @@ Future<void> main() async {
   );
   final savedSession = await sessionRepository.load();
 
-  // El contenedor es del proceso, no de la interfaz: lo que no dependa de una
-  // pantalla (audio, cola) se lee desde aquí.
   final container = ProviderContainer(
     overrides: [
       audioHandlerProvider.overrideWithValue(audioHandler),
@@ -54,13 +72,9 @@ Future<void> main() async {
     ],
   );
 
-  // La cola se carga aunque no se abra ninguna pantalla.
-  await container.read(playQueueProvider).restore();
+  // La cola se carga aunque no se abra ninguna pantalla, sin retener el
+  // arranque.
+  unawaited(container.read(playQueueProvider).restore());
 
-  runApp(
-    UncontrolledProviderScope(
-      container: container,
-      child: TranslationProvider(child: const MyApp()),
-    ),
-  );
+  return container;
 }
