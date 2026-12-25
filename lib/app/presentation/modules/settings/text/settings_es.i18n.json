@@ -6,7 +6,7 @@
   "session": "Sesión",
   "login": "Iniciar sesión",
   "logout": "Cerrar sesión",
-  "loginHelp": "Se abre tu instancia en el navegador. La app recibe un token para leer tus suscripciones y listas, y para crear o borrar listas.",
+  "loginHelp": "Se abre tu instancia en el navegador. La app recibe un token para leer y cambiar tus suscripciones y listas.",
   "loggedIn": "Sesión iniciada como {username}",
   "audioQuality": "Calidad de audio",
   "qualityHigh": "Alta",

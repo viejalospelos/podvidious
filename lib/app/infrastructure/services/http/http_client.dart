@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/models/session.dart';
 
@@ -36,4 +37,25 @@ Failure failureFromAuthorized(DioException error) {
   return status == 401 || status == 403
       ? const Failure(FailureCode.sessionExpired)
       : failureFromDio(error);
+}
+
+/// Una petición que cambia algo de la cuenta.
+Future<Either<Failure, Object?>> authorizedWrite(
+  Dio dio,
+  Future<Response<Object?>> Function(Dio dio) request,
+) async {
+  try {
+    return Either.right((await request(dio)).data);
+  } on DioException catch (e) {
+    // Un token antiguo puede no tener permiso para escribir.
+    final body = e.response?.data;
+    final missing = body is Map && '${body['error']}' == 'Invalid scope';
+    return Either.left(
+      missing
+          ? const Failure(FailureCode.missingPermission)
+          : failureFromAuthorized(e),
+    );
+  } finally {
+    dio.close();
+  }
 }

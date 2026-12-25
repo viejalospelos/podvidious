@@ -6,7 +6,7 @@
   "session": "Account",
   "login": "Log in",
   "logout": "Log out",
-  "loginHelp": "Your instance opens in the browser. The app receives a token to read your subscriptions and playlists, and to create or delete playlists.",
+  "loginHelp": "Your instance opens in the browser. The app receives a token to read and change your subscriptions and playlists.",
   "loggedIn": "Logged in as {username}",
   "audioQuality": "Audio quality",
   "qualityHigh": "High",

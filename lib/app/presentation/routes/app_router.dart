@@ -68,14 +68,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                           title: state.uri.queryParameters['title'] ?? '',
                         ),
                       ),
-                    if (tab == AppTab.channels)
-                      GoRoute(
-                        path: 'channel/:channelId',
-                        builder: (context, state) => ChannelVideosView(
-                          channelId: state.pathParameters['channelId']!,
-                          name: state.uri.queryParameters['name'] ?? '',
-                        ),
+                    // Desde cualquier lista se puede visitar el canal.
+                    GoRoute(
+                      path: 'channel/:channelId',
+                      builder: (context, state) => ChannelVideosView(
+                        channelId: state.pathParameters['channelId']!,
+                        name: state.uri.queryParameters['name'] ?? '',
                       ),
+                    ),
                   ],
                 ),
               ],

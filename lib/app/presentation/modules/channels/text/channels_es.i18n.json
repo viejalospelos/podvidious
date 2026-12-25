@@ -1,0 +1,6 @@
+{
+  "subscribe": "Suscribirse",
+  "unsubscribe": "Darse de baja",
+  "unsubscribeTitle": "¿Darte de baja de «{name}»?",
+  "unsubscribeBody": "Sus vídeos dejarán de salir en Novedades."
+}

@@ -88,4 +88,18 @@ void main() {
     expect(await channels.avatar(url, 'UC1'), '$url/ggpht/100');
     expect(await channels.avatar(url, 'UC2'), isNull);
   });
+
+  test('suscribirse y darse de baja', () async {
+    final adapter = RoutesAdapter({
+      '/api/v1/auth/subscriptions/UC1': (204, ''),
+    });
+    final channels = repository(adapter);
+
+    final subscribed = await channels.subscribe(url, session, 'UC1');
+    await channels.unsubscribe(url, session, 'UC1');
+
+    expect(subscribed, isA<Right>());
+    expect(adapter.methods, ['POST', 'DELETE']);
+    expect(adapter.headers.last['Authorization'], 'Bearer tok');
+  });
 }

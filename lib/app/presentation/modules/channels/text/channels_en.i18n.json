@@ -1,0 +1,6 @@
+{
+  "subscribe": "Subscribe",
+  "unsubscribe": "Unsubscribe",
+  "unsubscribeTitle": "Unsubscribe from “{name}”?",
+  "unsubscribeBody": "Its videos will no longer show up in New."
+}

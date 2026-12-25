@@ -341,6 +341,34 @@ class FakeChannelRepository implements ChannelRepository {
   ) async =>
       error == null ? Either.right(channels) : Either.left(Failure(error!));
 
+  /// Lo que pasaría al intentar cambiar una suscripción.
+  FailureCode? writeError;
+
+  @override
+  Future<Either<Failure, void>> subscribe(
+    String instanceUrl,
+    Session session,
+    String channelId,
+  ) async {
+    if (writeError != null) return Either.left(Failure(writeError!));
+    channels = [...channels, Channel(id: channelId, name: 'Canal')];
+    return Either.right(null);
+  }
+
+  @override
+  Future<Either<Failure, void>> unsubscribe(
+    String instanceUrl,
+    Session session,
+    String channelId,
+  ) async {
+    if (writeError != null) return Either.left(Failure(writeError!));
+    channels = [
+      for (final channel in channels)
+        if (channel.id != channelId) channel,
+    ];
+    return Either.right(null);
+  }
+
   @override
   Future<Either<Failure, VideoPage>> videos(
     String instanceUrl,

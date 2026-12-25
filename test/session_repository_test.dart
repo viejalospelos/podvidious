@@ -88,7 +88,7 @@ void main() {
     expect(url.queryParameters['callback_url'], 'podtube://auth');
     expect(
       url.queryParameters['scopes'],
-      'GET:feed,GET:subscriptions,GET;POST;DELETE:playlists*,'
+      'GET:feed,GET;POST;DELETE:subscriptions*,GET;POST;DELETE:playlists*,'
       'POST:tokens/unregister',
     );
   });

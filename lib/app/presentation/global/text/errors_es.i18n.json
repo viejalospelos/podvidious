@@ -13,5 +13,5 @@
   "sessionExpired": "La sesión ya no es válida. Vuelve a iniciar sesión en Ajustes.",
   "noAudio": "Este vídeo no tiene audio disponible.",
   "cancelled": "Descarga cancelada.",
-  "missingPermission": "La app no tiene permiso para cambiar tus listas. Cierra sesión en Ajustes y vuelve a entrar."
+  "missingPermission": "La app no tiene permiso para cambiar tus listas o suscripciones. Cierra sesión en Ajustes y vuelve a entrar."
 }

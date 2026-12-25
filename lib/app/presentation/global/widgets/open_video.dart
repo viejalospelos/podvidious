@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/core/either/either.dart';
@@ -10,6 +11,7 @@ import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
 import 'package:podtube/app/presentation/global/utils/failure_message.dart';
+import 'package:podtube/app/presentation/routes/app_tab.dart';
 
 /// Qué pasa al pulsar un vídeo.
 void openVideo(BuildContext context, Video video) {
@@ -28,23 +30,42 @@ void openVideo(BuildContext context, Video video) {
 
 void _showOptions(BuildContext context, Video video) {
   final messenger = ScaffoldMessenger.of(context);
+  // Se leen aquí: la hoja se pinta fuera de la pestaña.
+  final router = GoRouter.of(context);
+  final location = GoRouterState.of(context).uri;
+  final tab = AppTab.of(location);
+  // No se ofrece visitar el canal en el que ya se está.
+  final canVisit =
+      video.authorId.isNotEmpty &&
+      !location.path.endsWith('/channel/${video.authorId}');
   showModalBottomSheet<void>(
     context: context,
     // Por encima de la barra de pestañas y el minirreproductor.
     useRootNavigator: true,
     showDragHandle: true,
-    builder: (_) => _VideoOptions(video, messenger: messenger),
+    builder: (_) => _VideoOptions(
+      video,
+      messenger: messenger,
+      onVisitChannel: canVisit
+          ? () => router.push(tab.channelPath(video.authorId, video.author))
+          : null,
+    ),
   );
 }
 
 /// Qué hacer con un vídeo que se puede escuchar.
 class _VideoOptions extends ConsumerWidget {
-  const _VideoOptions(this.video, {required this.messenger});
+  const _VideoOptions(
+    this.video, {
+    required this.messenger,
+    required this.onVisitChannel,
+  });
 
   final Video video;
 
   /// El de la pantalla, para avisar cuando la hoja ya se ha cerrado.
   final ScaffoldMessengerState messenger;
+  final VoidCallback? onVisitChannel;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -88,6 +109,15 @@ class _VideoOptions extends ConsumerWidget {
               );
             },
           ),
+          if (onVisitChannel case final VoidCallback visit)
+            ListTile(
+              leading: const Icon(Icons.account_circle_outlined),
+              title: Text(t.global.visitChannel),
+              onTap: () {
+                Navigator.of(context).pop();
+                visit();
+              },
+            ),
         ],
       ),
     );

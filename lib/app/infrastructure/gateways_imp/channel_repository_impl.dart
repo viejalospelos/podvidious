@@ -47,6 +47,32 @@ class ChannelRepositoryImpl implements ChannelRepository {
   }
 
   @override
+  Future<Either<Failure, void>> subscribe(
+    String instanceUrl,
+    Session session,
+    String channelId,
+  ) => authorizedWrite(
+    client(instanceUrl),
+    (dio) => dio.post<Object?>(
+      '/api/v1/auth/subscriptions/$channelId',
+      options: authorization(session),
+    ),
+  );
+
+  @override
+  Future<Either<Failure, void>> unsubscribe(
+    String instanceUrl,
+    Session session,
+    String channelId,
+  ) => authorizedWrite(
+    client(instanceUrl),
+    (dio) => dio.delete<Object?>(
+      '/api/v1/auth/subscriptions/$channelId',
+      options: authorization(session),
+    ),
+  );
+
+  @override
   Future<Either<Failure, VideoPage>> videos(
     String instanceUrl,
     String channelId, {

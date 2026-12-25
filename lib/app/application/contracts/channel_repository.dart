@@ -12,6 +12,18 @@ abstract class ChannelRepository {
     Session session,
   );
 
+  Future<Either<Failure, void>> subscribe(
+    String instanceUrl,
+    Session session,
+    String channelId,
+  );
+
+  Future<Either<Failure, void>> unsubscribe(
+    String instanceUrl,
+    Session session,
+    String channelId,
+  );
+
   /// Vídeos o directos de un canal, del más reciente al más antiguo.
   Future<Either<Failure, VideoPage>> videos(
     String instanceUrl,

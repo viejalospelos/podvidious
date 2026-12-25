@@ -136,23 +136,7 @@ class PlaylistRepositoryImpl implements PlaylistRepository {
   Future<Either<Failure, Object?>> _write(
     String instanceUrl,
     Future<Response<Object?>> Function(Dio dio) request,
-  ) async {
-    final dio = client(instanceUrl);
-    try {
-      return Either.right((await request(dio)).data);
-    } on DioException catch (e) {
-      // Un token anterior a las listas propias no tiene permiso para escribir.
-      final body = e.response?.data;
-      final missing = body is Map && '${body['error']}' == 'Invalid scope';
-      return Either.left(
-        missing
-            ? const Failure(FailureCode.missingPermission)
-            : failureFromAuthorized(e),
-      );
-    } finally {
-      dio.close();
-    }
-  }
+  ) => authorizedWrite(client(instanceUrl), request);
 
   /// La miniatura de la lista o, si no la da, la de su primer vídeo.
   String? _thumbnail(Map<dynamic, dynamic> item, String instanceUrl) {

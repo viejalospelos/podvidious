@@ -65,5 +65,6 @@
   "alreadyQueued": "Already in the queue",
   "noAudioBadge": "No audio",
   "preparing": "Preparing…",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "visitChannel": "Visit channel"
 }

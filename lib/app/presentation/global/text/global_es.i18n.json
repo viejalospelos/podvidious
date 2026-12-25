@@ -65,5 +65,6 @@
   "alreadyQueued": "Ya está en la cola",
   "noAudioBadge": "Audio no disponible",
   "preparing": "Preparando…",
-  "cancel": "Cancelar"
+  "cancel": "Cancelar",
+  "visitChannel": "Visitar canal"
 }

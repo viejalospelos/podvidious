@@ -36,11 +36,15 @@ enum AppTab {
     queryParameters: {'title': title},
   ).toString();
 
-  /// Los vídeos de un canal, dentro de la pestaña Canales.
-  static String channelPath(String id, String name) => Uri(
-    path: '${channels.path}/channel/$id',
+  /// Los vídeos de un canal, dentro de esta pestaña.
+  String channelPath(String id, String name) => Uri(
+    path: '$path/channel/$id',
     queryParameters: {'name': name},
   ).toString();
+
+  /// La pestaña de una ruta como `/popular/search`.
+  static AppTab of(Uri location) =>
+      values.asNameMap()[location.pathSegments.firstOrNull] ?? settings;
 
   /// Sin sesión no hay novedades, listas ni canales; con ella, Novedades
   /// sustituye a Populares.

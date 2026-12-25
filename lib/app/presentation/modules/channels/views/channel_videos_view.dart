@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:podtube/app/application/models/channel.dart';
 import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/presentation/global/widgets/video_list.dart';
 import 'package:podtube/app/presentation/modules/channels/controller/channel_videos_controller.dart';
+import 'package:podtube/app/presentation/modules/channels/views/widgets/subscription_header.dart';
 import 'package:podtube/app/presentation/routes/app_tab.dart';
 
 class ChannelVideosView extends ConsumerWidget {
@@ -31,22 +33,31 @@ class ChannelVideosView extends ConsumerWidget {
             tooltip: t.global.search,
             icon: const Icon(Icons.search),
             // Encima del canal, para volver a él con «atrás».
-            onPressed: () => context.push(AppTab.channels.searchPath),
+            onPressed: () => context.push(
+              AppTab.of(GoRouterState.of(context).uri).searchPath,
+            ),
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: controller.load,
-        child: VideoList(
-          videos: state.timeline.videos,
-          loading: state.loading,
-          failure: state.failure,
-          emptyMessage: t.global.noVideos,
-          onRetry: controller.retry,
-          onEndReached: state.timeline.next == null
-              ? null
-              : controller.loadMore,
-        ),
+      body: Column(
+        children: [
+          SubscriptionHeader(Channel(id: channelId, name: name)),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: controller.load,
+              child: VideoList(
+                videos: state.timeline.videos,
+                loading: state.loading,
+                failure: state.failure,
+                emptyMessage: t.global.noVideos,
+                onRetry: controller.retry,
+                onEndReached: state.timeline.next == null
+                    ? null
+                    : controller.loadMore,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

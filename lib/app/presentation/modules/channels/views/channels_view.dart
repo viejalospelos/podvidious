@@ -51,8 +51,9 @@ class ChannelsView extends ConsumerWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            onTap: () =>
-                context.go(AppTab.channelPath(channel.id, channel.name)),
+            onTap: () => context.go(
+              AppTab.channels.channelPath(channel.id, channel.name),
+            ),
           );
         },
       );

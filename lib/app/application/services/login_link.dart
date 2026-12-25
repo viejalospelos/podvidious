@@ -4,11 +4,11 @@ import 'package:podtube/app/application/models/session.dart';
 
 const loginCallbackUrl = 'podtube://auth';
 
-/// Solo lo que la app necesita: leer, crear y borrar listas, y revocar su
-/// propio token.
+/// Solo lo que la app necesita: leer, gestionar suscripciones y listas, y
+/// revocar su propio token.
 const loginScopes = [
   'GET:feed',
-  'GET:subscriptions',
+  'GET;POST;DELETE:subscriptions*',
   'GET;POST;DELETE:playlists*',
   'POST:tokens/unregister',
 ];
