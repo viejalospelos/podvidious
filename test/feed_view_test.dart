@@ -52,7 +52,8 @@ void main() {
     // Resulta que sí se puede: ni aviso ni diálogo.
     expect(videos.asked, ['corto']);
     expect(find.byType(AlertDialog), findsNothing);
-    expect(find.text('Todavía no está disponible'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
+    expect(find.text('Añadir a la cola'), findsOneWidget);
   });
 
   testWidgets('si la ficha dice que no está, lo explica', (tester) async {

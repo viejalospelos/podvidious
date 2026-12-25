@@ -4,6 +4,8 @@ import 'package:podtube/app/application/services/members_only.dart';
 /// Códigos que lanza `engine.py`, con un dato opcional tras `:`.
 const _codes = {
   'PODTUBE_PLAYLIST': FailureCode.playlistUrl,
+  'PODTUBE_NO_AUDIO': FailureCode.noAudio,
+  'PODTUBE_CANCELLED': FailureCode.cancelled,
   'PODTUBE_NOTHING_DOWNLOADED': FailureCode.nothingDownloaded,
   'PODTUBE_HASH': FailureCode.updateHashMismatch,
   'PODTUBE_NO_EJS_VERSION': FailureCode.updateNoEjsVersion,

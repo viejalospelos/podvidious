@@ -1,0 +1,9 @@
+{
+  "empty": "La cola está vacía",
+  "clear": "Vaciar la cola",
+  "clearTitle": "¿Vaciar la cola?",
+  "clearBody": "También se borrarán los audios descargados.",
+  "confirmClear": "Vaciar",
+  "downloaded": "Descargado",
+  "notDownloaded": "Sin descargar"
+}

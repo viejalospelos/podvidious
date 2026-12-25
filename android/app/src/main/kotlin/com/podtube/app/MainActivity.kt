@@ -34,7 +34,15 @@ class MainActivity : AudioServiceActivity() {
         MethodChannel(messenger, "podtube/engine").setMethodCallHandler { call, result ->
             when (call.method) {
                 "enqueue" -> result.success(DownloadService.enqueue(
-                    context, call.argument("url")!!, call.argument("quality")!!))
+                    context,
+                    call.argument("url")!!,
+                    call.argument("quality")!!,
+                    call.argument("variant")!!,
+                ))
+                "cancel" -> {
+                    DownloadTasks.cancel(call.argument("id")!!)
+                    result.success(null)
+                }
                 "audioDir" -> result.success(PythonEngine.audioDir(context).path)
                 "versions" -> inBackground(result) { PythonEngine.versions(context) }
                 "update" -> inBackground(result) { PythonEngine.update(context) }

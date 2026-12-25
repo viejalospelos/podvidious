@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:podtube/app/my_app.dart';
 import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/apply_language.dart';
+import 'package:podtube/app/infrastructure/gateways_imp/queue_repository_impl.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/session_repository_impl.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/settings_repository_impl.dart';
 import 'package:podtube/app/infrastructure/services/database/app_database.dart';
@@ -19,7 +21,8 @@ Future<void> main() async {
   final session = await AudioSession.instance;
   await session.configure(const AudioSessionConfiguration.speech());
 
-  final settingsRepository = SettingsRepositoryImpl(AppDatabase());
+  final database = AppDatabase();
+  final settingsRepository = SettingsRepositoryImpl(database);
   final settings = await settingsRepository.load();
   applyLanguage(settings.languageCode);
 
@@ -46,8 +49,12 @@ Future<void> main() async {
       initialSettingsProvider.overrideWithValue(settings),
       sessionRepositoryProvider.overrideWithValue(sessionRepository),
       initialSessionProvider.overrideWithValue(savedSession),
+      queueRepositoryProvider.overrideWithValue(QueueRepositoryImpl(database)),
     ],
   );
+
+  // La cola se carga aunque no se abra ninguna pantalla.
+  await container.read(playQueueProvider).restore();
 
   runApp(
     UncontrolledProviderScope(

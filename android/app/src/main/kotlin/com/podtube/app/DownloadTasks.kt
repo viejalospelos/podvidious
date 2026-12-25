@@ -13,6 +13,15 @@ object DownloadTasks : EventChannel.StreamHandler {
     private val tasks = LinkedHashMap<Int, Map<String, Any?>>()
     private var sink: EventChannel.EventSink? = null
     private var lastId = 0
+    private val cancelled = mutableSetOf<Int>()
+
+    @Synchronized
+    fun cancel(id: Int) {
+        cancelled.add(id)
+    }
+
+    @Synchronized
+    fun isCancelled(id: Int) = id in cancelled
 
     @Synchronized
     fun create(url: String): Int {

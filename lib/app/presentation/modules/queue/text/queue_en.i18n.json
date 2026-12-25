@@ -1,0 +1,9 @@
+{
+  "empty": "The queue is empty",
+  "clear": "Clear queue",
+  "clearTitle": "Clear the queue?",
+  "clearBody": "Downloaded audio will be deleted too.",
+  "confirmClear": "Clear",
+  "downloaded": "Downloaded",
+  "notDownloaded": "Not downloaded"
+}

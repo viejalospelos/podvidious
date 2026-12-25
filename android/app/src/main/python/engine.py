@@ -21,6 +21,17 @@ SORTS = {
     "low": ["lang", "abr~64"],
 }
 
+# YouTube ofrece a veces una copia con el volumen nivelado (`-drc`).
+FORMATS = {
+    "original": "ba[format_id!*=drc]/ba",
+    "leveled": "ba[format_id*=drc]/ba",
+}
+
+# Errores que no cambian por pedir el vídeo como otro cliente.
+FINAL_ERRORS = re.compile(
+    "members-only|channel's members|private video|will begin|premieres in", re.IGNORECASE
+)
+
 PACKAGES = ("yt_dlp", "yt_dlp_ejs")
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
@@ -91,7 +102,9 @@ class _Logger:
         print("ERROR", message)
 
 
-def download(url, quality, out_dir, temp_dir, cache_dir, qjs_path, listener):
+def download(
+    url, quality, variant, out_dir, temp_dir, cache_dir, qjs_path, listener
+):
     """Descarga solo el audio y devuelve el JSON con los datos del episodio."""
     import yt_dlp
 
@@ -99,7 +112,13 @@ def download(url, quality, out_dir, temp_dir, cache_dir, qjs_path, listener):
     first_byte = [None]
     last = [0.0]
 
+    def check_cancelled():
+        if listener.isCancelled():
+            raise RuntimeError("PODTUBE_CANCELLED")
+
     def hook(status):
+        if listener.isCancelled():
+            raise yt_dlp.utils.DownloadCancelled()
         if status["status"] != "downloading":
             return
         now = time.monotonic()
@@ -116,7 +135,7 @@ def download(url, quality, out_dir, temp_dir, cache_dir, qjs_path, listener):
         )
 
     options = {
-        "format": "ba",
+        "format": FORMATS[variant],
         "format_sort": SORTS[quality],
         "paths": {"home": out_dir, "temp": temp_dir},
         "outtmpl": "%(id)s.%(ext)s",
@@ -126,17 +145,37 @@ def download(url, quality, out_dir, temp_dir, cache_dir, qjs_path, listener):
         "match_filter": yt_dlp.utils.match_filter_func("!is_live"),
         "fixup": "never",  # no hay FFmpeg
         "cachedir": cache_dir,
-        "js_runtimes": {"quickjs": {"path": qjs_path}},
         "progress_hooks": [hook],
         "logger": _Logger(),
         "noprogress": True,
     }
+    # Primero como `visionos`, que no obliga a ejecutar JavaScript de YouTube
+    # (segundos en vez de medio minuto). Si falla, los clientes por defecto.
+    attempts = (
+        {
+            "extractor_args": {"youtube": {"player_client": ["visionos"]}},
+            "js_runtimes": {},
+        },
+        {"js_runtimes": {"quickjs": {"path": qjs_path}}},
+    )
 
-    try:
-        with yt_dlp.YoutubeDL(options) as ydl:
-            info = ydl.extract_info(url, download=True)
-    except yt_dlp.utils.DownloadError as error:
-        raise RuntimeError(ANSI.sub("", str(error))) from None
+    info = None
+    for number, attempt in enumerate(attempts, start=1):
+        check_cancelled()
+        try:
+            with yt_dlp.YoutubeDL({**options, **attempt}) as ydl:
+                info = ydl.extract_info(url, download=True)
+            break
+        except yt_dlp.utils.DownloadCancelled:
+            raise RuntimeError("PODTUBE_CANCELLED") from None
+        except yt_dlp.utils.DownloadError as error:
+            message = ANSI.sub("", str(error))
+            if number < len(attempts) and not FINAL_ERRORS.search(message):
+                print(f"Reintento con los clientes por defecto: {message}")
+                continue
+            if "Requested format is not available" in message:
+                message = "PODTUBE_NO_AUDIO"
+            raise RuntimeError(message) from None
 
     if info.get("_type") == "playlist":
         raise RuntimeError("PODTUBE_PLAYLIST")

@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
 import 'package:go_router/go_router.dart';
+import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
+import 'package:podtube/app/presentation/global/utils/failure_message.dart';
 import 'package:podtube/app/presentation/global/widgets/mini_player.dart';
 import 'package:podtube/app/presentation/routes/app_tab.dart';
 
@@ -17,6 +20,14 @@ class ShellView extends ConsumerWidget {
     final t = context.t;
     final tabs = AppTab.visible(hasSession: ref.watch(hasSessionProvider));
     final current = tabs.indexOf(AppTab.values[shell.currentIndex]);
+
+    ref.listen(queueFailuresProvider, (_, failure) {
+      if (failure.value case final Failure value) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(failureMessage(t, value))));
+      }
+    });
 
     return Scaffold(
       body: shell,

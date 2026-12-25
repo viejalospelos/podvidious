@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:podtube/app/application/models/video.dart';
 import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
 import 'package:podtube/app/presentation/global/utils/formats.dart';
 import 'package:podtube/app/presentation/global/widgets/thumbnail.dart';
 
@@ -123,15 +125,18 @@ class _Tag extends StatelessWidget {
   }
 }
 
-class _Thumbnail extends StatelessWidget {
+class _Thumbnail extends ConsumerWidget {
   const _Thumbnail(this.video);
 
   final Video video;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
     final colors = Theme.of(context).colorScheme;
+    final noAudio = ref.watch(
+      queueControllerProvider.select((q) => q.noAudio.contains(video.id)),
+    );
 
     final badge = video.live
         ? t.global.live
@@ -158,7 +163,9 @@ class _Thumbnail extends StatelessWidget {
               foreground: colors.onSecondaryContainer,
             ),
           ),
-        if (badge != null)
+        if (noAudio)
+          ThumbnailBadge(t.global.noAudioBadge, color: Colors.red.shade800)
+        else if (badge != null)
           ThumbnailBadge(
             badge,
             color: video.live ? Colors.red.shade800 : Colors.black87,

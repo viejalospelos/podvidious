@@ -23,19 +23,101 @@ import 'package:podtube/app/application/contracts/settings_repository.dart';
 import 'package:podtube/app/application/models/app_settings.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
 import 'package:podtube/app/application/models/download_task.dart';
+import 'package:podtube/app/application/models/audio_variant.dart';
+import 'package:podtube/app/application/models/episode.dart';
+import 'package:podtube/app/application/models/queue_item.dart';
+import 'package:podtube/app/application/contracts/audio_files.dart';
+import 'package:podtube/app/application/contracts/queue_repository.dart';
 import 'package:podtube/app/application/models/engine_versions.dart';
 
-class FakeAudioHandler extends BaseAudioHandler {}
+class FakeAudioHandler extends BaseAudioHandler {
+  final played = <String>[];
+
+  @override
+  Future<void> playMediaItem(MediaItem mediaItem) async {
+    this.mediaItem.add(mediaItem);
+    await play();
+  }
+
+  @override
+  Future<void> play() async {
+    played.add(mediaItem.value!.id);
+    playbackState.add(
+      PlaybackState(playing: true, processingState: AudioProcessingState.ready),
+    );
+  }
+
+  @override
+  Future<void> pause() async => playbackState.add(
+    PlaybackState(processingState: AudioProcessingState.ready),
+  );
+
+  bool get isPlaying => playbackState.value.playing;
+
+  /// Como si el audio llegara al final.
+  void finish() => playbackState.add(
+    PlaybackState(
+      playing: true,
+      processingState: AudioProcessingState.completed,
+    ),
+  );
+
+  @override
+  Future<void> stop() async {
+    mediaItem.add(null);
+    playbackState.add(PlaybackState());
+  }
+}
 
 class FakeDownloadEngine implements DownloadEngine {
+  final events = StreamController<DownloadTask>.broadcast(sync: true);
+
+  /// Lo pedido: vídeo, calidad y volumen. La tarea n es la posición n.
+  final enqueued = <(String, AudioQuality, AudioVariant)>[];
+  final cancelled = <int>[];
+
   @override
-  Stream<DownloadTask> get tasks => const Stream.empty();
+  Stream<DownloadTask> get tasks => events.stream;
 
   @override
   Future<Either<Failure, int>> enqueue(
     String url,
     AudioQuality quality,
-  ) async => Either.right(1);
+    AudioVariant variant,
+  ) async {
+    enqueued.add((Uri.parse(url).queryParameters['v']!, quality, variant));
+    return Either.right(enqueued.length);
+  }
+
+  @override
+  Future<void> cancel(int taskId) async => cancelled.add(taskId);
+
+  /// Avisa de que la tarea [id] va por [progress] de 100.
+  void advance(int id, int progress) =>
+      events.add(_task(id, DownloadStatus.downloading, downloaded: progress));
+
+  void complete(int id) => events.add(
+    _task(id, DownloadStatus.done, episode: episode(enqueued[id - 1].$1)),
+  );
+
+  void fail(int id, FailureCode code) =>
+      events.add(_task(id, DownloadStatus.error, failure: Failure(code)));
+
+  DownloadTask _task(
+    int id,
+    DownloadStatus status, {
+    int downloaded = 0,
+    Episode? episode,
+    Failure? failure,
+  }) => DownloadTask(
+    id: id,
+    url: '',
+    status: status,
+    downloaded: downloaded,
+    total: 100,
+    episode: episode,
+    failure: failure,
+  );
 
   @override
   Future<String> audioDirectory() async => '';
@@ -305,4 +387,64 @@ class FakePlaylistRepository implements PlaylistRepository {
     requested.add((playlistId, page));
     return Either.right(page <= pages.length ? pages[page - 1] : const []);
   }
+}
+
+Episode episode(String id) => Episode(
+  id: id,
+  title: 'Vídeo $id',
+  author: 'Canal',
+  duration: const Duration(minutes: 1),
+  path: '/audio/$id.m4a',
+  ext: 'm4a',
+  codec: 'aac',
+  bitrate: 129,
+  size: 5 * 1024 * 1024,
+  downloadedAt: 0,
+  startupSeconds: 0,
+  totalSeconds: 0,
+);
+
+AudioFile audioFile(String id) => AudioFile(
+  path: '/audio/$id.m4a',
+  ext: 'm4a',
+  codec: 'aac',
+  bitrate: 129,
+  size: 5 * 1024 * 1024,
+);
+
+class FakeQueueRepository implements QueueRepository {
+  FakeQueueRepository([this.items = const []]);
+
+  List<QueueItem> items;
+  Set<String> withoutAudio = {};
+
+  @override
+  Future<List<QueueItem>> load() async => items;
+
+  @override
+  Future<void> save(List<QueueItem> items) async => this.items = items;
+
+  @override
+  Future<Set<String>> noAudio() async => withoutAudio;
+
+  @override
+  Future<void> saveNoAudio(Set<String> videoIds) async =>
+      withoutAudio = videoIds;
+}
+
+/// Apunta lo que se borra.
+class FakeAudioFiles implements AudioFiles {
+  final missing = <String>{};
+  final deleted = <String>[];
+  final kept = <Set<String>>[];
+
+  @override
+  Future<bool> exists(String path) async => !missing.contains(path);
+
+  @override
+  Future<void> delete(String videoId) async => deleted.add(videoId);
+
+  @override
+  Future<void> deleteAllExcept(Set<String> videoIds) async =>
+      kept.add(videoIds);
 }

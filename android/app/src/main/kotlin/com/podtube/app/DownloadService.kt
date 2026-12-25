@@ -25,6 +25,11 @@ class DownloadService : Service() {
     private val main = Handler(Looper.getMainLooper())
     private var pending = 0
     private var lastStartId = 0
+    private val stopWhenIdle = Runnable {
+        release()
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf(lastStartId)
+    }
     private lateinit var wakeLock: PowerManager.WakeLock
     private lateinit var wifiLock: WifiManager.WifiLock
 
@@ -46,6 +51,7 @@ class DownloadService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         lastStartId = startId
+        main.removeCallbacks(stopWhenIdle)
         val url = intent?.getStringExtra(EXTRA_URL)
         if (url == null) {
             stopSelf(startId)
@@ -53,20 +59,25 @@ class DownloadService : Service() {
         }
         val quality = intent.getStringExtra(EXTRA_QUALITY) ?: "high"
         val taskId = intent.getIntExtra(EXTRA_TASK, 0)
+        val variant = intent.getStringExtra(EXTRA_VARIANT) ?: "original"
 
         startInForeground(notification(text(R.string.preparing_download), 0, 0))
-        if (pending++ == 0) {
+        if (pending++ == 0 && !wakeLock.isHeld) {
             wakeLock.acquire(WAKE_LOCK_TIMEOUT)
             wifiLock.acquire()
         }
-        executor.execute { run(taskId, url, quality) }
+        executor.execute { run(taskId, url, quality, variant) }
         return START_NOT_STICKY
     }
 
-    private fun run(taskId: Int, url: String, quality: String) {
-        DownloadTasks.change(taskId, "status" to "downloading")
+    private fun run(taskId: Int, url: String, quality: String, variant: String) {
         try {
-            PythonEngine.download(this, url, quality, object : ProgressListener {
+            // Cancelada mientras esperaba turno.
+            if (DownloadTasks.isCancelled(taskId)) return
+            DownloadTasks.change(taskId, "status" to "downloading")
+            PythonEngine.download(this, url, quality, variant, object : ProgressListener {
+                override fun isCancelled() = DownloadTasks.isCancelled(taskId)
+
                 override fun onProgress(downloaded: Long, total: Long, title: String?) {
                     DownloadTasks.change(taskId,
                         "downloaded" to downloaded, "total" to total, "title" to title)
@@ -82,11 +93,11 @@ class DownloadService : Service() {
         }
     }
 
+    // La cola pide la siguiente al acabar una: se espera un poco antes de cerrar
+    // el servicio, porque Android no deja abrirlo de nuevo desde segundo plano.
     private fun finishOne() {
         if (--pending > 0) return
-        release()
-        stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf(lastStartId)
+        main.postDelayed(stopWhenIdle, IDLE_DELAY)
     }
 
     private fun release() {
@@ -100,6 +111,7 @@ class DownloadService : Service() {
     }
 
     override fun onDestroy() {
+        main.removeCallbacks(stopWhenIdle)
         executor.shutdown()
         release()
         super.onDestroy()
@@ -137,15 +149,18 @@ class DownloadService : Service() {
         private const val CHANNEL = "downloads"
         private const val NOTIFICATION_ID = 7001
         private const val WAKE_LOCK_TIMEOUT = 60 * 60 * 1000L
+        private const val IDLE_DELAY = 10_000L
         private const val EXTRA_URL = "url"
         private const val EXTRA_QUALITY = "quality"
+        private const val EXTRA_VARIANT = "variant"
         private const val EXTRA_TASK = "task"
 
-        fun enqueue(context: Context, url: String, quality: String): Int {
+        fun enqueue(context: Context, url: String, quality: String, variant: String): Int {
             val taskId = DownloadTasks.create(url)
             val intent = Intent(context, DownloadService::class.java)
                 .putExtra(EXTRA_URL, url)
                 .putExtra(EXTRA_QUALITY, quality)
+                .putExtra(EXTRA_VARIANT, variant)
                 .putExtra(EXTRA_TASK, taskId)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 context.startForegroundService(intent)

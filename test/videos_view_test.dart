@@ -81,7 +81,7 @@ void main() {
     expect(find.text('1:02:03'), findsNothing);
   });
 
-  testWidgets('pulsar un vídeo avisa de que aún no se puede', (tester) async {
+  testWidgets('pulsar un vídeo ofrece reproducir o encolar', (tester) async {
     await pumpApp(
       tester,
       videos: FakeVideoRepository(popularVideos: [video('a')]),
@@ -90,7 +90,8 @@ void main() {
     await tester.tap(find.text('Vídeo a'));
     await tester.pump();
 
-    expect(find.text('Todavía no está disponible'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
+    expect(find.text('Añadir a la cola'), findsOneWidget);
   });
 
   testWidgets('pulsar un directo avisa sin consultar nada', (tester) async {
@@ -145,6 +146,7 @@ void main() {
     await tester.pump();
 
     expect(videos.asked, isEmpty);
-    expect(find.text('Todavía no está disponible'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
+    expect(find.text('Añadir a la cola'), findsOneWidget);
   });
 }

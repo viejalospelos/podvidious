@@ -5,6 +5,7 @@ import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/contracts/download_engine.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
+import 'package:podtube/app/application/models/audio_variant.dart';
 import 'package:podtube/app/application/models/download_task.dart';
 import 'package:podtube/app/application/models/engine_versions.dart';
 import 'package:podtube/app/application/services/engine_failure.dart';
@@ -20,13 +21,21 @@ class DownloadEngineImpl implements DownloadEngine {
   );
 
   @override
-  Future<Either<Failure, int>> enqueue(String url, AudioQuality quality) =>
-      _guard(
-        () async => (await _methods.invokeMethod<int>('enqueue', {
-          'url': url,
-          'quality': quality.name,
-        }))!,
-      );
+  Future<Either<Failure, int>> enqueue(
+    String url,
+    AudioQuality quality,
+    AudioVariant variant,
+  ) => _guard(
+    () async => (await _methods.invokeMethod<int>('enqueue', {
+      'url': url,
+      'quality': quality.name,
+      'variant': variant.name,
+    }))!,
+  );
+
+  @override
+  Future<void> cancel(int taskId) =>
+      _methods.invokeMethod<void>('cancel', {'id': taskId});
 
   @override
   Future<String> audioDirectory() async =>

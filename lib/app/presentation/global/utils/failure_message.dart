@@ -16,6 +16,8 @@ String failureMessage(Translations t, Failure failure) {
     FailureCode.tokenNotRevoked => errors.tokenNotRevoked,
     FailureCode.playlistUrl => errors.playlistUrl,
     FailureCode.membersOnly => t.global.reasonMembers,
+    FailureCode.noAudio => errors.noAudio,
+    FailureCode.cancelled => errors.cancelled,
     FailureCode.nothingDownloaded => errors.nothingDownloaded,
     FailureCode.updateHashMismatch => errors.updateHashMismatch(detail: detail),
     FailureCode.updateNoEjsVersion => errors.updateNoEjsVersion,

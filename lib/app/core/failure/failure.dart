@@ -10,6 +10,8 @@ enum FailureCode {
   tokenNotRevoked,
   playlistUrl,
   membersOnly,
+  noAudio,
+  cancelled,
   nothingDownloaded,
   updateHashMismatch,
   updateNoEjsVersion,

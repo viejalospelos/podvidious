@@ -19,7 +19,13 @@ class PodtubeAudioHandler extends BaseAudioHandler with SeekHandler {
   @override
   Future<void> playMediaItem(MediaItem mediaItem) async {
     this.mediaItem.add(mediaItem);
-    await _player.setFilePath(mediaItem.extras!['path'] as String);
+    final duration = await _player.setFilePath(
+      mediaItem.extras!['path'] as String,
+    );
+    // La del archivo es la buena: la lista puede no traerla (shorts).
+    if (duration != null) {
+      this.mediaItem.add(mediaItem.copyWith(duration: duration));
+    }
     await play();
   }
 
@@ -41,12 +47,16 @@ class PodtubeAudioHandler extends BaseAudioHandler with SeekHandler {
   @override
   Future<void> stop() async {
     await _player.stop();
+    // Sin nada cargado, el minirreproductor desaparece.
+    mediaItem.add(null);
     await super.stop();
   }
 
   void _publishState() {
-    final completed = _player.processingState == ProcessingState.completed;
-    final playing = _player.playing && !completed;
+    // Al terminar sigue contando como «sonando»: así el servicio no deja el
+    // primer plano mientras la cola pasa al siguiente. Si no hay siguiente, la
+    // cola pausa.
+    final playing = _player.playing;
 
     playbackState.add(
       PlaybackState(

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
+import 'package:podtube/app/application/models/audio_variant.dart';
 import 'package:podtube/app/application/models/download_task.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/download_engine_impl.dart';
 
@@ -57,14 +58,21 @@ void main() {
     answer = (call) => call.method == 'enqueue' ? 7 : null;
     final engine = DownloadEngineImpl();
 
-    final id = await engine.enqueue('https://youtu.be/abc', AudioQuality.low);
+    final id = await engine.enqueue(
+      'https://youtu.be/abc',
+      AudioQuality.low,
+      AudioVariant.leveled,
+    );
+    await engine.cancel(7);
     await engine.setNotificationLanguage('en');
 
     expect((id as Right).value, 7);
     expect(calls.first.arguments, {
       'url': 'https://youtu.be/abc',
       'quality': 'low',
+      'variant': 'leveled',
     });
+    expect(calls[1].arguments, {'id': 7});
     expect(calls.last.method, 'setLanguage');
     expect(calls.last.arguments, {'code': 'en'});
   });

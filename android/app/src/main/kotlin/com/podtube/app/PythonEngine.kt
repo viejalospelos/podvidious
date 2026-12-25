@@ -9,6 +9,9 @@ import java.io.File
 /** Python llama a este objeto mientras descarga. */
 interface ProgressListener {
     fun onProgress(downloaded: Long, total: Long, title: String?)
+
+    /** Se consulta durante la descarga para abandonarla. */
+    fun isCancelled(): Boolean
 }
 
 /** Acceso a `engine.py`. Todas las llamadas bloquean: nunca desde el hilo principal. */
@@ -28,11 +31,18 @@ object PythonEngine {
         }
     }
 
-    fun download(context: Context, url: String, quality: String, listener: ProgressListener): String =
+    fun download(
+        context: Context,
+        url: String,
+        quality: String,
+        variant: String,
+        listener: ProgressListener,
+    ): String =
         module(context).callAttr(
             "download",
             url,
             quality,
+            variant,
             audioDir(context).path,
             File(context.cacheDir, "partial").path,
             File(context.cacheDir, "yt-dlp").path,

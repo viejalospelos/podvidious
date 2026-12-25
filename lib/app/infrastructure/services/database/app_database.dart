@@ -12,11 +12,39 @@ class SettingsEntries extends Table {
   Set<Column<Object>> get primaryKey => {name};
 }
 
-@DriftDatabase(tables: [SettingsEntries])
+/// La cola, en orden. El vídeo y su audio van como JSON.
+class QueueEntries extends Table {
+  TextColumn get videoId => text()();
+  IntColumn get position => integer()();
+  TextColumn get data => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {videoId};
+}
+
+/// Vídeos sin formato de solo audio.
+class NoAudioEntries extends Table {
+  TextColumn get videoId => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {videoId};
+}
+
+@DriftDatabase(tables: [SettingsEntries, QueueEntries, NoAudioEntries])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'podtube'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.createTable(queueEntries);
+        await migrator.createTable(noAudioEntries);
+      }
+    },
+  );
 }

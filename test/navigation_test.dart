@@ -22,12 +22,21 @@ Future<void> pumpApp(
   FakeVideoRepository? videos,
   FakeChannelRepository? channels,
   FakePlaylistRepository? playlists,
+  FakeQueueRepository? queue,
+  FakeAudioHandler? audio,
 }) async {
   LocaleSettings.setLocaleSync(locale);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        audioHandlerProvider.overrideWithValue(FakeAudioHandler()),
+        audioHandlerProvider.overrideWithValue(audio ?? FakeAudioHandler()),
+        playbackPositionProvider.overrideWith(
+          (ref) => Stream.value(Duration.zero),
+        ),
+        queueRepositoryProvider.overrideWithValue(
+          queue ?? FakeQueueRepository(),
+        ),
+        audioFilesProvider.overrideWithValue(FakeAudioFiles()),
         downloadEngineProvider.overrideWithValue(
           engine ?? FakeDownloadEngine(),
         ),

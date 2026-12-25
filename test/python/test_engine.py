@@ -8,6 +8,7 @@ import os
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(
@@ -124,6 +125,105 @@ class SetupTest(unittest.TestCase):
 
         self.assertEqual(engine._active, "2026.01.01")
         self.assertNotIn(os.path.join(self.updates, "2026.2.1"), sys.path)
+
+
+class FakeDownloadError(Exception):
+    pass
+
+
+class FakeCancelled(Exception):
+    pass
+
+
+class DownloadTest(unittest.TestCase):
+    """`download` con un yt-dlp de mentira."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = folder.name
+        self.options = []
+        self.outcomes = []  # un error o None (descarga bien) por intento
+        self.cancelled = False
+        test = self
+
+        class YoutubeDL:
+            def __init__(self, options):
+                test.options.append(options)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def extract_info(self, url, download):
+                error = test.outcomes.pop(0)
+                if error:
+                    raise FakeDownloadError(error)
+                path = os.path.join(test.folder, "abc.m4a")
+                with open(path, "w") as file:
+                    file.write("audio")
+                return {"id": "abc", "requested_downloads": [{"filepath": path}]}
+
+        utils = SimpleNamespace(
+            DownloadError=FakeDownloadError,
+            DownloadCancelled=FakeCancelled,
+            match_filter_func=lambda text: text,
+        )
+        fake = SimpleNamespace(YoutubeDL=YoutubeDL, utils=utils)
+        patcher = mock.patch.dict(sys.modules, {"yt_dlp": fake})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def download(self, *outcomes, variant="original"):
+        self.outcomes = list(outcomes)
+        listener = SimpleNamespace(isCancelled=lambda: self.cancelled)
+        return json.loads(
+            engine.download(
+                "u", "high", variant, self.folder, "tmp", "cache", "/qjs", listener
+            )
+        )
+
+    def test_primero_visionos_sin_javascript(self):
+        self.assertEqual(self.download(None)["id"], "abc")
+
+        (first,) = self.options
+        self.assertEqual(first["js_runtimes"], {})
+        self.assertEqual(
+            first["extractor_args"]["youtube"]["player_client"], ["visionos"]
+        )
+
+    def test_si_falla_repite_con_los_clientes_por_defecto(self):
+        self.download("HTTP Error 403", None)
+
+        self.assertEqual(self.options[1]["js_runtimes"], {"quickjs": {"path": "/qjs"}})
+        self.assertNotIn("extractor_args", self.options[1])
+
+    def test_original_o_nivelado(self):
+        self.download(None)
+        self.download(None, variant="leveled")
+
+        self.assertEqual(self.options[0]["format"], "ba[format_id!*=drc]/ba")
+        self.assertEqual(self.options[1]["format"], "ba[format_id*=drc]/ba")
+
+    def test_sin_formato_de_audio(self):
+        error = "ERROR: Requested format is not available"
+        with self.assertRaisesRegex(RuntimeError, "PODTUBE_NO_AUDIO"):
+            self.download(error, error)
+
+    def test_lo_de_miembros_no_se_reintenta(self):
+        with self.assertRaisesRegex(RuntimeError, "members-only"):
+            self.download("Join this channel to get access to members-only content")
+
+        self.assertEqual(len(self.options), 1)
+
+    def test_cancelada_antes_de_empezar(self):
+        self.cancelled = True
+        with self.assertRaisesRegex(RuntimeError, "PODTUBE_CANCELLED"):
+            self.download(None)
+
+        self.assertEqual(self.options, [])
 
 
 if __name__ == "__main__":

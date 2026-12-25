@@ -7,27 +7,91 @@ import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/models/video.dart';
 import 'package:podtube/app/application/models/video_availability.dart';
 import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
 import 'package:podtube/app/presentation/global/utils/failure_message.dart';
 
 /// Qué pasa al pulsar un vídeo.
 void openVideo(BuildContext context, Video video) {
   if (!video.needsCheck) {
-    _play(context);
+    _showOptions(context, video);
     return;
   }
   showDialog<void>(
     context: context,
-    builder: (_) =>
-        _UnavailableDialog(video, onAvailable: () => _play(context)),
+    builder: (_) => _UnavailableDialog(
+      video,
+      onAvailable: () => _showOptions(context, video),
+    ),
   );
 }
 
-void _play(BuildContext context) {
-  // Reproducir y encolar llegan en el paso 8.
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(context.t.global.comingSoon)));
+void _showOptions(BuildContext context, Video video) {
+  final messenger = ScaffoldMessenger.of(context);
+  showModalBottomSheet<void>(
+    context: context,
+    // Por encima de la barra de pestañas y el minirreproductor.
+    useRootNavigator: true,
+    showDragHandle: true,
+    builder: (_) => _VideoOptions(video, messenger: messenger),
+  );
+}
+
+/// Qué hacer con un vídeo que se puede escuchar.
+class _VideoOptions extends ConsumerWidget {
+  const _VideoOptions(this.video, {required this.messenger});
+
+  final Video video;
+
+  /// El de la pantalla, para avisar cuando la hoja ya se ha cerrado.
+  final ScaffoldMessengerState messenger;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
+
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Text(
+              video.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.play_arrow),
+            title: Text(t.global.play),
+            onTap: () {
+              ref.read(queueControllerProvider.notifier).playNow(video);
+              Navigator.of(context).pop();
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.playlist_add),
+            title: Text(t.global.addToQueue),
+            onTap: () async {
+              final queue = ref.read(queueControllerProvider.notifier);
+              Navigator.of(context).pop();
+              final added = await queue.add(video);
+              messenger.showSnackBar(
+                SnackBar(
+                  content: Text(
+                    added ? t.global.added : t.global.alreadyQueued,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Explica por qué un vídeo no se puede escuchar todavía. Si al consultar su

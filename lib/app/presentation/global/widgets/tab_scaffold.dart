@@ -5,10 +5,18 @@ import 'package:podtube/app/presentation/routes/app_tab.dart';
 
 /// Pantalla principal de una pestaña: título y buscador.
 class TabScaffold extends StatelessWidget {
-  const TabScaffold({super.key, required this.tab, required this.body});
+  const TabScaffold({
+    super.key,
+    required this.tab,
+    required this.body,
+    this.actions = const [],
+  });
 
   final AppTab tab;
   final Widget body;
+
+  /// A la izquierda del buscador.
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -17,6 +25,7 @@ class TabScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text(tab.title(t)),
         actions: [
+          ...actions,
           IconButton(
             tooltip: t.global.search,
             icon: const Icon(Icons.search),

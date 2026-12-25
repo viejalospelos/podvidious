@@ -8,7 +8,6 @@
   "settings": "Configuración",
   "settingsTab": "Ajustes",
   "search": "Buscar",
-  "comingSoon": "Todavía no está disponible",
   "playbackChannel": "Reproducción",
   "retry": "Reintentar",
   "noResults": "Sin resultados",
@@ -59,5 +58,12 @@
   "videoCount": {
     "one": "{n} vídeo",
     "other": "{n} vídeos"
-  }
+  },
+  "play": "Reproducir",
+  "addToQueue": "Añadir a la cola",
+  "added": "Añadido a la cola",
+  "alreadyQueued": "Ya está en la cola",
+  "noAudioBadge": "Audio no disponible",
+  "preparing": "Preparando…",
+  "cancel": "Cancelar"
 }

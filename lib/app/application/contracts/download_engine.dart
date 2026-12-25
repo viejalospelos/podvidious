@@ -1,6 +1,7 @@
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
+import 'package:podtube/app/application/models/audio_variant.dart';
 import 'package:podtube/app/application/models/download_task.dart';
 import 'package:podtube/app/application/models/engine_versions.dart';
 
@@ -9,7 +10,14 @@ abstract class DownloadEngine {
   Stream<DownloadTask> get tasks;
 
   /// Encola una descarga y devuelve el id de su tarea.
-  Future<Either<Failure, int>> enqueue(String url, AudioQuality quality);
+  Future<Either<Failure, int>> enqueue(
+    String url,
+    AudioQuality quality,
+    AudioVariant variant,
+  );
+
+  /// Abandona una tarea, esté esperando o descargando.
+  Future<void> cancel(int taskId);
 
   Future<String> audioDirectory();
 

@@ -8,7 +8,6 @@
   "settings": "Settings",
   "settingsTab": "Settings",
   "search": "Search",
-  "comingSoon": "Not available yet",
   "playbackChannel": "Playback",
   "retry": "Retry",
   "noResults": "No results",
@@ -59,5 +58,12 @@
   "videoCount": {
     "one": "{n} video",
     "other": "{n} videos"
-  }
+  },
+  "play": "Play",
+  "addToQueue": "Add to queue",
+  "added": "Added to the queue",
+  "alreadyQueued": "Already in the queue",
+  "noAudioBadge": "No audio",
+  "preparing": "Preparing…",
+  "cancel": "Cancel"
 }

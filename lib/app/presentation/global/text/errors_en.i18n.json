@@ -10,5 +10,7 @@
   "nothingDownloaded": "Nothing was downloaded (is it a live stream?).",
   "updateHashMismatch": "The download of {detail} is corrupted.",
   "updateNoEjsVersion": "Could not find the yt-dlp-ejs version required by yt-dlp.",
-  "sessionExpired": "Your session is no longer valid. Log in again in Settings."
+  "sessionExpired": "Your session is no longer valid. Log in again in Settings.",
+  "noAudio": "This video has no audio available.",
+  "cancelled": "Download cancelled."
 }
