@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podvidious/app/core/either/either.dart';
 import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
 
 import 'fakes.dart';
 import 'navigation_test.dart' show pumpApp;
@@ -62,5 +63,61 @@ void main() {
 
     expect(instance.checked, ['http://casa:3000']);
     expect(find.text('Conectado: Invidious 2026.1.1'), findsOneWidget);
+  });
+
+  MaterialApp app(WidgetTester tester) =>
+      tester.widget<MaterialApp>(find.byType(MaterialApp));
+
+  testWidgets('elegir interfaz clara, oscura o automática', (tester) async {
+    await pumpApp(tester);
+    await openSettings(tester);
+    expect(app(tester).themeMode, ThemeMode.system);
+
+    await tapOn(tester, 'Oscura');
+    expect(app(tester).themeMode, ThemeMode.dark);
+    await tapOn(tester, 'Clara');
+    expect(app(tester).themeMode, ThemeMode.light);
+    await tapOn(tester, 'Automática');
+    expect(app(tester).themeMode, ThemeMode.system);
+  });
+
+  testWidgets('elegir el color principal cambia el tema', (tester) async {
+    await pumpApp(tester);
+    await openSettings(tester);
+    final before = app(tester).theme!.colorScheme.primary;
+
+    await tapOn(tester, 'Color principal');
+    await tester.tap(find.byKey(const ValueKey(0xFF2196F3)));
+    await tester.pumpAndSettle();
+
+    final expected = ColorScheme.fromSeed(seedColor: const Color(0xFF2196F3));
+    expect(app(tester).theme!.colorScheme.primary, expected.primary);
+    expect(app(tester).theme!.colorScheme.primary, isNot(before));
+    expect(find.byType(BottomSheet), findsNothing);
+  });
+
+  testWidgets('la calidad va de baja a alta, con baja por defecto', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openSettings(tester);
+    final help = find.textContaining(
+      'más que suficiente para escuchar podcasts',
+    );
+    await tester.scrollUntilVisible(
+      help,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+
+    final selector = tester.widget<SegmentedButton<AudioQuality>>(
+      find.byType(SegmentedButton<AudioQuality>),
+    );
+    expect(selector.segments.map((s) => s.value), [
+      AudioQuality.low,
+      AudioQuality.medium,
+      AudioQuality.high,
+    ]);
+    expect(selector.selected, {AudioQuality.low});
   });
 }

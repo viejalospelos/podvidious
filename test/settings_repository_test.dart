@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:podvidious/app/application/models/app_settings.dart';
 import 'package:podvidious/app/application/models/audio_quality.dart';
 import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/application/models/appearance.dart';
 import 'package:podvidious/app/infrastructure/gateways_imp/settings_repository_impl.dart';
 import 'package:podvidious/app/infrastructure/services/database/app_database.dart';
 import 'package:sqlite3/open.dart';
@@ -22,11 +23,17 @@ void main() {
     final repository = SettingsRepositoryImpl(database);
 
     expect(await repository.load(), const AppSettings());
+    // En una instalación nueva: calidad baja, tema del móvil y el naranja.
+    expect(const AppSettings().quality, AudioQuality.low);
+    expect(const AppSettings().themeMode, AppThemeMode.system);
+    expect(const AppSettings().seedColor, seedColors.first);
 
     const settings = AppSettings(
       instanceUrl: 'http://casa:3000',
-      quality: AudioQuality.low,
+      quality: AudioQuality.high,
       variant: AudioVariant.leveled,
+      themeMode: AppThemeMode.light,
+      seedColor: 0xFF2196F3,
       languageCode: 'en',
     );
     await repository.save(settings);

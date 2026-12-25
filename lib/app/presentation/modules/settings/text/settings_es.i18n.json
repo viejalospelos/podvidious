@@ -23,5 +23,11 @@
   "startingPython": "Arrancando Python…",
   "pending": "Pendiente: {version}",
   "upToDate": "yt-dlp ya está al día",
-  "updated": "yt-dlp {version} descargado. Reinicia para usarlo."
+  "updated": "yt-dlp {version} descargado. Reinicia para usarlo.",
+  "qualityHelp": "La calidad baja es más que suficiente para escuchar podcasts y acelera la carga. Para listas musicales se recomienda alta.",
+  "appearance": "Visualización",
+  "themeSystem": "Automática",
+  "themeDark": "Oscura",
+  "themeLight": "Clara",
+  "seedColor": "Color principal"
 }

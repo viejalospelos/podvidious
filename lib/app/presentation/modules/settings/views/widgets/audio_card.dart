@@ -26,20 +26,24 @@ class AudioCard extends ConsumerWidget {
             SegmentedButton<AudioQuality>(
               segments: [
                 ButtonSegment(
-                  value: AudioQuality.high,
-                  label: Text(t.settings.qualityHigh),
+                  value: AudioQuality.low,
+                  label: Text(t.settings.qualityLow),
                 ),
                 ButtonSegment(
                   value: AudioQuality.medium,
                   label: Text(t.settings.qualityMedium),
                 ),
                 ButtonSegment(
-                  value: AudioQuality.low,
-                  label: Text(t.settings.qualityLow),
+                  value: AudioQuality.high,
+                  label: Text(t.settings.qualityHigh),
                 ),
               ],
               selected: {settings.quality},
               onSelectionChanged: (value) => controller.setQuality(value.first),
+            ),
+            Text(
+              t.settings.qualityHelp,
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
             Text(t.settings.volume, style: titles),

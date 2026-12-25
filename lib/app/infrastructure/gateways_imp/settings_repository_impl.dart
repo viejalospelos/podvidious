@@ -1,4 +1,5 @@
 import 'package:podvidious/app/application/contracts/settings_repository.dart';
+import 'package:podvidious/app/application/models/appearance.dart';
 import 'package:podvidious/app/application/models/app_settings.dart';
 import 'package:podvidious/app/application/models/audio_quality.dart';
 import 'package:podvidious/app/application/models/audio_variant.dart';
@@ -13,18 +14,25 @@ class SettingsRepositoryImpl implements SettingsRepository {
   static const _quality = 'quality';
   static const _variant = 'variant';
   static const _language = 'language';
+  static const _themeMode = 'themeMode';
+  static const _seedColor = 'seedColor';
 
   @override
   Future<AppSettings> load() async {
     final entries = await _database.select(_database.settingsEntries).get();
     final values = {for (final entry in entries) entry.name: entry.value};
 
+    const defaults = AppSettings();
+
     return AppSettings(
+      themeMode:
+          AppThemeMode.values.asNameMap()[values[_themeMode]] ??
+          defaults.themeMode,
+      seedColor: int.tryParse(values[_seedColor] ?? '') ?? defaults.seedColor,
       languageCode: values[_language],
       instanceUrl: values[_instanceUrl],
       quality:
-          AudioQuality.values.asNameMap()[values[_quality]] ??
-          AudioQuality.high,
+          AudioQuality.values.asNameMap()[values[_quality]] ?? defaults.quality,
       variant:
           AudioVariant.values.asNameMap()[values[_variant]] ??
           AudioVariant.original,
@@ -44,6 +52,14 @@ class SettingsRepositoryImpl implements SettingsRepository {
         );
       }
       batch.insertAllOnConflictUpdate(_database.settingsEntries, [
+        SettingsEntriesCompanion.insert(
+          name: _themeMode,
+          value: settings.themeMode.name,
+        ),
+        SettingsEntriesCompanion.insert(
+          name: _seedColor,
+          value: '${settings.seedColor}',
+        ),
         if (language != null)
           SettingsEntriesCompanion.insert(name: _language, value: language),
         if (url != null)

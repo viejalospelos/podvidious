@@ -3,6 +3,7 @@ import 'package:podvidious/app/providers.dart';
 import 'package:podvidious/app/application/models/app_settings.dart';
 import 'package:podvidious/app/application/models/audio_quality.dart';
 import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/application/models/appearance.dart';
 import 'package:podvidious/app/presentation/global/controllers/settings/apply_language.dart';
 
 final settingsControllerProvider =
@@ -27,6 +28,12 @@ class SettingsController extends Notifier<AppSettings> {
     await _save(state.copyWith(languageCode: code));
     await ref.read(downloadEngineProvider).setNotificationLanguage(code);
   }
+
+  Future<void> setThemeMode(AppThemeMode mode) =>
+      _save(state.copyWith(themeMode: mode));
+
+  Future<void> setSeedColor(int color) =>
+      _save(state.copyWith(seedColor: color));
 
   Future<void> _save(AppSettings settings) {
     state = settings;

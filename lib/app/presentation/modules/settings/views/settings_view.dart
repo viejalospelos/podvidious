@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:podvidious/app/presentation/global/widgets/tab_scaffold.dart';
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/audio_card.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/appearance_card.dart';
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/engine_card.dart';
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/instance_card.dart';
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/language_card.dart';
@@ -20,6 +21,7 @@ class SettingsView extends StatelessWidget {
           InstanceCard(),
           SessionCard(),
           AudioCard(),
+          AppearanceCard(),
           LanguageCard(),
           EngineCard(),
         ],
