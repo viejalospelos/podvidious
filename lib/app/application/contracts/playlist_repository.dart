@@ -19,4 +19,25 @@ abstract class PlaylistRepository {
     String playlistId, {
     int page = 1,
   });
+
+  /// Crea una lista privada y vacía. Devuelve su id.
+  Future<Either<Failure, String>> create(
+    String instanceUrl,
+    Session session,
+    String title,
+  );
+
+  /// Añade un vídeo al final de una lista.
+  Future<Either<Failure, void>> addVideo(
+    String instanceUrl,
+    Session session,
+    String playlistId,
+    String videoId,
+  );
+
+  Future<Either<Failure, void>> delete(
+    String instanceUrl,
+    Session session,
+    String playlistId,
+  );
 }

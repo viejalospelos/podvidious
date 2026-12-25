@@ -52,6 +52,7 @@ class QueueTile extends StatelessWidget {
                 url: video.thumbnail,
                 width: 112,
                 overlays: [
+                  if (playing) const PlayingOverlay(),
                   if (noAudio)
                     ThumbnailBadge(
                       t.global.noAudioBadge,

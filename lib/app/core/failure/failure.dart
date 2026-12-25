@@ -7,6 +7,7 @@ enum FailureCode {
   browserUnavailable,
   invalidToken,
   sessionExpired,
+  missingPermission,
   tokenNotRevoked,
   playlistUrl,
   membersOnly,

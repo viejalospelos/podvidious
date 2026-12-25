@@ -4,8 +4,10 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
+import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
 import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
 import 'package:podtube/app/presentation/modules/queue/views/widgets/queue_tile.dart';
+import 'package:podtube/app/presentation/modules/queue/views/widgets/save_playlist_dialog.dart';
 import 'package:podtube/app/presentation/routes/app_tab.dart';
 
 class QueueView extends HookConsumerWidget {
@@ -45,6 +47,15 @@ class QueueView extends HookConsumerWidget {
     return TabScaffold(
       tab: AppTab.queue,
       actions: [
+        // Las listas son de la cuenta: sin sesión no hay dónde guardar.
+        if (items.isNotEmpty && ref.watch(hasSessionProvider))
+          IconButton(
+            tooltip: t.queue.saveAsPlaylist,
+            icon: const Icon(Icons.save_outlined),
+            onPressed: () => saveQueueAsPlaylist(context, [
+              for (final item in items) item.id,
+            ]),
+          ),
         if (items.isNotEmpty)
           IconButton(
             tooltip: t.queue.clear,

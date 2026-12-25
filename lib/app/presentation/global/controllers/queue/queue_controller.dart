@@ -47,7 +47,9 @@ class QueueController extends Notifier<QueueState> {
   }
 
   Future<void> playNow(Video video) => _queue.playNow(video);
+  Future<void> playAll(List<Video> videos) => _queue.playAll(videos);
   Future<bool> add(Video video) => _queue.add(video);
+  Future<int> addAll(List<Video> videos) => _queue.addAll(videos);
   Future<void> playItem(String videoId) => _queue.playItem(videoId);
   Future<void> remove(String videoId) => _queue.remove(videoId);
   Future<void> move(int from, int to) => _queue.move(from, to);

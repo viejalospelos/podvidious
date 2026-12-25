@@ -5,5 +5,15 @@
   "clearBody": "Downloaded audio will be deleted too.",
   "confirmClear": "Clear",
   "downloaded": "Downloaded",
-  "notDownloaded": "Not downloaded"
+  "notDownloaded": "Not downloaded",
+  "saveAsPlaylist": "Save as playlist",
+  "playlistName": "Playlist name",
+  "save": "Save",
+  "saving": "Saving {done} of {total}…",
+  "saved": "Playlist “{name}” saved",
+  "savedPartially": {
+    "one": "Playlist “{name}” saved, but {n} video could not be added.",
+    "other": "Playlist “{name}” saved, but {n} videos could not be added."
+  },
+  "defaultName": "my_list_{date}"
 }

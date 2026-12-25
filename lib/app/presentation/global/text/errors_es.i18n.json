@@ -12,5 +12,6 @@
   "updateNoEjsVersion": "No se encontró la versión de yt-dlp-ejs que necesita yt-dlp.",
   "sessionExpired": "La sesión ya no es válida. Vuelve a iniciar sesión en Ajustes.",
   "noAudio": "Este vídeo no tiene audio disponible.",
-  "cancelled": "Descarga cancelada."
+  "cancelled": "Descarga cancelada.",
+  "missingPermission": "La app no tiene permiso para cambiar tus listas. Cierra sesión en Ajustes y vuelve a entrar."
 }

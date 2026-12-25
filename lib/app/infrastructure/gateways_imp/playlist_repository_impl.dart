@@ -83,6 +83,77 @@ class PlaylistRepositoryImpl implements PlaylistRepository {
     }
   }
 
+  @override
+  Future<Either<Failure, String>> create(
+    String instanceUrl,
+    Session session,
+    String title,
+  ) async {
+    final result = await _write(
+      instanceUrl,
+      (dio) => dio.post<Object?>(
+        '/api/v1/auth/playlists',
+        data: {'title': title, 'privacy': 'private'},
+        options: authorization(session),
+      ),
+    );
+
+    return switch (result) {
+      Left(value: final failure) => Either.left(failure),
+      Right(value: {'playlistId': final String id}) => Either.right(id),
+      Right() => Either.left(_invalid),
+    };
+  }
+
+  @override
+  Future<Either<Failure, void>> addVideo(
+    String instanceUrl,
+    Session session,
+    String playlistId,
+    String videoId,
+  ) => _write(
+    instanceUrl,
+    (dio) => dio.post<Object?>(
+      '/api/v1/auth/playlists/$playlistId/videos',
+      data: {'videoId': videoId},
+      options: authorization(session),
+    ),
+  );
+
+  @override
+  Future<Either<Failure, void>> delete(
+    String instanceUrl,
+    Session session,
+    String playlistId,
+  ) => _write(
+    instanceUrl,
+    (dio) => dio.delete<Object?>(
+      '/api/v1/auth/playlists/$playlistId',
+      options: authorization(session),
+    ),
+  );
+
+  Future<Either<Failure, Object?>> _write(
+    String instanceUrl,
+    Future<Response<Object?>> Function(Dio dio) request,
+  ) async {
+    final dio = client(instanceUrl);
+    try {
+      return Either.right((await request(dio)).data);
+    } on DioException catch (e) {
+      // Un token anterior a las listas propias no tiene permiso para escribir.
+      final body = e.response?.data;
+      final missing = body is Map && '${body['error']}' == 'Invalid scope';
+      return Either.left(
+        missing
+            ? const Failure(FailureCode.missingPermission)
+            : failureFromAuthorized(e),
+      );
+    } finally {
+      dio.close();
+    }
+  }
+
   /// La miniatura de la lista o, si no la da, la de su primer vídeo.
   String? _thumbnail(Map<dynamic, dynamic> item, String instanceUrl) {
     final own = item['playlistThumbnail'];

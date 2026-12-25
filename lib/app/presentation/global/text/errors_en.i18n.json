@@ -12,5 +12,6 @@
   "updateNoEjsVersion": "Could not find the yt-dlp-ejs version required by yt-dlp.",
   "sessionExpired": "Your session is no longer valid. Log in again in Settings.",
   "noAudio": "This video has no audio available.",
-  "cancelled": "Download cancelled."
+  "cancelled": "Download cancelled.",
+  "missingPermission": "The app is not allowed to change your playlists. Log out in Settings and log in again."
 }

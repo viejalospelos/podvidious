@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/application/models/video.dart';
 import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
@@ -7,23 +8,26 @@ import 'package:podtube/app/presentation/global/utils/formats.dart';
 import 'package:podtube/app/presentation/global/widgets/thumbnail.dart';
 
 /// Fila de un vídeo: miniatura con la duración, título, canal y antigüedad.
-class VideoTile extends StatelessWidget {
+class VideoTile extends ConsumerWidget {
   const VideoTile(this.video, {super.key, required this.onTap});
 
   final Video video;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
     final theme = Theme.of(context);
+    final playing = ref.watch(
+      currentVideoIdProvider.select((id) => id.value == video.id),
+    );
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
     final published = video.published;
     final views = video.views ?? 0;
 
-    return InkWell(
+    final row = InkWell(
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -81,6 +85,14 @@ class VideoTile extends StatelessWidget {
         ),
       ),
     );
+
+    // `Material` para que la onda al pulsar se vea sobre el color.
+    return Material(
+      color: playing
+          ? theme.colorScheme.secondaryContainer
+          : Colors.transparent,
+      child: row,
+    );
   }
 }
 
@@ -137,6 +149,9 @@ class _Thumbnail extends ConsumerWidget {
     final noAudio = ref.watch(
       queueControllerProvider.select((q) => q.noAudio.contains(video.id)),
     );
+    final playing = ref.watch(
+      currentVideoIdProvider.select((id) => id.value == video.id),
+    );
 
     final badge = video.live
         ? t.global.live
@@ -152,6 +167,8 @@ class _Thumbnail extends ConsumerWidget {
     return Thumbnail(
       url: video.thumbnail,
       overlays: [
+        // Debajo de las etiquetas, que se sigan leyendo.
+        if (playing) const PlayingOverlay(),
         // Directo ya terminado, en la esquina opuesta a la duración.
         if (video.recorded)
           Positioned(

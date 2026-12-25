@@ -1,0 +1,14 @@
+{
+  "delete": "Borrar lista",
+  "deleteTitle": "¿Borrar «{name}»?",
+  "deleteBody": "Se borrará de tu cuenta de Invidious. No se puede deshacer.",
+  "confirmDelete": "Borrar",
+  "deleted": "Lista borrada",
+  "queued": {
+    "one": "{n} vídeo añadido a la cola",
+    "other": "{n} vídeos añadidos a la cola"
+  },
+  "nothingNew": "Ya estaban todos en la cola",
+  "nothingToPlay": "No hay ningún vídeo que se pueda escuchar",
+  "enqueue": "Encolar"
+}

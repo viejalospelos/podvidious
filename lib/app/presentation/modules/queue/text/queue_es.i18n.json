@@ -5,5 +5,15 @@
   "clearBody": "También se borrarán los audios descargados.",
   "confirmClear": "Vaciar",
   "downloaded": "Descargado",
-  "notDownloaded": "Sin descargar"
+  "notDownloaded": "Sin descargar",
+  "saveAsPlaylist": "Guardar como lista",
+  "playlistName": "Nombre de la lista",
+  "save": "Guardar",
+  "saving": "Guardando {done} de {total}…",
+  "saved": "Lista «{name}» guardada",
+  "savedPartially": {
+    "one": "Lista «{name}» guardada, pero {n} vídeo no se pudo añadir.",
+    "other": "Lista «{name}» guardada, pero {n} vídeos no se pudieron añadir."
+  },
+  "defaultName": "mi_lista_{date}"
 }

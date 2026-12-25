@@ -1,0 +1,14 @@
+{
+  "delete": "Delete playlist",
+  "deleteTitle": "Delete “{name}”?",
+  "deleteBody": "It will be removed from your Invidious account. This cannot be undone.",
+  "confirmDelete": "Delete",
+  "deleted": "Playlist deleted",
+  "queued": {
+    "one": "{n} video added to the queue",
+    "other": "{n} videos added to the queue"
+  },
+  "nothingNew": "They were all in the queue already",
+  "nothingToPlay": "There is no video that can be played",
+  "enqueue": "Queue"
+}

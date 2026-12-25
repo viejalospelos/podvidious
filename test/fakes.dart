@@ -290,6 +290,8 @@ class RoutesAdapter implements HttpClientAdapter {
   final Map<String, (int, Object)> routes;
   final requests = <Uri>[];
   final headers = <Map<String, dynamic>>[];
+  final methods = <String>[];
+  final bodies = <Object?>[];
 
   @override
   Future<ResponseBody> fetch(
@@ -299,6 +301,8 @@ class RoutesAdapter implements HttpClientAdapter {
   ) async {
     requests.add(options.uri);
     headers.add(options.headers);
+    methods.add(options.method);
+    bodies.add(options.data);
     final (status, body) = routes[options.uri.path]!;
     return ResponseBody.fromString(
       jsonEncode(body),
@@ -370,6 +374,49 @@ class FakePlaylistRepository implements PlaylistRepository {
   final List<List<Video>> pages;
   FailureCode? error;
   final requested = <(String, int)>[];
+
+  final created = <String>[];
+  final addedVideos = <String>[];
+  final deletedLists = <String>[];
+
+  /// Vídeos que la instancia no deja añadir.
+  final rejected = <String>{};
+
+  @override
+  Future<Either<Failure, String>> create(
+    String instanceUrl,
+    Session session,
+    String title,
+  ) async {
+    if (error != null) return Either.left(Failure(error!));
+    created.add(title);
+    return Either.right('IVPL-nueva');
+  }
+
+  @override
+  Future<Either<Failure, void>> addVideo(
+    String instanceUrl,
+    Session session,
+    String playlistId,
+    String videoId,
+  ) async {
+    if (rejected.contains(videoId)) {
+      return Either.left(const Failure(FailureCode.instanceError));
+    }
+    addedVideos.add(videoId);
+    return Either.right(null);
+  }
+
+  @override
+  Future<Either<Failure, void>> delete(
+    String instanceUrl,
+    Session session,
+    String playlistId,
+  ) async {
+    if (error != null) return Either.left(Failure(error!));
+    deletedLists.add(playlistId);
+    return Either.right(null);
+  }
 
   @override
   Future<Either<Failure, List<Playlist>>> playlists(

@@ -93,4 +93,36 @@ void main() {
       FailureCode.sessionExpired,
     );
   });
+
+  test('crea una lista privada, añade vídeos y la borra', () async {
+    final adapter = RoutesAdapter({
+      '/api/v1/auth/playlists': (201, {'title': 't', 'playlistId': 'IVPL9'}),
+      '/api/v1/auth/playlists/IVPL9/videos': (201, <String, Object>{}),
+      '/api/v1/auth/playlists/IVPL9': (204, ''),
+    });
+    final lists = repository(adapter);
+
+    final id = (await lists.create(url, session, 'Coche') as Right).value;
+    await lists.addVideo(url, session, id, 'abc');
+    final deleted = await lists.delete(url, session, id);
+
+    expect(id, 'IVPL9');
+    expect(deleted, isA<Right>());
+    expect(adapter.methods, ['POST', 'POST', 'DELETE']);
+    expect(adapter.bodies[0], {'title': 'Coche', 'privacy': 'private'});
+    expect(adapter.bodies[1], {'videoId': 'abc'});
+  });
+
+  test('un token sin permiso de escritura se distingue', () async {
+    final adapter = RoutesAdapter({
+      '/api/v1/auth/playlists': (403, {'error': 'Invalid scope'}),
+    });
+
+    final result = await repository(adapter).create(url, session, 'Coche');
+
+    expect(
+      ((result as Left).value as Failure).code,
+      FailureCode.missingPermission,
+    );
+  });
 }

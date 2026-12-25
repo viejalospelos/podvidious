@@ -85,37 +85,56 @@ class PlayQueue {
   }
 
   /// «Reproducir»: la cola pasa a ser solo este vídeo.
-  Future<void> playNow(Video video) async {
+  Future<void> playNow(Video video) => playAll([video]);
+
+  /// La cola pasa a ser [videos], y suena el primero.
+  Future<void> playAll(List<Video> videos) async {
     await restore();
-    final item = QueueItem(video, audio: _item(video.id)?.audio);
+    final seen = <String>{};
+    final items = [
+      for (final video in videos)
+        if (seen.add(video.id))
+          // Lo ya descargado se aprovecha.
+          QueueItem(video, audio: _item(video.id)?.audio),
+    ];
+    if (items.isEmpty) return;
+    final first = items.first;
     _advancing = false;
 
     for (final id in _state.downloading.keys.toList()) {
-      if (id != video.id) _cancel(id);
+      if (id != first.id) _cancel(id);
     }
-    if (playback.currentId != video.id) await playback.stop();
+    if (playback.currentId != first.id) await playback.stop();
     _emit(
       _state.copyWith(
-        items: [item],
-        pendingId: item.audio == null ? video.id : null,
+        items: items,
+        pendingId: first.audio == null ? first.id : null,
       ),
     );
     await repository.save(_state.items);
-    await files.deleteAllExcept({video.id});
+    await files.deleteAllExcept(seen);
 
-    if (item.audio != null) await playback.play(item);
+    if (first.audio != null) await playback.play(first);
     await _schedule();
   }
 
   /// «Añadir a la cola»: al final. `false` si ya estaba.
-  Future<bool> add(Video video) async {
-    await restore();
-    if (_item(video.id) != null) return false;
+  Future<bool> add(Video video) async => await addAll([video]) > 0;
 
-    _emit(_state.copyWith(items: [..._state.items, QueueItem(video)]));
+  /// Añade al final los que no estén. Devuelve cuántos.
+  Future<int> addAll(List<Video> videos) async {
+    await restore();
+    final seen = {for (final item in _state.items) item.id};
+    final added = [
+      for (final video in videos)
+        if (seen.add(video.id)) QueueItem(video),
+    ];
+    if (added.isEmpty) return 0;
+
+    _emit(_state.copyWith(items: [..._state.items, ...added]));
     await repository.save(_state.items);
     await _schedule();
-    return true;
+    return added.length;
   }
 
   /// Salta a un elemento de la cola sin vaciarla.

@@ -4,6 +4,7 @@ import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
 import 'package:podtube/app/presentation/modules/playlists/controller/state/playlist_videos_state.dart';
+import 'package:podtube/app/application/models/video.dart';
 
 final playlistVideosControllerProvider = NotifierProvider.autoDispose
     .family<PlaylistVideosController, PlaylistVideosState, String>(
@@ -30,6 +31,21 @@ class PlaylistVideosController extends Notifier<PlaylistVideosState> {
   Future<void> loadMore() async {
     if (state.loading || !state.hasMore || state.failure != null) return;
     await _load(state.page + 1);
+  }
+
+  /// Carga las páginas que falten y devuelve los vídeos que se pueden
+  /// escuchar. `null` si alguna página falla.
+  Future<List<Video>?> loadAll() async {
+    while (state.hasMore && state.failure == null) {
+      final page = state.page;
+      await _load(page + 1);
+      if (!ref.mounted || state.page == page) break;
+    }
+    if (!ref.mounted || state.failure != null) return null;
+    return [
+      for (final video in state.videos)
+        if (!video.unavailable) video,
+    ];
   }
 
   /// Repite lo que falló: la primera página o la siguiente.

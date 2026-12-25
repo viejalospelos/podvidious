@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:podtube/app/providers.dart';
 
 /// Miniatura de 16:9 con etiquetas encima.
 class Thumbnail extends StatelessWidget {
@@ -151,6 +153,31 @@ class _NetworkThumbnailState extends State<_NetworkThumbnail> {
       return widget.placeholder;
     },
   );
+}
+
+/// Oscurece la miniatura de lo que se está escuchando, con un play mientras
+/// suena y una pausa cuando está parado.
+class PlayingOverlay extends ConsumerWidget {
+  const PlayingOverlay({super.key});
+
+  static const playingIcon = Icons.play_arrow_rounded;
+  static const pausedIcon = Icons.pause_rounded;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final playing = ref.watch(isPlayingProvider).value ?? false;
+
+    return Positioned.fill(
+      child: ColoredBox(
+        color: Colors.black54,
+        child: Icon(
+          playing ? playingIcon : pausedIcon,
+          color: Colors.white,
+          size: 40,
+        ),
+      ),
+    );
+  }
 }
 
 /// Texto sobre fondo oscuro en la esquina inferior derecha de una miniatura.

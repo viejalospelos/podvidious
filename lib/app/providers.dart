@@ -31,6 +31,19 @@ final queueRepositoryProvider = Provider<QueueRepository>(
   (ref) => throw UnimplementedError(),
 );
 
+/// El vídeo cargado en el reproductor, para marcarlo en las listas.
+final currentVideoIdProvider = StreamProvider<String?>(
+  (ref) => ref.watch(audioHandlerProvider).mediaItem.map((item) => item?.id),
+);
+
+/// Si está sonando o en pausa.
+final isPlayingProvider = StreamProvider<bool>(
+  (ref) => ref
+      .watch(audioHandlerProvider)
+      .playbackState
+      .map((state) => state.playing),
+);
+
 /// Por dónde va la reproducción. Aparte para poder sustituirla en los tests.
 final playbackPositionProvider = StreamProvider<Duration>(
   (ref) => AudioService.position,

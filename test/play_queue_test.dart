@@ -359,4 +359,27 @@ void main() {
     expect(ids(), ['c', 'a', 'b']);
     expect(engine.cancelled, [1]);
   });
+
+  test('«Reproducir» una lista sustituye la cola y suena el primero', () async {
+    await addAll(['x']);
+
+    await queue.playAll([video('a'), video('b'), video('a')]);
+    expect(ids(), ['a', 'b']);
+    expect(queue.state.pendingId, 'a');
+
+    engine.complete(engine.enqueued.length);
+    await settle();
+
+    expect(audio.played, ['a']);
+    expect(requested().last, 'b');
+  });
+
+  test('añadir una lista dice cuántos entran', () async {
+    await addAll(['a']);
+
+    final added = await queue.addAll([video('a'), video('b'), video('c')]);
+
+    expect(added, 2);
+    expect(ids(), ['a', 'b', 'c']);
+  });
 }
