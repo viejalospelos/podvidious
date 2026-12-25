@@ -6,16 +6,36 @@ import 'package:podvidious/app/presentation/modules/splash/views/splash_view.dar
 
 /// Enseña la pantalla de arranque mientras [initialize] prepara la app.
 class Bootstrap extends StatefulWidget {
-  const Bootstrap({super.key, required this.initialize});
+  const Bootstrap({
+    super.key,
+    required this.initialize,
+    this.minimum = Duration.zero,
+    this.visible,
+  });
 
   final Future<ProviderContainer> Function() initialize;
+
+  /// Lo menos que se ve la pantalla de arranque, para que no sea un destello.
+  final Duration minimum;
+
+  /// Cuándo se ve de verdad: desde ahí cuenta [minimum].
+  final Future<void>? visible;
 
   @override
   State<Bootstrap> createState() => _BootstrapState();
 }
 
 class _BootstrapState extends State<Bootstrap> {
-  late final Future<ProviderContainer> _container = widget.initialize();
+  late final Future<ProviderContainer> _container = _start();
+
+  /// La app se prepara mientras pasa el tiempo mínimo, no después.
+  Future<ProviderContainer> _start() async {
+    final shown = widget.visible ?? Future<void>.value();
+    final held = shown.then((_) => Future<void>.delayed(widget.minimum));
+    final container = await widget.initialize();
+    await held;
+    return container;
+  }
 
   @override
   Widget build(BuildContext context) {

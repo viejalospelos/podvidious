@@ -33,7 +33,14 @@ void main() {
         ),
       );
 
-  runApp(const Bootstrap(initialize: _initialize));
+  runApp(
+    Bootstrap(
+      initialize: _initialize,
+      // El tiempo cuenta desde que la barra está en pantalla.
+      minimum: const Duration(seconds: 2),
+      visible: binding.waitUntilFirstFrameRasterized,
+    ),
+  );
 }
 
 /// Todo lo que hace falta antes de enseñar la primera pantalla.
