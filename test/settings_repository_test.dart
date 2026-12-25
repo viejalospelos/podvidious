@@ -27,10 +27,15 @@ void main() {
       instanceUrl: 'http://casa:3000',
       quality: AudioQuality.low,
       variant: AudioVariant.leveled,
+      languageCode: 'en',
     );
     await repository.save(settings);
     await repository.save(settings);
 
     expect(await repository.load(), settings);
+
+    // Volver a «Del móvil» borra el idioma guardado.
+    await repository.save(settings.copyWith(languageCode: null));
+    expect((await repository.load()).languageCode, isNull);
   });
 }

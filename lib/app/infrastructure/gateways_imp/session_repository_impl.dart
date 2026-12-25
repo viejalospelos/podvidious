@@ -53,7 +53,7 @@ class SessionRepositoryImpl implements SessionRepository {
     }
     return opened
         ? Either.right(null)
-        : Either.left(const Failure('No se pudo abrir el navegador.'));
+        : Either.left(const Failure(FailureCode.browserUnavailable));
   }
 
   @override
@@ -65,9 +65,7 @@ class SessionRepositoryImpl implements SessionRepository {
 
     final session = sessionFromLink(link);
     if (session == null) {
-      return Either.left(
-        const Failure('La instancia no devolvió un token válido.'),
-      );
+      return Either.left(const Failure(FailureCode.invalidToken));
     }
 
     final dio = client(instanceUrl);

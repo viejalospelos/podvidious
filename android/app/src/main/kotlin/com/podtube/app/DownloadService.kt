@@ -39,7 +39,8 @@ class DownloadService : Service() {
             .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "podtube:download")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             notificationManager().createNotificationChannel(
-                NotificationChannel(CHANNEL, "Descargas", NotificationManager.IMPORTANCE_LOW))
+                NotificationChannel(
+                    CHANNEL, text(R.string.downloads_channel), NotificationManager.IMPORTANCE_LOW))
         }
     }
 
@@ -53,7 +54,7 @@ class DownloadService : Service() {
         val quality = intent.getStringExtra(EXTRA_QUALITY) ?: "high"
         val taskId = intent.getIntExtra(EXTRA_TASK, 0)
 
-        startInForeground(notification("Preparando descarga…", 0, 0))
+        startInForeground(notification(text(R.string.preparing_download), 0, 0))
         if (pending++ == 0) {
             wakeLock.acquire(WAKE_LOCK_TIMEOUT)
             wifiLock.acquire()
@@ -127,6 +128,8 @@ class DownloadService : Service() {
             .setOngoing(true)
             .build()
     }
+
+    private fun text(id: Int) = Language.localized(this).getString(id)
 
     private fun notificationManager() = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 

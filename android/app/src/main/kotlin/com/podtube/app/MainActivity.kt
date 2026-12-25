@@ -38,6 +38,10 @@ class MainActivity : AudioServiceActivity() {
                 "audioDir" -> result.success(PythonEngine.audioDir(context).path)
                 "versions" -> inBackground(result) { PythonEngine.versions(context) }
                 "update" -> inBackground(result) { PythonEngine.update(context) }
+                "setLanguage" -> {
+                    Language.set(context, call.argument("code"))
+                    result.success(null)
+                }
                 "restart" -> restart(context)
                 else -> result.notImplemented()
             }

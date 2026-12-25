@@ -1,0 +1,6 @@
+{
+  "title": "Your instance",
+  "help": "Address of your Invidious server.",
+  "instanceLabel": "Instance URL",
+  "connect": "Test and save"
+}

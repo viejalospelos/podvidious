@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:podtube/app/core/either/either.dart';
+import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podtube/app/presentation/global/utils/failure_message.dart';
 import 'package:podtube/app/presentation/modules/settings/controller/engine_controller.dart';
-import 'package:podtube/app/presentation/modules/settings/text/texts.dart';
 
 /// Versión de yt-dlp y su actualización.
 class EngineCard extends ConsumerWidget {
@@ -9,9 +11,26 @@ class EngineCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
     final state = ref.watch(engineControllerProvider);
     final controller = ref.read(engineControllerProvider.notifier);
     final versions = state.versions;
+    final pending = versions?.pending;
+
+    Future<void> update() async {
+      final result = await controller.update();
+      if (!context.mounted) return;
+      final message = switch (result) {
+        Left(value: final failure) => failureMessage(t, failure),
+        Right(value: (updated: true, :final version)) => t.settings.updated(
+          version: version,
+        ),
+        Right() => t.settings.upToDate,
+      };
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
+    }
 
     return Card(
       child: Padding(
@@ -20,32 +39,25 @@ class EngineCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            Text(
-              versions == null
-                  ? state.error ?? loadingEngineMsg
-                  : 'yt-dlp ${versions.active} (APK: ${versions.bundled})'
-                        '${versions.pending == null ? '' : '\nPendiente: ${versions.pending}'}',
-            ),
+            if (versions != null) ...[
+              Text('yt-dlp ${versions.active} (APK: ${versions.bundled})'),
+              if (pending != null) Text(t.settings.pending(version: pending)),
+            ] else if (state.failure != null)
+              Text(failureMessage(t, state.failure!))
+            else
+              Text(t.settings.startingPython),
             if (state.updating) const LinearProgressIndicator(),
             Row(
               spacing: 8,
               children: [
                 OutlinedButton(
-                  onPressed: state.updating || versions == null
-                      ? null
-                      : () async {
-                          final message = await controller.update();
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(
-                            context,
-                          ).showSnackBar(SnackBar(content: Text(message)));
-                        },
-                  child: const Text(updateLabel),
+                  onPressed: state.updating || versions == null ? null : update,
+                  child: Text(t.settings.update),
                 ),
-                if (versions?.pending != null)
+                if (pending != null)
                   FilledButton(
                     onPressed: controller.restart,
-                    child: const Text(restartLabel),
+                    child: Text(t.settings.restart),
                   ),
               ],
             ),

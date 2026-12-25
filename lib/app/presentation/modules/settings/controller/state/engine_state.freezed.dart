@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EngineState {
 
- EngineVersions? get versions; String? get error; bool get updating;
+ EngineVersions? get versions; Failure? get failure; bool get updating;
 /// Create a copy of EngineState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $EngineStateCopyWith<EngineState> get copyWith => _$EngineStateCopyWithImpl<Engi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EngineState&&(identical(other.versions, versions) || other.versions == versions)&&(identical(other.error, error) || other.error == error)&&(identical(other.updating, updating) || other.updating == updating));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EngineState&&(identical(other.versions, versions) || other.versions == versions)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.updating, updating) || other.updating == updating));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,versions,error,updating);
+int get hashCode => Object.hash(runtimeType,versions,failure,updating);
 
 @override
 String toString() {
-  return 'EngineState(versions: $versions, error: $error, updating: $updating)';
+  return 'EngineState(versions: $versions, failure: $failure, updating: $updating)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $EngineStateCopyWith<$Res>  {
   factory $EngineStateCopyWith(EngineState value, $Res Function(EngineState) _then) = _$EngineStateCopyWithImpl;
 @useResult
 $Res call({
- EngineVersions? versions, String? error, bool updating
+ EngineVersions? versions, Failure? failure, bool updating
 });
 
 
@@ -62,11 +62,11 @@ class _$EngineStateCopyWithImpl<$Res>
 
 /// Create a copy of EngineState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? versions = freezed,Object? error = freezed,Object? updating = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? versions = freezed,Object? failure = freezed,Object? updating = null,}) {
   return _then(_self.copyWith(
 versions: freezed == versions ? _self.versions : versions // ignore: cast_nullable_to_non_nullable
-as EngineVersions?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,updating: null == updating ? _self.updating : updating // ignore: cast_nullable_to_non_nullable
+as EngineVersions?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,updating: null == updating ? _self.updating : updating // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -152,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EngineVersions? versions,  String? error,  bool updating)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EngineVersions? versions,  Failure? failure,  bool updating)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EngineState() when $default != null:
-return $default(_that.versions,_that.error,_that.updating);case _:
+return $default(_that.versions,_that.failure,_that.updating);case _:
   return orElse();
 
 }
@@ -173,10 +173,10 @@ return $default(_that.versions,_that.error,_that.updating);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EngineVersions? versions,  String? error,  bool updating)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EngineVersions? versions,  Failure? failure,  bool updating)  $default,) {final _that = this;
 switch (_that) {
 case _EngineState():
-return $default(_that.versions,_that.error,_that.updating);case _:
+return $default(_that.versions,_that.failure,_that.updating);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -193,10 +193,10 @@ return $default(_that.versions,_that.error,_that.updating);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EngineVersions? versions,  String? error,  bool updating)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EngineVersions? versions,  Failure? failure,  bool updating)?  $default,) {final _that = this;
 switch (_that) {
 case _EngineState() when $default != null:
-return $default(_that.versions,_that.error,_that.updating);case _:
+return $default(_that.versions,_that.failure,_that.updating);case _:
   return null;
 
 }
@@ -208,11 +208,11 @@ return $default(_that.versions,_that.error,_that.updating);case _:
 
 
 class _EngineState implements EngineState {
-  const _EngineState({this.versions, this.error, this.updating = false});
+  const _EngineState({this.versions, this.failure, this.updating = false});
   
 
 @override final  EngineVersions? versions;
-@override final  String? error;
+@override final  Failure? failure;
 @override@JsonKey() final  bool updating;
 
 /// Create a copy of EngineState
@@ -225,16 +225,16 @@ _$EngineStateCopyWith<_EngineState> get copyWith => __$EngineStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EngineState&&(identical(other.versions, versions) || other.versions == versions)&&(identical(other.error, error) || other.error == error)&&(identical(other.updating, updating) || other.updating == updating));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EngineState&&(identical(other.versions, versions) || other.versions == versions)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.updating, updating) || other.updating == updating));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,versions,error,updating);
+int get hashCode => Object.hash(runtimeType,versions,failure,updating);
 
 @override
 String toString() {
-  return 'EngineState(versions: $versions, error: $error, updating: $updating)';
+  return 'EngineState(versions: $versions, failure: $failure, updating: $updating)';
 }
 
 
@@ -245,7 +245,7 @@ abstract mixin class _$EngineStateCopyWith<$Res> implements $EngineStateCopyWith
   factory _$EngineStateCopyWith(_EngineState value, $Res Function(_EngineState) _then) = __$EngineStateCopyWithImpl;
 @override @useResult
 $Res call({
- EngineVersions? versions, String? error, bool updating
+ EngineVersions? versions, Failure? failure, bool updating
 });
 
 
@@ -262,11 +262,11 @@ class __$EngineStateCopyWithImpl<$Res>
 
 /// Create a copy of EngineState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? versions = freezed,Object? error = freezed,Object? updating = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? versions = freezed,Object? failure = freezed,Object? updating = null,}) {
   return _then(_EngineState(
 versions: freezed == versions ? _self.versions : versions // ignore: cast_nullable_to_non_nullable
-as EngineVersions?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,updating: null == updating ? _self.updating : updating // ignore: cast_nullable_to_non_nullable
+as EngineVersions?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,updating: null == updating ? _self.updating : updating // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$SessionState {
 
  Session? get session;/// Comprobando el token que ha vuelto del navegador, o cerrando sesión.
- bool get busy; String? get message;
+ bool get busy; Failure? get failure;
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +26,16 @@ $SessionStateCopyWith<SessionState> get copyWith => _$SessionStateCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionState&&(identical(other.session, session) || other.session == session)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionState&&(identical(other.session, session) || other.session == session)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,session,busy,message);
+int get hashCode => Object.hash(runtimeType,session,busy,failure);
 
 @override
 String toString() {
-  return 'SessionState(session: $session, busy: $busy, message: $message)';
+  return 'SessionState(session: $session, busy: $busy, failure: $failure)';
 }
 
 
@@ -46,7 +46,7 @@ abstract mixin class $SessionStateCopyWith<$Res>  {
   factory $SessionStateCopyWith(SessionState value, $Res Function(SessionState) _then) = _$SessionStateCopyWithImpl;
 @useResult
 $Res call({
- Session? session, bool busy, String? message
+ Session? session, bool busy, Failure? failure
 });
 
 
@@ -63,12 +63,12 @@ class _$SessionStateCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? session = freezed,Object? busy = null,Object? message = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? session = freezed,Object? busy = null,Object? failure = freezed,}) {
   return _then(_self.copyWith(
 session: freezed == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
 as Session?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
-as bool,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 
@@ -153,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Session? session,  bool busy,  String? message)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Session? session,  bool busy,  Failure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SessionState() when $default != null:
-return $default(_that.session,_that.busy,_that.message);case _:
+return $default(_that.session,_that.busy,_that.failure);case _:
   return orElse();
 
 }
@@ -174,10 +174,10 @@ return $default(_that.session,_that.busy,_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Session? session,  bool busy,  String? message)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Session? session,  bool busy,  Failure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _SessionState():
-return $default(_that.session,_that.busy,_that.message);case _:
+return $default(_that.session,_that.busy,_that.failure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -194,10 +194,10 @@ return $default(_that.session,_that.busy,_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Session? session,  bool busy,  String? message)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Session? session,  bool busy,  Failure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _SessionState() when $default != null:
-return $default(_that.session,_that.busy,_that.message);case _:
+return $default(_that.session,_that.busy,_that.failure);case _:
   return null;
 
 }
@@ -209,13 +209,13 @@ return $default(_that.session,_that.busy,_that.message);case _:
 
 
 class _SessionState implements SessionState {
-  const _SessionState({this.session, this.busy = false, this.message});
+  const _SessionState({this.session, this.busy = false, this.failure});
   
 
 @override final  Session? session;
 /// Comprobando el token que ha vuelto del navegador, o cerrando sesión.
 @override@JsonKey() final  bool busy;
-@override final  String? message;
+@override final  Failure? failure;
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -227,16 +227,16 @@ _$SessionStateCopyWith<_SessionState> get copyWith => __$SessionStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionState&&(identical(other.session, session) || other.session == session)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionState&&(identical(other.session, session) || other.session == session)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,session,busy,message);
+int get hashCode => Object.hash(runtimeType,session,busy,failure);
 
 @override
 String toString() {
-  return 'SessionState(session: $session, busy: $busy, message: $message)';
+  return 'SessionState(session: $session, busy: $busy, failure: $failure)';
 }
 
 
@@ -247,7 +247,7 @@ abstract mixin class _$SessionStateCopyWith<$Res> implements $SessionStateCopyWi
   factory _$SessionStateCopyWith(_SessionState value, $Res Function(_SessionState) _then) = __$SessionStateCopyWithImpl;
 @override @useResult
 $Res call({
- Session? session, bool busy, String? message
+ Session? session, bool busy, Failure? failure
 });
 
 
@@ -264,12 +264,12 @@ class __$SessionStateCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? session = freezed,Object? busy = null,Object? message = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? session = freezed,Object? busy = null,Object? failure = freezed,}) {
   return _then(_SessionState(
 session: freezed == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
 as Session?,busy: null == busy ? _self.busy : busy // ignore: cast_nullable_to_non_nullable
-as bool,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 

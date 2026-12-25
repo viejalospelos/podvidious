@@ -1,16 +1,18 @@
+import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podtube/app/presentation/global/utils/failure_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
 import 'package:podtube/app/presentation/modules/setup/controller/setup_controller.dart';
-import 'package:podtube/app/presentation/modules/setup/text/texts.dart';
 
 class SetupView extends HookConsumerWidget {
   const SetupView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
     final current = ref.read(settingsControllerProvider).instanceUrl;
     final urlController = useTextEditingController(text: current);
     final state = ref.watch(setupControllerProvider);
@@ -25,11 +27,11 @@ class SetupView extends HookConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text(setupTitle)),
+      appBar: AppBar(title: Text(t.setup.title)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(setupHelp),
+          Text(t.setup.help),
           const SizedBox(height: 16),
           TextField(
             controller: urlController,
@@ -38,9 +40,11 @@ class SetupView extends HookConsumerWidget {
             autocorrect: false,
             onSubmitted: (_) => submit(),
             decoration: InputDecoration(
-              labelText: instanceLabel,
-              hintText: instanceHint,
-              errorText: state.error,
+              labelText: t.setup.instanceLabel,
+              hintText: '192.168.1.10:3000',
+              errorText: state.failure == null
+                  ? null
+                  : failureMessage(t, state.failure!),
               errorMaxLines: 4,
               border: const OutlineInputBorder(),
             ),
@@ -49,7 +53,7 @@ class SetupView extends HookConsumerWidget {
           if (state.checking) const LinearProgressIndicator(),
           FilledButton(
             onPressed: state.checking ? null : submit,
-            child: const Text(connectLabel),
+            child: Text(t.setup.connect),
           ),
         ],
       ),

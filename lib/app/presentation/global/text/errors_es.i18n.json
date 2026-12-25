@@ -1,0 +1,13 @@
+{
+  "instanceUnreachable": "No se pudo conectar con la instancia. Si estás fuera de casa, comprueba la VPN.",
+  "instanceError": "La instancia respondió con el error {detail}",
+  "notInvidious": "Esa dirección no es un Invidious.",
+  "invalidInstanceUrl": "Escribe una dirección válida",
+  "browserUnavailable": "No se pudo abrir el navegador.",
+  "invalidToken": "La instancia no devolvió un token válido.",
+  "tokenNotRevoked": "Sesión cerrada en el móvil, pero no se pudo revocar el token en la instancia. Puedes borrarlo desde su gestor de tokens.",
+  "playlistUrl": "La URL es de una lista, no de un vídeo.",
+  "nothingDownloaded": "No se descargó nada (¿es un directo en curso?).",
+  "updateHashMismatch": "La descarga de {detail} está dañada.",
+  "updateNoEjsVersion": "No se encontró la versión de yt-dlp-ejs que necesita yt-dlp."
+}

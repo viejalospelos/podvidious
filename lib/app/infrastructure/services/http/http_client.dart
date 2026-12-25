@@ -17,10 +17,7 @@ Failure failureFromDio(DioException error) {
     final detail = data is Map && data['error'] is String
         ? ': ${data['error']}'
         : '';
-    return Failure('La instancia respondió con el error $status$detail');
+    return Failure(FailureCode.instanceError, '$status$detail');
   }
-  return const Failure(
-    'No se pudo conectar con la instancia. Si estás fuera de casa, '
-    'comprueba la VPN.',
-  );
+  return const Failure(FailureCode.instanceUnreachable);
 }

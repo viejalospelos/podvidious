@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/core/either/either.dart';
+import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/services/engine_failure.dart';
 import 'package:podtube/app/application/services/instance_url.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/instance_repository_impl.dart';
 
@@ -73,10 +75,19 @@ void main() {
       '/api/v1/search': (403, {'error': 'API disabled'}),
     }).check('http://casa');
 
-    expect(
-      (result as Left).value.message,
-      'La instancia respondió con el error 403: API disabled',
-    );
+    final failure = (result as Left).value as Failure;
+    expect(failure.code, FailureCode.instanceError);
+    expect(failure.detail, '403: API disabled');
+  });
+
+  test('traduce los códigos del motor de descarga', () {
+    final hash = engineFailure('RuntimeError: PODTUBE_HASH:yt.whl');
+    expect(hash.code, FailureCode.updateHashMismatch);
+    expect(hash.detail, 'yt.whl');
+
+    final other = engineFailure('ERROR: Video unavailable');
+    expect(other.code, FailureCode.engine);
+    expect(other.detail, 'ERROR: Video unavailable');
   });
 
   test('rechaza otro servidor', () async {
@@ -84,6 +95,6 @@ void main() {
       '/api/v1/stats': (200, {'ok': true}),
     }).check('http://casa');
 
-    expect((result as Left).value.message, 'Esa dirección no es un Invidious.');
+    expect(((result as Left).value as Failure).code, FailureCode.notInvidious);
   });
 }

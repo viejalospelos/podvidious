@@ -3,6 +3,7 @@ import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/application/models/app_settings.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
 import 'package:podtube/app/application/models/audio_variant.dart';
+import 'package:podtube/app/presentation/global/controllers/settings/apply_language.dart';
 
 final settingsControllerProvider =
     NotifierProvider<SettingsController, AppSettings>(SettingsController.new);
@@ -20,6 +21,12 @@ class SettingsController extends Notifier<AppSettings> {
 
   Future<void> setVariant(AudioVariant variant) =>
       _save(state.copyWith(variant: variant));
+
+  Future<void> setLanguage(String? code) async {
+    applyLanguage(code);
+    await _save(state.copyWith(languageCode: code));
+    await ref.read(downloadEngineProvider).setNotificationLanguage(code);
+  }
 
   Future<void> _save(AppSettings settings) {
     state = settings;

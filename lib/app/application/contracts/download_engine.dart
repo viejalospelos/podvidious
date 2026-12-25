@@ -18,6 +18,9 @@ abstract class DownloadEngine {
   /// Descarga la última versión de yt-dlp. Devuelve si había una nueva y cuál.
   Future<Either<Failure, ({bool updated, String version})>> update();
 
+  /// Idioma de las notificaciones de descarga; `null` sigue al móvil.
+  Future<void> setNotificationLanguage(String? code);
+
   /// Reinicia la app para cargar la versión descargada.
   Future<void> restart();
 }

@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:podtube/app/application/models/episode.dart';
+import 'package:podtube/app/application/services/engine_failure.dart';
+import 'package:podtube/app/core/failure/failure.dart';
 
 enum DownloadStatus { queued, downloading, done, error }
 
@@ -12,12 +14,13 @@ class DownloadTask {
     required this.downloaded,
     required this.total,
     this.title,
-    this.error,
+    this.failure,
     this.episode,
   });
 
   factory DownloadTask.fromMap(Map<Object?, Object?> map) {
     final episode = map['episode'] as String?;
+    final error = map['error'] as String?;
     return DownloadTask(
       id: map['id'] as int,
       url: map['url'] as String,
@@ -25,7 +28,7 @@ class DownloadTask {
       downloaded: map['downloaded'] as int,
       total: map['total'] as int,
       title: map['title'] as String?,
-      error: map['error'] as String?,
+      failure: error == null ? null : engineFailure(error),
       episode: episode == null
           ? null
           : Episode.fromJson(jsonDecode(episode) as Map<String, dynamic>),
@@ -38,7 +41,7 @@ class DownloadTask {
   final int downloaded;
   final int total;
   final String? title;
-  final String? error;
+  final Failure? failure;
   final Episode? episode;
 
   /// De 0 a 1, o `null` si todavía no se conoce el tamaño.

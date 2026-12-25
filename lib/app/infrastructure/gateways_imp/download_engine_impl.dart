@@ -7,6 +7,7 @@ import 'package:podtube/app/application/contracts/download_engine.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
 import 'package:podtube/app/application/models/download_task.dart';
 import 'package:podtube/app/application/models/engine_versions.dart';
+import 'package:podtube/app/application/services/engine_failure.dart';
 
 /// Motor nativo: Kotlin + yt-dlp con Chaquopy.
 class DownloadEngineImpl implements DownloadEngine {
@@ -46,6 +47,10 @@ class DownloadEngineImpl implements DownloadEngine {
       });
 
   @override
+  Future<void> setNotificationLanguage(String? code) =>
+      _methods.invokeMethod<void>('setLanguage', {'code': code});
+
+  @override
   Future<void> restart() => _methods.invokeMethod<void>('restart');
 
   Future<Map<String, dynamic>> _json(String method) async =>
@@ -56,7 +61,7 @@ class DownloadEngineImpl implements DownloadEngine {
     try {
       return Either.right(await call());
     } on PlatformException catch (e) {
-      return Either.left(Failure(e.message ?? e.code));
+      return Either.left(engineFailure(e.message ?? e.code));
     }
   }
 }

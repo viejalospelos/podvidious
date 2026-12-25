@@ -1,20 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/presentation/global/text/texts.dart';
+import 'package:podtube/app/generated/translations.g.dart';
 
 /// Pestañas de la barra inferior. El orden es el de las ramas del router.
 enum AppTab {
-  popular(popularTitle, popularTitle, Icons.local_fire_department_outlined),
-  feed(feedTitle, feedTitle, Icons.new_releases_outlined),
-  playlists(playlistsTitle, playlistsTitle, Icons.playlist_play),
-  channels(channelsTitle, channelsTitle, Icons.subscriptions_outlined),
-  queue(queueTitle, queueTitle, Icons.queue_music),
-  settings(settingsTitle, settingsTabLabel, Icons.settings_outlined);
+  popular(Icons.local_fire_department_outlined),
+  feed(Icons.new_releases_outlined),
+  playlists(Icons.playlist_play),
+  channels(Icons.subscriptions_outlined),
+  queue(Icons.queue_music),
+  settings(Icons.settings_outlined);
 
-  const AppTab(this.title, this.label, this.icon);
+  const AppTab(this.icon);
 
-  final String title;
-  final String label;
   final IconData icon;
+
+  String title(Translations t) => switch (this) {
+    popular => t.global.popular,
+    feed => t.global.feed,
+    playlists => t.global.playlists,
+    channels => t.global.channels,
+    queue => t.global.queue,
+    settings => t.global.settings,
+  };
+
+  /// En la barra inferior «Configuración» no cabe.
+  String label(Translations t) =>
+      this == settings ? t.global.settingsTab : title(t);
 
   String get path => '/$name';
   String get searchPath => '$path/search';

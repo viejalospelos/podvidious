@@ -1,3 +1,4 @@
+import 'package:podtube/app/generated/translations.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
@@ -13,6 +14,7 @@ class ShellView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
     final tabs = AppTab.visible(hasSession: ref.watch(hasSessionProvider));
     final current = tabs.indexOf(AppTab.values[shell.currentIndex]);
 
@@ -27,7 +29,10 @@ class ShellView extends ConsumerWidget {
             selectedIndex: current < 0 ? 0 : current,
             destinations: [
               for (final tab in tabs)
-                NavigationDestination(icon: Icon(tab.icon), label: tab.label),
+                NavigationDestination(
+                  icon: Icon(tab.icon),
+                  label: tab.label(t),
+                ),
             ],
             onDestinationSelected: (index) => shell.goBranch(
               tabs[index].index,

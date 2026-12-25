@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/core/either/either.dart';
+import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/presentation/global/controllers/session/state/session_state.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/global/text/texts.dart';
 
 final sessionControllerProvider =
     NotifierProvider<SessionController, SessionState>(SessionController.new);
@@ -37,10 +37,10 @@ class SessionController extends Notifier<SessionState> {
     final url = _instanceUrl;
     if (url == null) return;
 
-    state = state.copyWith(message: null);
+    state = state.copyWith(failure: null);
     final result = await ref.read(sessionRepositoryProvider).startLogin(url);
     if (result case Left(value: final failure)) {
-      state = state.copyWith(message: failure.message);
+      state = state.copyWith(failure: failure);
     }
   }
 
@@ -57,7 +57,9 @@ class SessionController extends Notifier<SessionState> {
     final revoked = await ref
         .read(sessionRepositoryProvider)
         .logout(instanceUrl, session);
-    state = SessionState(message: revoked ? null : notRevokedMsg);
+    state = SessionState(
+      failure: revoked ? null : const Failure(FailureCode.tokenNotRevoked),
+    );
   }
 
   Future<void> _onLink(Uri link) async {
@@ -73,7 +75,7 @@ class SessionController extends Notifier<SessionState> {
       null => state.copyWith(busy: false),
       Left(value: final failure) => state.copyWith(
         busy: false,
-        message: failure.message,
+        failure: failure,
       ),
       Right(value: final session) => SessionState(session: session),
     };

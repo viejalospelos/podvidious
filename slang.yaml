@@ -1,0 +1,10 @@
+# Generar: dart run slang
+base_locale: en
+fallback_strategy: base_locale
+input_directory: lib
+input_file_pattern: .i18n.json
+output_directory: lib/app/generated
+output_file_name: translations.g.dart
+namespaces: true
+string_interpolation: braces
+lazy: false

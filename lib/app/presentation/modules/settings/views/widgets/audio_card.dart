@@ -1,15 +1,16 @@
+import 'package:podtube/app/generated/translations.g.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:podtube/app/application/models/audio_quality.dart';
 import 'package:podtube/app/application/models/audio_variant.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/modules/settings/text/texts.dart';
 
 class AudioCard extends ConsumerWidget {
   const AudioCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
     final settings = ref.watch(settingsControllerProvider);
     final controller = ref.read(settingsControllerProvider.notifier);
     final titles = Theme.of(context).textTheme.titleMedium;
@@ -21,39 +22,45 @@ class AudioCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            Text(qualityTitle, style: titles),
+            Text(t.settings.audioQuality, style: titles),
             SegmentedButton<AudioQuality>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: AudioQuality.high,
-                  label: Text(qualityHigh),
+                  label: Text(t.settings.qualityHigh),
                 ),
                 ButtonSegment(
                   value: AudioQuality.medium,
-                  label: Text(qualityMedium),
+                  label: Text(t.settings.qualityMedium),
                 ),
-                ButtonSegment(value: AudioQuality.low, label: Text(qualityLow)),
+                ButtonSegment(
+                  value: AudioQuality.low,
+                  label: Text(t.settings.qualityLow),
+                ),
               ],
               selected: {settings.quality},
               onSelectionChanged: (value) => controller.setQuality(value.first),
             ),
             const SizedBox(height: 8),
-            Text(variantTitle, style: titles),
+            Text(t.settings.volume, style: titles),
             SegmentedButton<AudioVariant>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: AudioVariant.original,
-                  label: Text(variantOriginal),
+                  label: Text(t.settings.volumeOriginal),
                 ),
                 ButtonSegment(
                   value: AudioVariant.leveled,
-                  label: Text(variantLeveled),
+                  label: Text(t.settings.volumeLeveled),
                 ),
               ],
               selected: {settings.variant},
               onSelectionChanged: (value) => controller.setVariant(value.first),
             ),
-            Text(variantHelp, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              t.settings.volumeHelp,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ],
         ),
       ),

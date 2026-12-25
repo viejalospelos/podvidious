@@ -37,6 +37,11 @@ class FakeDownloadEngine implements DownloadEngine {
   Future<Either<Failure, ({bool updated, String version})>> update() async =>
       Either.right((updated: false, version: '2026.1.1'));
 
+  String? language = 'sin cambiar';
+
+  @override
+  Future<void> setNotificationLanguage(String? code) async => language = code;
+
   @override
   Future<void> restart() async {}
 }
@@ -54,7 +59,7 @@ class FakeSettingsRepository implements SettingsRepository {
 class FakeInstanceRepository implements InstanceRepository {
   FakeInstanceRepository({this.error});
 
-  final String? error;
+  final FailureCode? error;
   final checked = <String>[];
 
   @override

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/core/either/either.dart';
+import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/services/instance_url.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
 import 'package:podtube/app/presentation/modules/setup/controller/state/setup_state.dart';
-import 'package:podtube/app/presentation/modules/setup/text/texts.dart';
 
 final setupControllerProvider =
     NotifierProvider.autoDispose<SetupController, SetupState>(
@@ -19,7 +19,9 @@ class SetupController extends Notifier<SetupState> {
   Future<bool> submit(String input) async {
     final url = normalizeInstanceUrl(input);
     if (url == null) {
-      state = const SetupState(error: invalidInstanceMsg);
+      state = const SetupState(
+        failure: Failure(FailureCode.invalidInstanceUrl),
+      );
       return false;
     }
 
@@ -29,7 +31,7 @@ class SetupController extends Notifier<SetupState> {
 
     switch (result) {
       case Left(value: final failure):
-        state = SetupState(error: failure.message);
+        state = SetupState(failure: failure);
         return false;
       case Right():
         await ref.read(settingsControllerProvider.notifier).setInstanceUrl(url);

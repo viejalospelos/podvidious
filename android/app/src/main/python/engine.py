@@ -139,10 +139,10 @@ def download(url, quality, out_dir, temp_dir, cache_dir, qjs_path, listener):
         raise RuntimeError(ANSI.sub("", str(error))) from None
 
     if info.get("_type") == "playlist":
-        raise RuntimeError("La URL es de una lista, no de un vídeo.")
+        raise RuntimeError("PODTUBE_PLAYLIST")
     downloads = info.get("requested_downloads")
     if not downloads:
-        raise RuntimeError("No se descargó nada (¿es un directo en curso?).")
+        raise RuntimeError("PODTUBE_NOTHING_DOWNLOADED")
 
     path = downloads[0]["filepath"]
     episode = {
@@ -190,7 +190,7 @@ def _install_wheel(release, target):
     with open(path, "rb") as file:
         digest = hashlib.file_digest(file, "sha256").hexdigest()
     if digest != wheel["digests"]["sha256"]:
-        raise RuntimeError(f"El hash de {wheel['filename']} no coincide.")
+        raise RuntimeError(f"PODTUBE_HASH:{wheel['filename']}")
     with zipfile.ZipFile(path) as archive:
         archive.extractall(target)
     os.remove(path)
@@ -210,7 +210,7 @@ def update(updates_dir):
         if (match := re.match(r"yt-dlp-ejs\s*==\s*([\w.]+)", requirement))
     ]
     if not pins:
-        raise RuntimeError("No se encontró la versión de yt-dlp-ejs que necesita yt-dlp.")
+        raise RuntimeError("PODTUBE_NO_EJS_VERSION")
 
     os.makedirs(updates_dir, exist_ok=True)
     staging = os.path.join(updates_dir, latest + ".tmp")

@@ -1,0 +1,13 @@
+{
+  "instanceUnreachable": "Could not connect to the instance. If you are away from home, check the VPN.",
+  "instanceError": "The instance replied with error {detail}",
+  "notInvidious": "That address is not an Invidious instance.",
+  "invalidInstanceUrl": "Enter a valid address",
+  "browserUnavailable": "Could not open the browser.",
+  "invalidToken": "The instance did not return a valid token.",
+  "tokenNotRevoked": "Logged out on this phone, but the token could not be revoked on the instance. You can delete it in its token manager.",
+  "playlistUrl": "That URL is a playlist, not a video.",
+  "nothingDownloaded": "Nothing was downloaded (is it a live stream?).",
+  "updateHashMismatch": "The download of {detail} is corrupted.",
+  "updateNoEjsVersion": "Could not find the yt-dlp-ejs version required by yt-dlp."
+}

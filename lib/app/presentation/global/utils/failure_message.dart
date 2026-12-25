@@ -1,0 +1,22 @@
+import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/generated/translations.g.dart';
+
+String failureMessage(Translations t, Failure failure) {
+  final errors = t.errors;
+  final detail = failure.detail;
+
+  return switch (failure.code) {
+    FailureCode.instanceUnreachable => errors.instanceUnreachable,
+    FailureCode.instanceError => errors.instanceError(detail: detail),
+    FailureCode.notInvidious => errors.notInvidious,
+    FailureCode.invalidInstanceUrl => errors.invalidInstanceUrl,
+    FailureCode.browserUnavailable => errors.browserUnavailable,
+    FailureCode.invalidToken => errors.invalidToken,
+    FailureCode.tokenNotRevoked => errors.tokenNotRevoked,
+    FailureCode.playlistUrl => errors.playlistUrl,
+    FailureCode.nothingDownloaded => errors.nothingDownloaded,
+    FailureCode.updateHashMismatch => errors.updateHashMismatch(detail: detail),
+    FailureCode.updateNoEjsVersion => errors.updateNoEjsVersion,
+    FailureCode.engine => detail,
+  };
+}

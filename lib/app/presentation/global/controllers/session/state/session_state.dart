@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:podtube/app/application/models/session.dart';
+import 'package:podtube/app/core/failure/failure.dart';
 
 part 'session_state.freezed.dart';
 
@@ -10,6 +11,6 @@ abstract class SessionState with _$SessionState {
 
     /// Comprobando el token que ha vuelto del navegador, o cerrando sesión.
     @Default(false) bool busy,
-    String? message,
+    Failure? failure,
   }) = _SessionState;
 }

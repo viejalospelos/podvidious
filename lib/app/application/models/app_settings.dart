@@ -11,5 +11,8 @@ abstract class AppSettings with _$AppSettings {
     String? instanceUrl,
     @Default(AudioQuality.high) AudioQuality quality,
     @Default(AudioVariant.original) AudioVariant variant,
+
+    /// Código del idioma elegido; `null` sigue al móvil.
+    String? languageCode,
   }) = _AppSettings;
 }

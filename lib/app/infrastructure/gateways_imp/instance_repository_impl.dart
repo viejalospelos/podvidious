@@ -9,7 +9,7 @@ class InstanceRepositoryImpl implements InstanceRepository {
 
   final Dio Function(String baseUrl) client;
 
-  static const _notInvidious = Failure('Esa dirección no es un Invidious.');
+  static const _notInvidious = Failure(FailureCode.notInvidious);
 
   @override
   Future<Either<Failure, String>> check(String instanceUrl) async {

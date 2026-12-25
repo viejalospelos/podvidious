@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/my_app.dart';
 import 'package:podtube/app/providers.dart';
 import 'package:podtube/app/application/models/app_settings.dart';
+import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/application/models/session.dart';
 
 import 'fakes.dart';
@@ -14,12 +16,18 @@ Future<void> pumpApp(
   String? instanceUrl = 'http://casa:3000',
   FakeInstanceRepository? instance,
   FakeSessionRepository? sessions,
+  FakeDownloadEngine? engine,
+  AppLocale locale = AppLocale.es,
+  String? languageCode,
 }) async {
+  LocaleSettings.setLocaleSync(locale);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         audioHandlerProvider.overrideWithValue(FakeAudioHandler()),
-        downloadEngineProvider.overrideWithValue(FakeDownloadEngine()),
+        downloadEngineProvider.overrideWithValue(
+          engine ?? FakeDownloadEngine(),
+        ),
         sessionRepositoryProvider.overrideWithValue(
           sessions ?? FakeSessionRepository(),
         ),
@@ -29,14 +37,14 @@ Future<void> pumpApp(
               : null,
         ),
         initialSettingsProvider.overrideWithValue(
-          AppSettings(instanceUrl: instanceUrl),
+          AppSettings(instanceUrl: instanceUrl, languageCode: languageCode),
         ),
         settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
         instanceRepositoryProvider.overrideWithValue(
           instance ?? FakeInstanceRepository(),
         ),
       ],
-      child: const MyApp(),
+      child: TranslationProvider(child: const MyApp()),
     ),
   );
   await tester.pumpAndSettle();
@@ -114,14 +122,14 @@ void main() {
     await pumpApp(
       tester,
       instanceUrl: null,
-      instance: FakeInstanceRepository(error: 'Sin conexión'),
+      instance: FakeInstanceRepository(error: FailureCode.instanceUnreachable),
     );
 
     await tester.enterText(find.byType(TextField), 'casa:3000');
     await tester.tap(find.text('Probar y guardar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Sin conexión'), findsOneWidget);
+    expect(find.textContaining('No se pudo conectar'), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });
 
@@ -144,5 +152,71 @@ void main() {
     await tester.tap(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
     expect(tabLabels(tester), ['Populares', 'Cola', 'Ajustes']);
+  });
+
+  testWidgets('cambiar el idioma traduce la interfaz y avisa al nativo', (
+    tester,
+  ) async {
+    final engine = FakeDownloadEngine();
+    await pumpApp(tester, engine: engine);
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+
+    Future<void> choose(String language) async {
+      final row = find.widgetWithIcon(ListTile, Icons.chevron_right);
+      await tester.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text(language),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await choose('English');
+
+    expect(tabLabels(tester), ['Popular', 'Queue', 'Settings']);
+    expect(engine.language, 'en');
+
+    await choose('Automatic');
+    expect(engine.language, isNull);
+  });
+
+  testWidgets('un idioma guardado desconocido marca «Automático»', (
+    tester,
+  ) async {
+    await pumpApp(tester, languageCode: 'system');
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+
+    final row = find.widgetWithIcon(ListTile, Icons.chevron_right);
+    await tester.scrollUntilVisible(
+      row,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+
+    final group = tester.widget<RadioGroup<String>>(
+      find.byType(RadioGroup<String>),
+    );
+    expect(group.groupValue, '');
+  });
+
+  test('un idioma sin traducción cae en inglés', () {
+    expect(AppLocaleUtils.parse('fr'), AppLocale.en);
+    expect(AppLocaleUtils.parse('es-ES'), AppLocale.es);
   });
 }

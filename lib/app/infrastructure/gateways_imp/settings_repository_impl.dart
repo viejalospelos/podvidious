@@ -12,6 +12,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
   static const _instanceUrl = 'instanceUrl';
   static const _quality = 'quality';
   static const _variant = 'variant';
+  static const _language = 'language';
 
   @override
   Future<AppSettings> load() async {
@@ -19,6 +20,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     final values = {for (final entry in entries) entry.name: entry.value};
 
     return AppSettings(
+      languageCode: values[_language],
       instanceUrl: values[_instanceUrl],
       quality:
           AudioQuality.values.asNameMap()[values[_quality]] ??
@@ -32,8 +34,18 @@ class SettingsRepositoryImpl implements SettingsRepository {
   @override
   Future<void> save(AppSettings settings) async {
     final url = settings.instanceUrl;
+    final language = settings.languageCode;
     await _database.batch((batch) {
+      // Sin idioma elegido no hay fila: se sigue al móvil.
+      if (language == null) {
+        batch.deleteWhere(
+          _database.settingsEntries,
+          (entry) => entry.name.equals(_language),
+        );
+      }
       batch.insertAllOnConflictUpdate(_database.settingsEntries, [
+        if (language != null)
+          SettingsEntriesCompanion.insert(name: _language, value: language),
         if (url != null)
           SettingsEntriesCompanion.insert(name: _instanceUrl, value: url),
         SettingsEntriesCompanion.insert(

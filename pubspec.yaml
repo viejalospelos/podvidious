@@ -48,6 +48,10 @@ dependencies:
   app_links: ^7.0.0
   drift: ^2.31.0
   drift_flutter: ^0.2.8
+  slang: ^4.19.4
+  slang_flutter: ^4.19.0
+  flutter_localizations:
+    sdk: flutter
 
 dev_dependencies:
   flutter_test:
