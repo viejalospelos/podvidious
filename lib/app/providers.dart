@@ -4,12 +4,14 @@ import 'package:podtube/app/application/contracts/download_engine.dart';
 import 'package:podtube/app/application/contracts/episodes_repository.dart';
 import 'package:podtube/app/application/contracts/instance_repository.dart';
 import 'package:podtube/app/application/contracts/session_repository.dart';
+import 'package:podtube/app/application/contracts/video_repository.dart';
 import 'package:podtube/app/application/contracts/settings_repository.dart';
 import 'package:podtube/app/application/models/app_settings.dart';
 import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/download_engine_impl.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/episodes_repository_impl.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/instance_repository_impl.dart';
+import 'package:podtube/app/infrastructure/gateways_imp/video_repository_impl.dart';
 
 final downloadEngineProvider = Provider<DownloadEngine>(
   (ref) => DownloadEngineImpl(),
@@ -43,3 +45,7 @@ final sessionRepositoryProvider = Provider<SessionRepository>(
 );
 
 final initialSessionProvider = Provider<Session?>((ref) => null);
+
+final videoRepositoryProvider = Provider<VideoRepository>(
+  (ref) => VideoRepositoryImpl(),
+);

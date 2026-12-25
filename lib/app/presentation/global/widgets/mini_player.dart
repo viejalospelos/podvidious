@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:podtube/app/providers.dart';
+import 'package:podtube/app/presentation/global/utils/formats.dart';
 
 /// Reproductor fijo abajo.
 class MiniPlayer extends HookConsumerWidget {
@@ -53,8 +54,8 @@ class _PlayerBar extends HookConsumerWidget {
               overflow: TextOverflow.ellipsis,
             ),
             subtitle: Text(
-              '${_format(Duration(milliseconds: current.round()))} / '
-              '${_format(item.duration ?? Duration.zero)}',
+              '${formatDuration(Duration(milliseconds: current.round()))} / '
+              '${formatDuration(item.duration ?? Duration.zero)}',
             ),
             trailing: IconButton.filled(
               icon: Icon(playing ? Icons.pause : Icons.play_arrow),
@@ -73,13 +74,5 @@ class _PlayerBar extends HookConsumerWidget {
         ],
       ),
     );
-  }
-
-  String _format(Duration duration) {
-    String two(int n) => n.toString().padLeft(2, '0');
-    final hours = duration.inHours;
-    final rest =
-        '${two(duration.inMinutes % 60)}:${two(duration.inSeconds % 60)}';
-    return hours > 0 ? '$hours:$rest' : rest;
   }
 }

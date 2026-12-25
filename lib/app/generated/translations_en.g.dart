@@ -129,6 +129,26 @@ class Translations$global$en {
 
 	/// en: 'Playback'
 	String get playbackChannel => 'Playback';
+
+	/// en: 'Retry'
+	String get retry => 'Retry';
+
+	/// en: 'No results'
+	String get noResults => 'No results';
+
+	/// en: 'Search videos'
+	String get searchHint => 'Search videos';
+
+	/// en: 'The instance has no popular videos'
+	String get emptyPopular => 'The instance has no popular videos';
+
+	/// en: 'Live'
+	String get live => 'Live';
+
+	/// en: 'Upcoming'
+	String get upcoming => 'Upcoming';
+
+	late final Translations$global$ago$en ago = Translations$global$ago$en.internal(_root);
 }
 
 // Path: settings
@@ -236,6 +256,51 @@ class Translations$setup$en {
 	String get connect => 'Test and save';
 }
 
+// Path: global.ago
+class Translations$global$ago$en {
+	Translations$global$ago$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '(one) {{n} minute ago} (other) {{n} minutes ago}'
+	String minutes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} minute ago',
+		other: '${n} minutes ago',
+	);
+
+	/// en: '(one) {{n} hour ago} (other) {{n} hours ago}'
+	String hours({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} hour ago',
+		other: '${n} hours ago',
+	);
+
+	/// en: '(one) {{n} day ago} (other) {{n} days ago}'
+	String days({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} day ago',
+		other: '${n} days ago',
+	);
+
+	/// en: '(one) {{n} week ago} (other) {{n} weeks ago}'
+	String weeks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} week ago',
+		other: '${n} weeks ago',
+	);
+
+	/// en: '(one) {{n} month ago} (other) {{n} months ago}'
+	String months({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} month ago',
+		other: '${n} months ago',
+	);
+
+	/// en: '(one) {{n} year ago} (other) {{n} years ago}'
+	String years({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} year ago',
+		other: '${n} years ago',
+	);
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -266,6 +331,18 @@ extension on Translations {
 			'global.search' => 'Search',
 			'global.comingSoon' => 'Not available yet',
 			'global.playbackChannel' => 'Playback',
+			'global.retry' => 'Retry',
+			'global.noResults' => 'No results',
+			'global.searchHint' => 'Search videos',
+			'global.emptyPopular' => 'The instance has no popular videos',
+			'global.live' => 'Live',
+			'global.upcoming' => 'Upcoming',
+			'global.ago.minutes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} minute ago', other: '${n} minutes ago', ), 
+			'global.ago.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} hour ago', other: '${n} hours ago', ), 
+			'global.ago.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day ago', other: '${n} days ago', ), 
+			'global.ago.weeks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} week ago', other: '${n} weeks ago', ), 
+			'global.ago.months' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} month ago', other: '${n} months ago', ), 
+			'global.ago.years' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} year ago', other: '${n} years ago', ), 
 			'settings.instance' => 'Instance',
 			'settings.change' => 'Change',
 			'settings.test' => 'Test',

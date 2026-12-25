@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/core/either/either.dart';
@@ -9,31 +6,7 @@ import 'package:podtube/app/application/services/engine_failure.dart';
 import 'package:podtube/app/application/services/instance_url.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/instance_repository_impl.dart';
 
-/// Responde con el estado y el JSON indicados para cada ruta.
-class RoutesAdapter implements HttpClientAdapter {
-  RoutesAdapter(this.routes);
-
-  final Map<String, (int, Object)> routes;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    final (status, body) = routes[options.uri.path]!;
-    return ResponseBody.fromString(
-      jsonEncode(body),
-      status,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
+import 'fakes.dart';
 
 InstanceRepositoryImpl repository(Map<String, (int, Object)> routes) =>
     InstanceRepositoryImpl(

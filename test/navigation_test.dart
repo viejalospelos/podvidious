@@ -19,6 +19,7 @@ Future<void> pumpApp(
   FakeDownloadEngine? engine,
   AppLocale locale = AppLocale.es,
   String? languageCode,
+  FakeVideoRepository? videos,
 }) async {
   LocaleSettings.setLocaleSync(locale);
   await tester.pumpWidget(
@@ -40,6 +41,9 @@ Future<void> pumpApp(
           AppSettings(instanceUrl: instanceUrl, languageCode: languageCode),
         ),
         settingsRepositoryProvider.overrideWithValue(FakeSettingsRepository()),
+        videoRepositoryProvider.overrideWithValue(
+          videos ?? FakeVideoRepository(),
+        ),
         instanceRepositoryProvider.overrideWithValue(
           instance ?? FakeInstanceRepository(),
         ),
@@ -83,7 +87,7 @@ void main() {
     await tester.tap(find.byTooltip('Buscar'));
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(AppBar, 'Buscar'), findsOneWidget);
+    expect(find.text('Buscar vídeos'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 

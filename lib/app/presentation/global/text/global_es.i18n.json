@@ -9,5 +9,37 @@
   "settingsTab": "Ajustes",
   "search": "Buscar",
   "comingSoon": "Todavía no está disponible",
-  "playbackChannel": "Reproducción"
+  "playbackChannel": "Reproducción",
+  "retry": "Reintentar",
+  "noResults": "Sin resultados",
+  "searchHint": "Buscar vídeos",
+  "emptyPopular": "La instancia no tiene vídeos populares",
+  "live": "En directo",
+  "upcoming": "Próximamente",
+  "ago": {
+    "minutes": {
+      "one": "hace {n} minuto",
+      "other": "hace {n} minutos"
+    },
+    "hours": {
+      "one": "hace {n} hora",
+      "other": "hace {n} horas"
+    },
+    "days": {
+      "one": "hace {n} día",
+      "other": "hace {n} días"
+    },
+    "weeks": {
+      "one": "hace {n} semana",
+      "other": "hace {n} semanas"
+    },
+    "months": {
+      "one": "hace {n} mes",
+      "other": "hace {n} meses"
+    },
+    "years": {
+      "one": "hace {n} año",
+      "other": "hace {n} años"
+    }
+  }
 }

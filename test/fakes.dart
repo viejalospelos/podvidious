@@ -1,11 +1,16 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:audio_service/audio_service.dart';
+import 'package:dio/dio.dart';
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/contracts/download_engine.dart';
 import 'package:podtube/app/application/contracts/instance_repository.dart';
 import 'package:podtube/app/application/contracts/session_repository.dart';
+import 'package:podtube/app/application/contracts/video_repository.dart';
+import 'package:podtube/app/application/models/video.dart';
 import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/application/contracts/settings_repository.dart';
 import 'package:podtube/app/application/models/app_settings.dart';
@@ -30,12 +35,23 @@ class FakeDownloadEngine implements DownloadEngine {
 
   @override
   Future<Either<Failure, EngineVersions>> versions() async => Either.right(
-    const EngineVersions(active: '2026.1.1', bundled: '2026.1.1'),
+    EngineVersions(active: '2026.1.1', bundled: '2026.1.1', pending: pending),
   );
 
+  /// Lo que responderá `update`.
+  Either<Failure, ({bool updated, String version})> updateResult = Either.right(
+    (updated: false, version: '2026.1.1'),
+  );
+  String? pending;
+  int restarts = 0;
+
   @override
-  Future<Either<Failure, ({bool updated, String version})>> update() async =>
-      Either.right((updated: false, version: '2026.1.1'));
+  Future<Either<Failure, ({bool updated, String version})>> update() async {
+    if (updateResult case Right(value: (updated: true, :final version))) {
+      pending = version;
+    }
+    return updateResult;
+  }
 
   String? language = 'sin cambiar';
 
@@ -43,7 +59,7 @@ class FakeDownloadEngine implements DownloadEngine {
   Future<void> setNotificationLanguage(String? code) async => language = code;
 
   @override
-  Future<void> restart() async {}
+  Future<void> restart() async => restarts++;
 }
 
 class FakeSettingsRepository implements SettingsRepository {
@@ -96,4 +112,74 @@ class FakeSessionRepository implements SessionRepository {
 
   @override
   Future<bool> logout(String instanceUrl, Session session) async => true;
+}
+
+Video video(
+  String id, {
+  DateTime? published,
+  bool live = false,
+  bool upcoming = false,
+}) => Video(
+  id: id,
+  title: 'Vídeo $id',
+  author: 'Canal',
+  authorId: 'UC',
+  duration: const Duration(minutes: 62, seconds: 3),
+  published: published,
+  live: live,
+  upcoming: upcoming,
+);
+
+class FakeVideoRepository implements VideoRepository {
+  FakeVideoRepository({this.popularVideos = const [], this.pages = const []});
+
+  List<Video> popularVideos;
+  final List<List<Video>> pages;
+  FailureCode? error;
+  final searched = <(String, int)>[];
+
+  @override
+  Future<Either<Failure, List<Video>>> popular(String instanceUrl) async =>
+      error == null
+      ? Either.right(popularVideos)
+      : Either.left(Failure(error!));
+
+  @override
+  Future<Either<Failure, List<Video>>> search(
+    String instanceUrl,
+    String query, {
+    int page = 1,
+  }) async {
+    searched.add((query, page));
+    if (error != null) return Either.left(Failure(error!));
+    return Either.right(page <= pages.length ? pages[page - 1] : const []);
+  }
+}
+
+/// Responde con el estado y el JSON indicados para cada ruta.
+class RoutesAdapter implements HttpClientAdapter {
+  RoutesAdapter(this.routes);
+
+  final Map<String, (int, Object)> routes;
+  final requests = <Uri>[];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    requests.add(options.uri);
+    final (status, body) = routes[options.uri.path]!;
+    return ResponseBody.fromString(
+      jsonEncode(body),
+      status,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }

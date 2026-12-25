@@ -1,12 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/presentation/global/widgets/coming_soon.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
+import 'package:podtube/app/presentation/global/widgets/video_list.dart';
+import 'package:podtube/app/presentation/modules/popular/controller/popular_controller.dart';
 import 'package:podtube/app/presentation/routes/app_tab.dart';
 
-class PopularView extends StatelessWidget {
+class PopularView extends ConsumerWidget {
   const PopularView({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const TabScaffold(tab: AppTab.popular, body: ComingSoon());
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(popularControllerProvider);
+    final controller = ref.read(popularControllerProvider.notifier);
+
+    return TabScaffold(
+      tab: AppTab.popular,
+      body: RefreshIndicator(
+        onRefresh: controller.load,
+        child: VideoList(
+          videos: state.videos,
+          loading: state.loading,
+          failure: state.failure,
+          emptyMessage: context.t.global.emptyPopular,
+          onRetry: controller.load,
+        ),
+      ),
+    );
+  }
 }

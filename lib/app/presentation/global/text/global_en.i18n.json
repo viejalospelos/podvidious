@@ -9,5 +9,37 @@
   "settingsTab": "Settings",
   "search": "Search",
   "comingSoon": "Not available yet",
-  "playbackChannel": "Playback"
+  "playbackChannel": "Playback",
+  "retry": "Retry",
+  "noResults": "No results",
+  "searchHint": "Search videos",
+  "emptyPopular": "The instance has no popular videos",
+  "live": "Live",
+  "upcoming": "Upcoming",
+  "ago": {
+    "minutes": {
+      "one": "{n} minute ago",
+      "other": "{n} minutes ago"
+    },
+    "hours": {
+      "one": "{n} hour ago",
+      "other": "{n} hours ago"
+    },
+    "days": {
+      "one": "{n} day ago",
+      "other": "{n} days ago"
+    },
+    "weeks": {
+      "one": "{n} week ago",
+      "other": "{n} weeks ago"
+    },
+    "months": {
+      "one": "{n} month ago",
+      "other": "{n} months ago"
+    },
+    "years": {
+      "one": "{n} year ago",
+      "other": "{n} years ago"
+    }
+  }
 }

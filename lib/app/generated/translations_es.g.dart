@@ -83,6 +83,13 @@ class _Translations$global$es extends Translations$global$en {
 	@override String get search => 'Buscar';
 	@override String get comingSoon => 'Todavía no está disponible';
 	@override String get playbackChannel => 'Reproducción';
+	@override String get retry => 'Reintentar';
+	@override String get noResults => 'Sin resultados';
+	@override String get searchHint => 'Buscar vídeos';
+	@override String get emptyPopular => 'La instancia no tiene vídeos populares';
+	@override String get live => 'En directo';
+	@override String get upcoming => 'Próximamente';
+	@override late final _Translations$global$ago$es ago = _Translations$global$ago$es._(_root);
 }
 
 // Path: settings
@@ -132,6 +139,39 @@ class _Translations$setup$es extends Translations$setup$en {
 	@override String get connect => 'Probar y guardar';
 }
 
+// Path: global.ago
+class _Translations$global$ago$es extends Translations$global$ago$en {
+	_Translations$global$ago$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String minutes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'hace ${n} minuto',
+		other: 'hace ${n} minutos',
+	);
+	@override String hours({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'hace ${n} hora',
+		other: 'hace ${n} horas',
+	);
+	@override String days({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'hace ${n} día',
+		other: 'hace ${n} días',
+	);
+	@override String weeks({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'hace ${n} semana',
+		other: 'hace ${n} semanas',
+	);
+	@override String months({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'hace ${n} mes',
+		other: 'hace ${n} meses',
+	);
+	@override String years({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'hace ${n} año',
+		other: 'hace ${n} años',
+	);
+}
+
 /// The flat map containing all translations for locale <es>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -162,6 +202,18 @@ extension on TranslationsEs {
 			'global.search' => 'Buscar',
 			'global.comingSoon' => 'Todavía no está disponible',
 			'global.playbackChannel' => 'Reproducción',
+			'global.retry' => 'Reintentar',
+			'global.noResults' => 'Sin resultados',
+			'global.searchHint' => 'Buscar vídeos',
+			'global.emptyPopular' => 'La instancia no tiene vídeos populares',
+			'global.live' => 'En directo',
+			'global.upcoming' => 'Próximamente',
+			'global.ago.minutes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'hace ${n} minuto', other: 'hace ${n} minutos', ), 
+			'global.ago.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'hace ${n} hora', other: 'hace ${n} horas', ), 
+			'global.ago.days' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'hace ${n} día', other: 'hace ${n} días', ), 
+			'global.ago.weeks' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'hace ${n} semana', other: 'hace ${n} semanas', ), 
+			'global.ago.months' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'hace ${n} mes', other: 'hace ${n} meses', ), 
+			'global.ago.years' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'hace ${n} año', other: 'hace ${n} años', ), 
 			'settings.instance' => 'Instancia',
 			'settings.change' => 'Cambiar',
 			'settings.test' => 'Probar',

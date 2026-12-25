@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:podtube/app/core/failure/failure.dart';
+
+import 'fakes.dart';
+import 'navigation_test.dart' show pumpApp;
+
+Future<void> search(WidgetTester tester, String query) async {
+  await tester.tap(find.byTooltip('Buscar'));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextField), query);
+  await tester.testTextInput.receiveAction(TextInputAction.search);
+}
+
+void main() {
+  testWidgets('Populares muestra los vídeos de la instancia', (tester) async {
+    final published = DateTime.now().subtract(const Duration(days: 3));
+    await pumpApp(
+      tester,
+      videos: FakeVideoRepository(
+        popularVideos: [video('a', published: published)],
+      ),
+    );
+
+    expect(find.text('Vídeo a'), findsOneWidget);
+    expect(find.text('1:02:03'), findsOneWidget);
+    expect(find.text('hace 3 días'), findsOneWidget);
+  });
+
+  testWidgets('si Populares falla se puede reintentar', (tester) async {
+    final videos = FakeVideoRepository(popularVideos: [video('a')])
+      ..error = FailureCode.instanceUnreachable;
+    await pumpApp(tester, videos: videos);
+    expect(find.textContaining('No se pudo conectar'), findsOneWidget);
+
+    videos.error = null;
+    await tester.tap(find.text('Reintentar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vídeo a'), findsOneWidget);
+  });
+
+  testWidgets('la búsqueda pide más páginas hasta que no hay', (tester) async {
+    final videos = FakeVideoRepository(
+      pages: [
+        [video('a'), video('b')],
+        // La segunda repite uno de la primera.
+        [video('b'), video('c')],
+      ],
+    );
+    await pumpApp(tester, videos: videos);
+    await search(tester, ' flutter ');
+    await tester.pumpAndSettle();
+
+    expect(videos.searched, [('flutter', 1), ('flutter', 2), ('flutter', 3)]);
+    expect(find.text('Vídeo b'), findsOneWidget);
+    expect(find.text('Vídeo c'), findsOneWidget);
+  });
+
+  testWidgets('búsqueda sin resultados', (tester) async {
+    await pumpApp(tester);
+    await search(tester, 'nada');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sin resultados'), findsOneWidget);
+  });
+
+  testWidgets('marca los directos y los estrenos en vez de la duración', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      videos: FakeVideoRepository(
+        popularVideos: [video('a', live: true), video('b', upcoming: true)],
+      ),
+    );
+
+    expect(find.text('En directo'), findsOneWidget);
+    expect(find.text('Próximamente'), findsOneWidget);
+    expect(find.text('1:02:03'), findsNothing);
+  });
+
+  testWidgets('pulsar un vídeo avisa de que aún no se puede', (tester) async {
+    await pumpApp(
+      tester,
+      videos: FakeVideoRepository(popularVideos: [video('a')]),
+    );
+
+    await tester.tap(find.text('Vídeo a'));
+    await tester.pump();
+
+    expect(find.text('Todavía no está disponible'), findsOneWidget);
+  });
+}
