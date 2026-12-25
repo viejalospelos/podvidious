@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/models/video_availability.dart';
 
 import 'fakes.dart';
 import 'navigation_test.dart' show pumpApp;
@@ -119,5 +120,31 @@ void main() {
     expect(find.text('7K'), findsOneWidget);
     expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
     expect(find.textContaining('visualizaciones'), findsNothing);
+  });
+
+  testWidgets('con 0 visualizaciones se consulta, y avisa si es de miembros', (
+    tester,
+  ) async {
+    final videos = FakeVideoRepository(popularVideos: [video('a', views: 0)])
+      ..reason = VideoAvailability.membersOnly;
+    await pumpApp(tester, videos: videos);
+
+    await tester.tap(find.text('Vídeo a'));
+    await tester.pumpAndSettle();
+
+    expect(videos.asked, ['a']);
+    expect(find.text('Solo para miembros'), findsOneWidget);
+    expect(find.textContaining('pagan la suscripción'), findsOneWidget);
+  });
+
+  testWidgets('con visualizaciones no se consulta nada', (tester) async {
+    final videos = FakeVideoRepository(popularVideos: [video('a', views: 5)]);
+    await pumpApp(tester, videos: videos);
+
+    await tester.tap(find.text('Vídeo a'));
+    await tester.pump();
+
+    expect(videos.asked, isEmpty);
+    expect(find.text('Todavía no está disponible'), findsOneWidget);
   });
 }

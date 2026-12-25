@@ -1,4 +1,5 @@
 import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/services/members_only.dart';
 
 /// Códigos que lanza `engine.py`, con un dato opcional tras `:`.
 const _codes = {
@@ -9,6 +10,11 @@ const _codes = {
 };
 
 Failure engineFailure(String message) {
+  // Este lo lanza yt-dlp, no `engine.py`.
+  if (isMembersOnlyError(message)) {
+    return const Failure(FailureCode.membersOnly);
+  }
+
   final match = RegExp(r'(PODTUBE_[A-Z_]+)(?::(\S+))?').firstMatch(message);
   final code = _codes[match?.group(1)];
 

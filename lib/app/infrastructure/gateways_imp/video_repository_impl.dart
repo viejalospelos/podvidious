@@ -5,6 +5,7 @@ import 'package:podtube/app/application/contracts/video_repository.dart';
 import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/application/models/video.dart';
 import 'package:podtube/app/application/models/video_availability.dart';
+import 'package:podtube/app/application/services/members_only.dart';
 import 'package:podtube/app/infrastructure/services/http/http_client.dart';
 
 class VideoRepositoryImpl implements VideoRepository {
@@ -76,6 +77,10 @@ class VideoRepositoryImpl implements VideoRepository {
         '/api/v1/videos/$videoId',
         queryParameters: {'fields': 'liveNow,isUpcoming,lengthSeconds'},
       )).data;
+      // De algunos programados la instancia responde sin contenido.
+      if (data == null || data == '') {
+        return Either.right(VideoAvailability.upcoming);
+      }
       if (data is! Map) {
         return Either.left(const Failure(FailureCode.notInvidious));
       }
@@ -88,13 +93,15 @@ class VideoRepositoryImpl implements VideoRepository {
         _ => VideoAvailability.processing,
       });
     } on DioException catch (e) {
-      // De lo programado, la instancia responde con el error de YouTube.
+      // De lo que no se puede ver, la instancia responde con el error de
+      // YouTube.
       final body = e.response?.data;
       final error = body is Map ? '${body['error']}' : '';
-      return RegExp(
-            'will begin|Premieres',
-            caseSensitive: false,
-          ).hasMatch(error)
+      if (isMembersOnlyError(error)) {
+        return Either.right(VideoAvailability.membersOnly);
+      }
+      final scheduled = RegExp('will begin|Premieres', caseSensitive: false);
+      return scheduled.hasMatch(error)
           ? Either.right(VideoAvailability.upcoming)
           : Either.left(failureFromDio(e));
     } finally {

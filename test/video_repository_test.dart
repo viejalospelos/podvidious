@@ -4,6 +4,7 @@ import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/application/models/video_availability.dart';
+import 'package:podtube/app/application/services/engine_failure.dart';
 import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/video_repository_impl.dart';
 import 'package:podtube/app/presentation/global/utils/formats.dart';
@@ -74,6 +75,16 @@ void main() {
       await ask((500, {'error': 'This live event will begin in 2 days.'})),
       VideoAvailability.upcoming,
     );
+    // Los dos mensajes que da YouTube para los de miembros.
+    for (final error in [
+      'Join this channel to get access to members-only content like this '
+          'video, and other exclusive perks.',
+      "This video is available to this channel's members on level: Plus.",
+    ]) {
+      expect(await ask((500, {'error': error})), VideoAvailability.membersOnly);
+      expect(engineFailure('ERROR: $error').code, FailureCode.membersOnly);
+    }
+    expect(await ask((200, '')), VideoAvailability.upcoming);
     expect(await ask((500, {'error': 'otra cosa'})), isA<Failure>());
   });
 

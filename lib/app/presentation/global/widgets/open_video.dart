@@ -12,8 +12,7 @@ import 'package:podtube/app/presentation/global/utils/failure_message.dart';
 
 /// Qué pasa al pulsar un vídeo.
 void openVideo(BuildContext context, Video video) {
-  // Con duración y sin marcas, está subido.
-  if (!video.live && !video.upcoming && video.duration > Duration.zero) {
+  if (!video.needsCheck) {
     _play(context);
     return;
   }
@@ -79,6 +78,7 @@ class _UnavailableDialog extends HookConsumerWidget {
         VideoAvailability.live => t.global.reasonLive,
         VideoAvailability.upcoming => t.global.reasonUpcoming,
         VideoAvailability.processing => t.global.reasonProcessing,
+        VideoAvailability.membersOnly => t.global.reasonMembers,
         VideoAvailability.available => null,
       },
     };
@@ -88,8 +88,13 @@ class _UnavailableDialog extends HookConsumerWidget {
       return const Center(child: CircularProgressIndicator());
     }
 
+    // En los de miembros no vale decir «todavía».
+    final members =
+        result is Right<Failure, VideoAvailability> &&
+        result.value == VideoAvailability.membersOnly;
+
     return AlertDialog(
-      title: Text(t.global.unavailableTitle),
+      title: Text(members ? t.global.membersTitle : t.global.unavailableTitle),
       content: Text(reason),
       actions: [
         TextButton(

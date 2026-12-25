@@ -51,5 +51,7 @@
   "reasonUpcoming": "It has not been broadcast yet. You can listen once it has ended and is fully uploaded.",
   "reasonProcessing": "YouTube is still processing it. Try again later.",
   "gotIt": "Got it",
-  "emptyFeed": "Nothing new from your subscriptions"
+  "emptyFeed": "Nothing new from your subscriptions",
+  "membersTitle": "Members only",
+  "reasonMembers": "This video is for paying channel members, so the app cannot download it."
 }

@@ -10,4 +10,7 @@ enum VideoAvailability {
 
   /// Ya emitido, pero YouTube aún no lo ha terminado de procesar.
   processing,
+
+  /// Solo para quienes pagan la suscripción del canal.
+  membersOnly,
 }

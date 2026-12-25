@@ -51,5 +51,7 @@
   "reasonUpcoming": "Todavía no se ha emitido. Se podrá escuchar cuando haya terminado y se haya subido completo.",
   "reasonProcessing": "YouTube todavía lo está procesando. Prueba más tarde.",
   "gotIt": "Entendido",
-  "emptyFeed": "No hay novedades de tus suscripciones"
+  "emptyFeed": "No hay novedades de tus suscripciones",
+  "membersTitle": "Solo para miembros",
+  "reasonMembers": "Este vídeo es para quienes pagan la suscripción del canal, así que la app no puede descargarlo."
 }

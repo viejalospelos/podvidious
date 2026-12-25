@@ -15,6 +15,7 @@ String failureMessage(Translations t, Failure failure) {
     FailureCode.sessionExpired => errors.sessionExpired,
     FailureCode.tokenNotRevoked => errors.tokenNotRevoked,
     FailureCode.playlistUrl => errors.playlistUrl,
+    FailureCode.membersOnly => t.global.reasonMembers,
     FailureCode.nothingDownloaded => errors.nothingDownloaded,
     FailureCode.updateHashMismatch => errors.updateHashMismatch(detail: detail),
     FailureCode.updateNoEjsVersion => errors.updateNoEjsVersion,

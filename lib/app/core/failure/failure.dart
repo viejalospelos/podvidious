@@ -9,6 +9,7 @@ enum FailureCode {
   sessionExpired,
   tokenNotRevoked,
   playlistUrl,
+  membersOnly,
   nothingDownloaded,
   updateHashMismatch,
   updateNoEjsVersion,

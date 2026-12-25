@@ -44,4 +44,9 @@ class Video {
   /// duración; en una lista parcial eso no dice nada.
   bool get unavailable =>
       live || upcoming || (!partial && duration == Duration.zero);
+
+  /// Antes de descargarlo hay que consultar su ficha. Los de miembros llegan en
+  /// los canales como cualquier otro, pero con 0 visualizaciones.
+  bool get needsCheck =>
+      live || upcoming || duration == Duration.zero || (!partial && views == 0);
 }
