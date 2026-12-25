@@ -1,4 +1,4 @@
-import 'package:podtube/app/application/models/app_settings.dart';
+import 'package:podvidious/app/application/models/app_settings.dart';
 
 abstract class SettingsRepository {
   Future<AppSettings> load();

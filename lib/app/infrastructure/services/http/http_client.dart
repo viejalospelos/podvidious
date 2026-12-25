@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/session.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/session.dart';
 
 /// Cliente para una instancia de Invidious.
 Dio createDio(String baseUrl) => Dio(

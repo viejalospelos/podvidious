@@ -65,7 +65,7 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(self.updates)), ["2026.3.1", "current"])
 
     def test_sin_la_version_de_ejs_no_toca_nada(self):
-        with self.assertRaisesRegex(RuntimeError, "PODTUBE_NO_EJS_VERSION"):
+        with self.assertRaisesRegex(RuntimeError, "PODVIDIOUS_NO_EJS_VERSION"):
             self.update("2026.2.1", ejs=None)
 
         self.assertIsNone(self.versions()["pending"])
@@ -209,7 +209,7 @@ class DownloadTest(unittest.TestCase):
 
     def test_sin_formato_de_audio(self):
         error = "ERROR: Requested format is not available"
-        with self.assertRaisesRegex(RuntimeError, "PODTUBE_NO_AUDIO"):
+        with self.assertRaisesRegex(RuntimeError, "PODVIDIOUS_NO_AUDIO"):
             self.download(error, error)
 
     def test_lo_de_miembros_no_se_reintenta(self):
@@ -220,7 +220,7 @@ class DownloadTest(unittest.TestCase):
 
     def test_cancelada_antes_de_empezar(self):
         self.cancelled = True
-        with self.assertRaisesRegex(RuntimeError, "PODTUBE_CANCELLED"):
+        with self.assertRaisesRegex(RuntimeError, "PODVIDIOUS_CANCELLED"):
             self.download(None)
 
         self.assertEqual(self.options, [])

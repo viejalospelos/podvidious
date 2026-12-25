@@ -1,14 +1,14 @@
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/services/members_only.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/services/members_only.dart';
 
 /// Códigos que lanza `engine.py`, con un dato opcional tras `:`.
 const _codes = {
-  'PODTUBE_PLAYLIST': FailureCode.playlistUrl,
-  'PODTUBE_NO_AUDIO': FailureCode.noAudio,
-  'PODTUBE_CANCELLED': FailureCode.cancelled,
-  'PODTUBE_NOTHING_DOWNLOADED': FailureCode.nothingDownloaded,
-  'PODTUBE_HASH': FailureCode.updateHashMismatch,
-  'PODTUBE_NO_EJS_VERSION': FailureCode.updateNoEjsVersion,
+  'PODVIDIOUS_PLAYLIST': FailureCode.playlistUrl,
+  'PODVIDIOUS_NO_AUDIO': FailureCode.noAudio,
+  'PODVIDIOUS_CANCELLED': FailureCode.cancelled,
+  'PODVIDIOUS_NOTHING_DOWNLOADED': FailureCode.nothingDownloaded,
+  'PODVIDIOUS_HASH': FailureCode.updateHashMismatch,
+  'PODVIDIOUS_NO_EJS_VERSION': FailureCode.updateNoEjsVersion,
 };
 
 Failure engineFailure(String message) {
@@ -17,7 +17,7 @@ Failure engineFailure(String message) {
     return const Failure(FailureCode.membersOnly);
   }
 
-  final match = RegExp(r'(PODTUBE_[A-Z_]+)(?::(\S+))?').firstMatch(message);
+  final match = RegExp(r'(PODVIDIOUS_[A-Z_]+)(?::(\S+))?').firstMatch(message);
   final code = _codes[match?.group(1)];
 
   return code == null

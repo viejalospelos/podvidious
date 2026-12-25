@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/video_availability.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/video_availability.dart';
 
 import 'fakes.dart';
 import 'navigation_test.dart' show pumpApp;

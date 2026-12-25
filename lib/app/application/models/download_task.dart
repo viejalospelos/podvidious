@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:podtube/app/application/models/episode.dart';
-import 'package:podtube/app/application/services/engine_failure.dart';
-import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/episode.dart';
+import 'package:podvidious/app/application/services/engine_failure.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
 
 enum DownloadStatus { queued, downloading, done, error }
 

@@ -1,19 +1,19 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/contracts/download_engine.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/application/models/download_task.dart';
-import 'package:podtube/app/application/models/engine_versions.dart';
-import 'package:podtube/app/application/services/engine_failure.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/contracts/download_engine.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/application/models/download_task.dart';
+import 'package:podvidious/app/application/models/engine_versions.dart';
+import 'package:podvidious/app/application/services/engine_failure.dart';
 
 /// Motor nativo: Kotlin + yt-dlp con Chaquopy.
 class DownloadEngineImpl implements DownloadEngine {
-  static const _methods = MethodChannel('podtube/engine');
-  static const _events = EventChannel('podtube/downloads');
+  static const _methods = MethodChannel('podvidious/engine');
+  static const _events = EventChannel('podvidious/downloads');
 
   @override
   late final Stream<DownloadTask> tasks = _events.receiveBroadcastStream().map(

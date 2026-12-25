@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/widgets/centered_scrollable.dart';
-import 'package:podtube/app/presentation/global/widgets/failure_view.dart';
-import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
-import 'package:podtube/app/presentation/modules/channels/controller/channels_controller.dart';
-import 'package:podtube/app/presentation/modules/channels/views/widgets/channel_avatar.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/widgets/centered_scrollable.dart';
+import 'package:podvidious/app/presentation/global/widgets/failure_view.dart';
+import 'package:podvidious/app/presentation/global/widgets/tab_scaffold.dart';
+import 'package:podvidious/app/presentation/modules/channels/controller/channels_controller.dart';
+import 'package:podvidious/app/presentation/modules/channels/views/widgets/channel_avatar.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 class ChannelsView extends ConsumerWidget {
   const ChannelsView({super.key});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
 
 /// Nombre de cada idioma, escrito en ese idioma. Sale de sus traducciones: para
 /// añadir uno basta con crear sus archivos `*.i18n.json`.

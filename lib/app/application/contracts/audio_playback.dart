@@ -1,4 +1,4 @@
-import 'package:podtube/app/application/models/queue_item.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
 
 abstract class AudioPlayback {
   /// El vídeo cargado en el reproductor, suene o esté en pausa.

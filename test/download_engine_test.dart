@@ -2,15 +2,15 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/application/models/download_task.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/download_engine_impl.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/application/models/download_task.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/download_engine_impl.dart';
 
-const methods = MethodChannel('podtube/engine');
-const events = EventChannel('podtube/downloads');
+const methods = MethodChannel('podvidious/engine');
+const events = EventChannel('podvidious/downloads');
 
 const episode = {
   'id': 'abc',
@@ -98,7 +98,7 @@ void main() {
   test('un error de Python llega con su código', () async {
     answer = (_) => throw PlatformException(
       code: 'python',
-      message: 'RuntimeError: PODTUBE_NO_EJS_VERSION',
+      message: 'RuntimeError: PODVIDIOUS_NO_EJS_VERSION',
     );
 
     final result = await DownloadEngineImpl().update();
@@ -116,7 +116,7 @@ void main() {
         onListen: (_, sink) {
           sink.success(task('downloading'));
           sink.success(task('done', episode: jsonEncode(episode)));
-          sink.success(task('error', error: 'PODTUBE_PLAYLIST'));
+          sink.success(task('error', error: 'PODVIDIOUS_PLAYLIST'));
         },
       ),
     );

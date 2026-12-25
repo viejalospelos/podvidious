@@ -1,6 +1,6 @@
 import 'package:audio_service/audio_service.dart';
-import 'package:podtube/app/application/contracts/audio_playback.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
+import 'package:podvidious/app/application/contracts/audio_playback.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
 
 /// Reproducción a través de `audio_service`.
 class AudioPlaybackImpl implements AudioPlayback {

@@ -1,4 +1,4 @@
-package com.podtube.app
+package com.podvidious.app
 
 import android.Manifest
 import android.content.Context
@@ -30,8 +30,8 @@ class MainActivity : AudioServiceActivity() {
         val context = applicationContext
         val messenger = flutterEngine.dartExecutor.binaryMessenger
 
-        EventChannel(messenger, "podtube/downloads").setStreamHandler(DownloadTasks)
-        MethodChannel(messenger, "podtube/engine").setMethodCallHandler { call, result ->
+        EventChannel(messenger, "podvidious/downloads").setStreamHandler(DownloadTasks)
+        MethodChannel(messenger, "podvidious/engine").setMethodCallHandler { call, result ->
             when (call.method) {
                 "enqueue" -> result.success(DownloadService.enqueue(
                     context,

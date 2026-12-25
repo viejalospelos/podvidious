@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
-import 'package:podtube/app/application/contracts/queue_repository.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
-import 'package:podtube/app/infrastructure/services/database/app_database.dart';
+import 'package:podvidious/app/application/contracts/queue_repository.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
+import 'package:podvidious/app/infrastructure/services/database/app_database.dart';
 
 class QueueRepositoryImpl implements QueueRepository {
   QueueRepositoryImpl(this._database);

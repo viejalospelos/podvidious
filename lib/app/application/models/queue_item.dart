@@ -1,5 +1,5 @@
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
 
 /// El audio ya descargado de un vídeo.
 class AudioFile {

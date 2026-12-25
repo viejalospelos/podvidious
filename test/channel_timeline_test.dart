@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/application/models/video_page.dart';
-import 'package:podtube/app/application/services/channel_timeline.dart';
+import 'package:podvidious/app/application/models/video_page.dart';
+import 'package:podvidious/app/application/services/channel_timeline.dart';
 
 import 'fakes.dart';
 

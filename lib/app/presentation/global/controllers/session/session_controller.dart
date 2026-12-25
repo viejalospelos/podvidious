@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/presentation/global/controllers/session/state/session_state.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/state/session_state.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
 
 final sessionControllerProvider =
     NotifierProvider<SessionController, SessionState>(SessionController.new);

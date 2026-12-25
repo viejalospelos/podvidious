@@ -1,8 +1,8 @@
-import 'package:podtube/app/application/contracts/settings_repository.dart';
-import 'package:podtube/app/application/models/app_settings.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/infrastructure/services/database/app_database.dart';
+import 'package:podvidious/app/application/contracts/settings_repository.dart';
+import 'package:podvidious/app/application/models/app_settings.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/infrastructure/services/database/app_database.dart';
 
 class SettingsRepositoryImpl implements SettingsRepository {
   SettingsRepositoryImpl(this._database);

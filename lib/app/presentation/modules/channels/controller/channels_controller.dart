@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/modules/channels/controller/state/channels_state.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/modules/channels/controller/state/channels_state.dart';
 
 final channelsControllerProvider =
     NotifierProvider<ChannelsController, ChannelsState>(ChannelsController.new);

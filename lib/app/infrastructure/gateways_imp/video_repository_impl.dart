@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/contracts/video_repository.dart';
-import 'package:podtube/app/application/models/session.dart';
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/application/models/video_availability.dart';
-import 'package:podtube/app/application/services/members_only.dart';
-import 'package:podtube/app/infrastructure/services/http/http_client.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/contracts/video_repository.dart';
+import 'package:podvidious/app/application/models/session.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/application/models/video_availability.dart';
+import 'package:podvidious/app/application/services/members_only.dart';
+import 'package:podvidious/app/infrastructure/services/http/http_client.dart';
 
 class VideoRepositoryImpl implements VideoRepository {
   VideoRepositoryImpl({this.client = createDio});

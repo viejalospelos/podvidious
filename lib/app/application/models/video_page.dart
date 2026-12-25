@@ -1,4 +1,4 @@
-import 'package:podtube/app/application/models/video.dart';
+import 'package:podvidious/app/application/models/video.dart';
 
 /// Una tanda de vídeos y, si hay más, con qué pedir la siguiente.
 class VideoPage {

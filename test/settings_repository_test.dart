@@ -2,11 +2,11 @@ import 'dart:ffi';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/application/models/app_settings.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/settings_repository_impl.dart';
-import 'package:podtube/app/infrastructure/services/database/app_database.dart';
+import 'package:podvidious/app/application/models/app_settings.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/settings_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/services/database/app_database.dart';
 import 'package:sqlite3/open.dart';
 
 void main() {

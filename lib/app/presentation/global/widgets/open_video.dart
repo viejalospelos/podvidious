@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/application/models/video_availability.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/application/models/video_availability.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/controllers/queue/queue_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 /// Qué pasa al pulsar un vídeo.
 void openVideo(BuildContext context, Video video) {

@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/contracts/session_repository.dart';
-import 'package:podtube/app/application/models/session.dart';
-import 'package:podtube/app/application/services/login_link.dart';
-import 'package:podtube/app/infrastructure/services/http/http_client.dart';
-import 'package:podtube/app/infrastructure/services/storage/secure_store.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/contracts/session_repository.dart';
+import 'package:podvidious/app/application/models/session.dart';
+import 'package:podvidious/app/application/services/login_link.dart';
+import 'package:podvidious/app/infrastructure/services/http/http_client.dart';
+import 'package:podvidious/app/infrastructure/services/storage/secure_store.dart';
 
 class SessionRepositoryImpl implements SessionRepository {
   SessionRepositoryImpl({
@@ -27,7 +27,7 @@ class SessionRepositoryImpl implements SessionRepository {
   static const _session = 'session';
 
   /// Instancia a la que se ha pedido iniciar sesión. Sin esto, cualquier web
-  /// podría meter un token ajeno con un enlace `podtube://`.
+  /// podría meter un token ajeno con un enlace `podvidious://`.
   static const _pending = 'pendingLogin';
 
   @override

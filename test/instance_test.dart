@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/services/engine_failure.dart';
-import 'package:podtube/app/application/services/instance_url.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/instance_repository_impl.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/services/engine_failure.dart';
+import 'package:podvidious/app/application/services/instance_url.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/instance_repository_impl.dart';
 
 import 'fakes.dart';
 
@@ -54,7 +54,7 @@ void main() {
   });
 
   test('traduce los códigos del motor de descarga', () {
-    final hash = engineFailure('RuntimeError: PODTUBE_HASH:yt.whl');
+    final hash = engineFailure('RuntimeError: PODVIDIOUS_HASH:yt.whl');
     expect(hash.code, FailureCode.updateHashMismatch);
     expect(hash.detail, 'yt.whl');
 

@@ -1,5 +1,5 @@
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/application/models/video_page.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/application/models/video_page.dart';
 
 /// YouTube separa los vídeos de un canal de sus directos grabados.
 enum ChannelSource { videos, streams }

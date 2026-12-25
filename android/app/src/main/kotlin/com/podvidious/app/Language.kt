@@ -1,4 +1,4 @@
-package com.podtube.app
+package com.podvidious.app
 
 import android.content.Context
 import android.content.res.Configuration

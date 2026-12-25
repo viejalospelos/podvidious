@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
-import 'package:podtube/app/presentation/global/widgets/video_list.dart';
-import 'package:podtube/app/presentation/modules/popular/controller/popular_controller.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/widgets/tab_scaffold.dart';
+import 'package:podvidious/app/presentation/global/widgets/video_list.dart';
+import 'package:podvidious/app/presentation/modules/popular/controller/popular_controller.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 class PopularView extends ConsumerWidget {
   const PopularView({super.key});

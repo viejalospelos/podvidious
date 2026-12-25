@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
 
 /// Pestañas de la barra inferior. El orden es el de las ramas del router.
 enum AppTab {

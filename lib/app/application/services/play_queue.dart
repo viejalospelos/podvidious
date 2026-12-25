@@ -1,17 +1,17 @@
 import 'dart:async';
 
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/contracts/audio_files.dart';
-import 'package:podtube/app/application/contracts/audio_playback.dart';
-import 'package:podtube/app/application/contracts/download_engine.dart';
-import 'package:podtube/app/application/contracts/queue_repository.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/application/models/download_task.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
-import 'package:podtube/app/application/models/queue_state.dart';
-import 'package:podtube/app/application/models/video.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/contracts/audio_files.dart';
+import 'package:podvidious/app/application/contracts/audio_playback.dart';
+import 'package:podvidious/app/application/contracts/download_engine.dart';
+import 'package:podvidious/app/application/contracts/queue_repository.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/application/models/download_task.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
+import 'package:podvidious/app/application/models/queue_state.dart';
+import 'package:podvidious/app/application/models/video.dart';
 
 /// La cola: qué hay, qué se descarga y qué suena. No depende de ninguna
 /// pantalla. Solo se guardan audios de lo que está en ella.

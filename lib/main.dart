@@ -4,16 +4,16 @@ import 'package:audio_session/audio_session.dart';
 import 'package:app_links/app_links.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/my_app.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/apply_language.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/queue_repository_impl.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/session_repository_impl.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/settings_repository_impl.dart';
-import 'package:podtube/app/infrastructure/services/database/app_database.dart';
-import 'package:podtube/app/infrastructure/services/audio/podtube_audio_handler.dart';
+import 'package:podvidious/app/my_app.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/controllers/queue/queue_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/apply_language.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/queue_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/session_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/settings_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/services/database/app_database.dart';
+import 'package:podvidious/app/infrastructure/services/audio/podvidious_audio_handler.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,10 +27,11 @@ Future<void> main() async {
   applyLanguage(settings.languageCode);
 
   final audioHandler = await AudioService.init(
-    builder: PodtubeAudioHandler.new,
+    builder: PodvidiousAudioHandler.new,
     config: AudioServiceConfig(
-      androidNotificationChannelId: 'com.podtube.app.audio',
+      androidNotificationChannelId: 'com.podvidious.app.audio',
       androidNotificationChannelName: t.global.playbackChannel,
+      androidNotificationIcon: 'drawable/ic_stat_app',
     ),
   );
 

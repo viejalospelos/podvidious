@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/contracts/channel_repository.dart';
-import 'package:podtube/app/application/models/channel.dart';
-import 'package:podtube/app/application/models/session.dart';
-import 'package:podtube/app/application/models/video_page.dart';
-import 'package:podtube/app/application/services/channel_timeline.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/video_repository_impl.dart';
-import 'package:podtube/app/infrastructure/services/http/http_client.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/contracts/channel_repository.dart';
+import 'package:podvidious/app/application/models/channel.dart';
+import 'package:podvidious/app/application/models/session.dart';
+import 'package:podvidious/app/application/models/video_page.dart';
+import 'package:podvidious/app/application/services/channel_timeline.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/video_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/services/http/http_client.dart';
 
 class ChannelRepositoryImpl implements ChannelRepository {
   ChannelRepositoryImpl({this.client = createDio});

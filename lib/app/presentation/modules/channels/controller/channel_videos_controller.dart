@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/services/channel_timeline.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/modules/channels/controller/state/channel_videos_state.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/services/channel_timeline.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/modules/channels/controller/state/channel_videos_state.dart';
 
 final channelVideosControllerProvider = NotifierProvider.autoDispose
     .family<ChannelVideosController, ChannelVideosState, String>(

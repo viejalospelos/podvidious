@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
-import 'package:podtube/app/presentation/modules/settings/controller/engine_controller.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/presentation/modules/settings/controller/engine_controller.dart';
 
 /// Versión de yt-dlp y su actualización.
 class EngineCard extends ConsumerWidget {

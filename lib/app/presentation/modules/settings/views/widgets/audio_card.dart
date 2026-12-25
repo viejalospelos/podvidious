@@ -1,9 +1,9 @@
-import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
 
 class AudioCard extends ConsumerWidget {
   const AudioCard({super.key});

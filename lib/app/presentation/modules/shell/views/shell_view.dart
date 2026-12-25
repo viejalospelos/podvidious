@@ -1,13 +1,13 @@
-import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
 import 'package:go_router/go_router.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
-import 'package:podtube/app/presentation/global/widgets/mini_player.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/presentation/global/controllers/queue/queue_controller.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/presentation/global/widgets/mini_player.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 /// Marco común: la pestaña actual, el minirreproductor y la barra inferior.
 class ShellView extends ConsumerWidget {

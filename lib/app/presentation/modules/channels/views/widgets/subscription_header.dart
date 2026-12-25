@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/application/models/channel.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
-import 'package:podtube/app/presentation/modules/channels/controller/channels_controller.dart';
-import 'package:podtube/app/presentation/modules/channels/views/widgets/channel_avatar.dart';
-import 'package:podtube/app/presentation/modules/feed/controller/feed_controller.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/application/models/channel.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/presentation/modules/channels/controller/channels_controller.dart';
+import 'package:podvidious/app/presentation/modules/channels/views/widgets/channel_avatar.dart';
+import 'package:podvidious/app/presentation/modules/feed/controller/feed_controller.dart';
 
 /// Avatar del canal y el botón para suscribirse o darse de baja. Sin sesión no
 /// hay suscripciones y no se enseña.

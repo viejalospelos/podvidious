@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/playlist.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
-import 'package:podtube/app/application/models/session.dart';
-import 'package:podtube/app/application/services/save_as_playlist.dart';
-import 'package:podtube/app/presentation/global/widgets/thumbnail.dart';
-import 'package:podtube/app/presentation/global/widgets/video_tile.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/playlist.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
+import 'package:podvidious/app/application/models/session.dart';
+import 'package:podvidious/app/application/services/save_as_playlist.dart';
+import 'package:podvidious/app/presentation/global/widgets/thumbnail.dart';
+import 'package:podvidious/app/presentation/global/widgets/video_tile.dart';
 
 import 'fakes.dart';
 import 'navigation_test.dart' show pumpApp;

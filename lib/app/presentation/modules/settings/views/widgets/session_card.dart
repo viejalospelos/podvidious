@@ -1,8 +1,8 @@
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
 
 class SessionCard extends ConsumerWidget {
   const SessionCard({super.key});

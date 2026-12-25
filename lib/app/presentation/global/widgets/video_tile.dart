@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
-import 'package:podtube/app/presentation/global/utils/formats.dart';
-import 'package:podtube/app/presentation/global/widgets/thumbnail.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/controllers/queue/queue_controller.dart';
+import 'package:podvidious/app/presentation/global/utils/formats.dart';
+import 'package:podvidious/app/presentation/global/widgets/thumbnail.dart';
 
 /// Fila de un vídeo: miniatura con la duración, título, canal y antigüedad.
 class VideoTile extends ConsumerWidget {

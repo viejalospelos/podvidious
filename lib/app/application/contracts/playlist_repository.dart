@@ -1,8 +1,8 @@
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/playlist.dart';
-import 'package:podtube/app/application/models/session.dart';
-import 'package:podtube/app/application/models/video.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/playlist.dart';
+import 'package:podvidious/app/application/models/session.dart';
+import 'package:podvidious/app/application/models/video.dart';
 
 abstract class PlaylistRepository {
   /// Las listas de la cuenta, por orden alfabético.

@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/application/services/save_as_playlist.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
-import 'package:podtube/app/presentation/modules/playlists/controller/playlists_controller.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/application/services/save_as_playlist.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/presentation/modules/playlists/controller/playlists_controller.dart';
 
 /// Pide un nombre, guarda la cola como lista y avisa del resultado.
 Future<void> saveQueueAsPlaylist(

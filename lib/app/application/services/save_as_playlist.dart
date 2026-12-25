@@ -1,7 +1,7 @@
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/contracts/playlist_repository.dart';
-import 'package:podtube/app/application/models/session.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/contracts/playlist_repository.dart';
+import 'package:podvidious/app/application/models/session.dart';
 
 /// Crea una lista privada con [videoIds], en ese orden. Devuelve cuántos no se
 /// pudieron añadir: uno que falle no impide guardar los demás.

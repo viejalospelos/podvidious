@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/presentation/global/widgets/failure_view.dart';
-import 'package:podtube/app/presentation/global/widgets/centered_scrollable.dart';
-import 'package:podtube/app/presentation/global/widgets/video_tile.dart';
-import 'package:podtube/app/presentation/global/widgets/open_video.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/presentation/global/widgets/failure_view.dart';
+import 'package:podvidious/app/presentation/global/widgets/centered_scrollable.dart';
+import 'package:podvidious/app/presentation/global/widgets/video_tile.dart';
+import 'package:podvidious/app/presentation/global/widgets/open_video.dart';
 
 /// Lista de vídeos con sus estados: cargando, fallo, vacía y más páginas.
 class VideoList extends StatelessWidget {

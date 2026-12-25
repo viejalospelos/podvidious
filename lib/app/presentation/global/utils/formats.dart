@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
 
 /// `1:02:03` o `4:05`.
 String formatDuration(Duration duration) {

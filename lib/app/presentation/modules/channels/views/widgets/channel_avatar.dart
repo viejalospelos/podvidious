@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/application/models/channel.dart';
-import 'package:podtube/app/presentation/modules/channels/controller/channels_controller.dart';
+import 'package:podvidious/app/application/models/channel.dart';
+import 'package:podvidious/app/presentation/modules/channels/controller/channels_controller.dart';
 
 /// Avatar del canal; mientras llega, o si no hay, su inicial.
 class ChannelAvatar extends ConsumerWidget {

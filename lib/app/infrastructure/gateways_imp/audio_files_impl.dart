@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:podtube/app/application/contracts/audio_files.dart';
+import 'package:podvidious/app/application/contracts/audio_files.dart';
 
 /// Los archivos en la carpeta que usa el motor de descarga.
 class AudioFilesImpl implements AudioFiles {

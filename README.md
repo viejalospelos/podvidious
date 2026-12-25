@@ -1,4 +1,4 @@
-# Podtube
+# Podvidious
 
 Cliente de Invidious para Android orientado a podcast: solo audio, primero descarga y luego reproduce. App personal.
 

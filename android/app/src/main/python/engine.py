@@ -114,7 +114,7 @@ def download(
 
     def check_cancelled():
         if listener.isCancelled():
-            raise RuntimeError("PODTUBE_CANCELLED")
+            raise RuntimeError("PODVIDIOUS_CANCELLED")
 
     def hook(status):
         if listener.isCancelled():
@@ -167,21 +167,21 @@ def download(
                 info = ydl.extract_info(url, download=True)
             break
         except yt_dlp.utils.DownloadCancelled:
-            raise RuntimeError("PODTUBE_CANCELLED") from None
+            raise RuntimeError("PODVIDIOUS_CANCELLED") from None
         except yt_dlp.utils.DownloadError as error:
             message = ANSI.sub("", str(error))
             if number < len(attempts) and not FINAL_ERRORS.search(message):
                 print(f"Reintento con los clientes por defecto: {message}")
                 continue
             if "Requested format is not available" in message:
-                message = "PODTUBE_NO_AUDIO"
+                message = "PODVIDIOUS_NO_AUDIO"
             raise RuntimeError(message) from None
 
     if info.get("_type") == "playlist":
-        raise RuntimeError("PODTUBE_PLAYLIST")
+        raise RuntimeError("PODVIDIOUS_PLAYLIST")
     downloads = info.get("requested_downloads")
     if not downloads:
-        raise RuntimeError("PODTUBE_NOTHING_DOWNLOADED")
+        raise RuntimeError("PODVIDIOUS_NOTHING_DOWNLOADED")
 
     path = downloads[0]["filepath"]
     episode = {
@@ -229,7 +229,7 @@ def _install_wheel(release, target):
     with open(path, "rb") as file:
         digest = hashlib.file_digest(file, "sha256").hexdigest()
     if digest != wheel["digests"]["sha256"]:
-        raise RuntimeError(f"PODTUBE_HASH:{wheel['filename']}")
+        raise RuntimeError(f"PODVIDIOUS_HASH:{wheel['filename']}")
     with zipfile.ZipFile(path) as archive:
         archive.extractall(target)
     os.remove(path)
@@ -249,7 +249,7 @@ def update(updates_dir):
         if (match := re.match(r"yt-dlp-ejs\s*==\s*([\w.]+)", requirement))
     ]
     if not pins:
-        raise RuntimeError("PODTUBE_NO_EJS_VERSION")
+        raise RuntimeError("PODVIDIOUS_NO_EJS_VERSION")
 
     os.makedirs(updates_dir, exist_ok=True)
     staging = os.path.join(updates_dir, latest + ".tmp")

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:podtube/app/application/models/session.dart';
+import 'package:podvidious/app/application/models/session.dart';
 
-const loginCallbackUrl = 'podtube://auth';
+const loginCallbackUrl = 'podvidious://auth';
 
 /// Solo lo que la app necesita: leer, gestionar suscripciones y listas, y
 /// revocar su propio token.
@@ -23,7 +23,7 @@ Uri authorizationUrl(String instanceUrl) =>
 
 /// La sesión que trae el enlace de vuelta, o `null` si no es válido.
 Session? sessionFromLink(Uri link) {
-  if (link.scheme != 'podtube' || link.host != 'auth') return null;
+  if (link.scheme != 'podvidious' || link.host != 'auth') return null;
 
   // Invidious codifica el token antes de ponerlo en la URL, y así codificado
   // es como espera recibirlo.

@@ -3,10 +3,10 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/application/services/login_link.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/session_repository_impl.dart';
-import 'package:podtube/app/infrastructure/services/storage/secure_store.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/application/services/login_link.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/session_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/services/storage/secure_store.dart';
 
 class MemoryStore implements SecureStore {
   final values = <String, String>{};
@@ -50,7 +50,7 @@ const json = {
 
 /// Como lo construye Invidious: codifica el JSON y luego la query entera.
 final link = Uri(
-  scheme: 'podtube',
+  scheme: 'podvidious',
   host: 'auth',
   queryParameters: {
     'token': Uri.encodeQueryComponent(jsonEncode(json)),
@@ -85,7 +85,7 @@ void main() {
 
     final url = opened.single;
     expect(url.path, '/authorize_token');
-    expect(url.queryParameters['callback_url'], 'podtube://auth');
+    expect(url.queryParameters['callback_url'], 'podvidious://auth');
     expect(
       url.queryParameters['scopes'],
       'GET:feed,GET;POST;DELETE:subscriptions*,GET;POST;DELETE:playlists*,'
@@ -99,7 +99,10 @@ void main() {
     expect(jsonDecode(Uri.decodeQueryComponent(session.token)), json);
     expect(session.sessionId, json['session']);
     expect(session.username, 'pepe pérez');
-    expect(sessionFromLink(Uri.parse('podtube://auth?token=basura')), isNull);
+    expect(
+      sessionFromLink(Uri.parse('podvidious://auth?token=basura')),
+      isNull,
+    );
     expect(sessionFromLink(Uri.parse('https://auth?token=x')), isNull);
   });
 

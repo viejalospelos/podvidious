@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
-import 'package:podtube/app/presentation/global/utils/formats.dart';
-import 'package:podtube/app/presentation/global/widgets/thumbnail.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/presentation/global/utils/formats.dart';
+import 'package:podvidious/app/presentation/global/widgets/thumbnail.dart';
 
 class QueueTile extends StatelessWidget {
   const QueueTile(

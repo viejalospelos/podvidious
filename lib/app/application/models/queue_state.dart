@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
 
 part 'queue_state.freezed.dart';
 

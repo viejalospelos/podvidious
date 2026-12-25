@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
 /// Une `just_audio` con la notificación, los auriculares y el segundo plano.
-class PodtubeAudioHandler extends BaseAudioHandler with SeekHandler {
-  PodtubeAudioHandler() {
+class PodvidiousAudioHandler extends BaseAudioHandler with SeekHandler {
+  PodvidiousAudioHandler() {
     _player.playbackEventStream.listen(
       (_) => _publishState(),
       onError: (Object e, StackTrace _) =>

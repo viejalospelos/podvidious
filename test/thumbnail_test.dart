@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/presentation/global/widgets/thumbnail.dart';
+import 'package:podvidious/app/presentation/global/widgets/thumbnail.dart';
 
 /// Un PNG de 1×1.
 final png = base64Decode(

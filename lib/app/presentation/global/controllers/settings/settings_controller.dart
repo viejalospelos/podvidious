@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/application/models/app_settings.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/apply_language.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/application/models/app_settings.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/apply_language.dart';
 
 final settingsControllerProvider =
     NotifierProvider<SettingsController, AppSettings>(SettingsController.new);

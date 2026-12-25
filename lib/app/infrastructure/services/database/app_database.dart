@@ -33,7 +33,7 @@ class NoAudioEntries extends Table {
 @DriftDatabase(tables: [SettingsEntries, QueueEntries, NoAudioEntries])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'podtube'));
+    : super(executor ?? driftDatabase(name: 'podvidious'));
 
   @override
   int get schemaVersion => 2;

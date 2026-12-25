@@ -1,8 +1,8 @@
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/session.dart';
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/application/models/video_availability.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/session.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/application/models/video_availability.dart';
 
 abstract class VideoRepository {
   Future<Either<Failure, List<Video>>> popular(String instanceUrl);

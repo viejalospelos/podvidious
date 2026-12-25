@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/audio_files_impl.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/queue_repository_impl.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/settings_repository_impl.dart';
-import 'package:podtube/app/infrastructure/services/database/app_database.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/audio_files_impl.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/queue_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/settings_repository_impl.dart';
+import 'package:podvidious/app/infrastructure/services/database/app_database.dart';
 import 'package:sqlite3/open.dart';
 
 import 'fakes.dart';

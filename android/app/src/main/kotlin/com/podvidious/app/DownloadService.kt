@@ -1,4 +1,4 @@
-package com.podtube.app
+package com.podvidious.app
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -38,10 +38,10 @@ class DownloadService : Service() {
     override fun onCreate() {
         super.onCreate()
         wakeLock = (getSystemService(POWER_SERVICE) as PowerManager)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "podtube:download")
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "podvidious:download")
         @Suppress("DEPRECATION")
         wifiLock = (applicationContext.getSystemService(WIFI_SERVICE) as WifiManager)
-            .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "podtube:download")
+            .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "podvidious:download")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             notificationManager().createNotificationChannel(
                 NotificationChannel(
@@ -133,7 +133,7 @@ class DownloadService : Service() {
         }
         val percent = if (total > 0) (downloaded * 100 / total).toInt().coerceIn(0, 100) else 0
         return builder
-            .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setSmallIcon(R.drawable.ic_stat_app)
             .setContentTitle(title)
             .setProgress(100, percent, total <= 0)
             .setOnlyAlertOnce(true)

@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/application/models/queue_item.dart';
-import 'package:podtube/app/application/services/play_queue.dart';
-import 'package:podtube/app/infrastructure/services/audio/audio_playback_impl.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/application/models/queue_item.dart';
+import 'package:podvidious/app/application/services/play_queue.dart';
+import 'package:podvidious/app/infrastructure/services/audio/audio_playback_impl.dart';
 
 import 'fakes.dart';
 

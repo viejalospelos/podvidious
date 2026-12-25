@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/my_app.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/application/models/app_settings.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/application/models/session.dart';
+import 'package:podvidious/app/my_app.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/application/models/app_settings.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/application/models/session.dart';
 
 import 'fakes.dart';
 
@@ -164,7 +164,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(sessions.started, 'http://casa:3000');
 
-    sessions.incoming.add(Uri.parse('podtube://auth?token=x'));
+    sessions.incoming.add(Uri.parse('podvidious://auth?token=x'));
     await tester.pumpAndSettle();
     expect(find.text('Sesión iniciada como pepe'), findsOneWidget);
     expect(find.widgetWithText(AppBar, 'Configuración'), findsOneWidget);

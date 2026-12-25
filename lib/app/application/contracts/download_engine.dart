@@ -1,9 +1,9 @@
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/audio_quality.dart';
-import 'package:podtube/app/application/models/audio_variant.dart';
-import 'package:podtube/app/application/models/download_task.dart';
-import 'package:podtube/app/application/models/engine_versions.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/audio_quality.dart';
+import 'package:podvidious/app/application/models/audio_variant.dart';
+import 'package:podvidious/app/application/models/download_task.dart';
+import 'package:podvidious/app/application/models/engine_versions.dart';
 
 abstract class DownloadEngine {
   /// Cambios de cada descarga. Al suscribirse llega el estado actual.

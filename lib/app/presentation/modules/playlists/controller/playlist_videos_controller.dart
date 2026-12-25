@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/modules/playlists/controller/state/playlist_videos_state.dart';
-import 'package:podtube/app/application/models/video.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/modules/playlists/controller/state/playlist_videos_state.dart';
+import 'package:podvidious/app/application/models/video.dart';
 
 final playlistVideosControllerProvider = NotifierProvider.autoDispose
     .family<PlaylistVideosController, PlaylistVideosState, String>(

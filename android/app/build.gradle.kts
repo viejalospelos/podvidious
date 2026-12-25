@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.podtube.app"
+    namespace = "com.podvidious.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = "28.2.13676358"
 
@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.podtube.app"
+        applicationId = "com.podvidious.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

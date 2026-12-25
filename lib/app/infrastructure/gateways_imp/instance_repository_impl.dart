@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/contracts/instance_repository.dart';
-import 'package:podtube/app/infrastructure/services/http/http_client.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/contracts/instance_repository.dart';
+import 'package:podvidious/app/infrastructure/services/http/http_client.dart';
 
 class InstanceRepositoryImpl implements InstanceRepository {
   InstanceRepositoryImpl({this.client = createDio});

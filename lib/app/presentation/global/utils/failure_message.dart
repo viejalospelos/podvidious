@@ -1,5 +1,5 @@
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
 
 String failureMessage(Translations t, Failure failure) {
   final errors = t.errors;

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/widgets/video_list.dart';
-import 'package:podtube/app/presentation/modules/search/controller/search_controller.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/widgets/video_list.dart';
+import 'package:podvidious/app/presentation/modules/search/controller/search_controller.dart';
 
 class SearchView extends HookConsumerWidget {
   const SearchView({super.key});

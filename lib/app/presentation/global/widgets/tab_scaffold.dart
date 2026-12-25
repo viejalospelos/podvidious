@@ -1,7 +1,7 @@
-import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 /// Pantalla principal de una pestaña: título y buscador.
 class TabScaffold extends StatelessWidget {

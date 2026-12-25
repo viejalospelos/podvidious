@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/app_settings.dart';
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/modules/popular/controller/popular_controller.dart';
-import 'package:podtube/app/presentation/modules/search/controller/search_controller.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/app_settings.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/modules/popular/controller/popular_controller.dart';
+import 'package:podvidious/app/presentation/modules/search/controller/search_controller.dart';
 
 import 'fakes.dart';
 

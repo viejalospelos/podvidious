@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:podtube/app/core/either/either.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/session.dart';
-import 'package:podtube/app/application/models/video_availability.dart';
-import 'package:podtube/app/application/services/engine_failure.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/infrastructure/gateways_imp/video_repository_impl.dart';
-import 'package:podtube/app/presentation/global/utils/formats.dart';
+import 'package:podvidious/app/core/either/either.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/session.dart';
+import 'package:podvidious/app/application/models/video_availability.dart';
+import 'package:podvidious/app/application/services/engine_failure.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/infrastructure/gateways_imp/video_repository_impl.dart';
+import 'package:podvidious/app/presentation/global/utils/formats.dart';
 
 import 'fakes.dart';
 

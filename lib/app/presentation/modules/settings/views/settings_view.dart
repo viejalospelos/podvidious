@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
-import 'package:podtube/app/presentation/modules/settings/views/widgets/audio_card.dart';
-import 'package:podtube/app/presentation/modules/settings/views/widgets/engine_card.dart';
-import 'package:podtube/app/presentation/modules/settings/views/widgets/instance_card.dart';
-import 'package:podtube/app/presentation/modules/settings/views/widgets/language_card.dart';
-import 'package:podtube/app/presentation/modules/settings/views/widgets/session_card.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/presentation/global/widgets/tab_scaffold.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/audio_card.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/engine_card.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/instance_card.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/language_card.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/session_card.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});

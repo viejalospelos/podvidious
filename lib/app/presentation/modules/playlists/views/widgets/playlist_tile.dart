@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/application/models/playlist.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/widgets/thumbnail.dart';
+import 'package:podvidious/app/application/models/playlist.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/widgets/thumbnail.dart';
 
 /// Fila de una lista, con el mismo aspecto que la de un vídeo.
 class PlaylistTile extends StatelessWidget {

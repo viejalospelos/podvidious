@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/controllers/queue/queue_controller.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
-import 'package:podtube/app/presentation/global/widgets/tab_scaffold.dart';
-import 'package:podtube/app/presentation/modules/queue/views/widgets/queue_tile.dart';
-import 'package:podtube/app/presentation/modules/queue/views/widgets/save_playlist_dialog.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/controllers/queue/queue_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/widgets/tab_scaffold.dart';
+import 'package:podvidious/app/presentation/modules/queue/views/widgets/queue_tile.dart';
+import 'package:podvidious/app/presentation/modules/queue/views/widgets/save_playlist_dialog.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 class QueueView extends HookConsumerWidget {
   const QueueView({super.key});

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/providers.dart';
+import 'package:podvidious/app/providers.dart';
 
 /// Miniatura de 16:9 con etiquetas encima.
 class Thumbnail extends StatelessWidget {

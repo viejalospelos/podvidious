@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/presentation/global/controllers/session/session_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/session/session_controller.dart';
 import 'package:go_router/go_router.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/modules/channels/views/channels_view.dart';
-import 'package:podtube/app/presentation/modules/channels/views/channel_videos_view.dart';
-import 'package:podtube/app/presentation/modules/feed/views/feed_view.dart';
-import 'package:podtube/app/presentation/modules/playlists/views/playlists_view.dart';
-import 'package:podtube/app/presentation/modules/playlists/views/playlist_videos_view.dart';
-import 'package:podtube/app/presentation/modules/popular/views/popular_view.dart';
-import 'package:podtube/app/presentation/modules/queue/views/queue_view.dart';
-import 'package:podtube/app/presentation/modules/search/views/search_view.dart';
-import 'package:podtube/app/presentation/modules/settings/views/settings_view.dart';
-import 'package:podtube/app/presentation/modules/setup/views/setup_view.dart';
-import 'package:podtube/app/presentation/modules/shell/views/shell_view.dart';
-import 'package:podtube/app/presentation/routes/app_tab.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/modules/channels/views/channels_view.dart';
+import 'package:podvidious/app/presentation/modules/channels/views/channel_videos_view.dart';
+import 'package:podvidious/app/presentation/modules/feed/views/feed_view.dart';
+import 'package:podvidious/app/presentation/modules/playlists/views/playlists_view.dart';
+import 'package:podvidious/app/presentation/modules/playlists/views/playlist_videos_view.dart';
+import 'package:podvidious/app/presentation/modules/popular/views/popular_view.dart';
+import 'package:podvidious/app/presentation/modules/queue/views/queue_view.dart';
+import 'package:podvidious/app/presentation/modules/search/views/search_view.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/settings_view.dart';
+import 'package:podvidious/app/presentation/modules/setup/views/setup_view.dart';
+import 'package:podvidious/app/presentation/modules/shell/views/shell_view.dart';
+import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
 const setupPath = '/setup';
 

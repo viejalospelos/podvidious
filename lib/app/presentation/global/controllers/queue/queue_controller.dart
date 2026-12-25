@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:podtube/app/providers.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/application/models/queue_state.dart';
-import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/application/services/play_queue.dart';
-import 'package:podtube/app/infrastructure/services/audio/audio_playback_impl.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/providers.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/application/models/queue_state.dart';
+import 'package:podvidious/app/application/models/video.dart';
+import 'package:podvidious/app/application/services/play_queue.dart';
+import 'package:podvidious/app/infrastructure/services/audio/audio_playback_impl.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
 
 /// La cola es del proceso, no de la interfaz.
 final playQueueProvider = Provider<PlayQueue>((ref) {

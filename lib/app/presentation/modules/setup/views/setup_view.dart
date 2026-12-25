@@ -1,11 +1,11 @@
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
-import 'package:podtube/app/presentation/modules/setup/controller/setup_controller.dart';
+import 'package:podvidious/app/presentation/global/controllers/settings/settings_controller.dart';
+import 'package:podvidious/app/presentation/modules/setup/controller/setup_controller.dart';
 
 class SetupView extends HookConsumerWidget {
   const SetupView({super.key});

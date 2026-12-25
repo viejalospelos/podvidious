@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:podtube/app/core/failure/failure.dart';
-import 'package:podtube/app/generated/translations.g.dart';
-import 'package:podtube/app/presentation/global/utils/failure_message.dart';
+import 'package:podvidious/app/core/failure/failure.dart';
+import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/global/utils/failure_message.dart';
 
 /// Un fallo de carga, con opción de reintentar.
 class FailureView extends StatelessWidget {
