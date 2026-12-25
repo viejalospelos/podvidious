@@ -4,6 +4,7 @@ import 'package:podtube/app/presentation/global/controllers/session/session_cont
 import 'package:go_router/go_router.dart';
 import 'package:podtube/app/presentation/global/controllers/settings/settings_controller.dart';
 import 'package:podtube/app/presentation/modules/channels/views/channels_view.dart';
+import 'package:podtube/app/presentation/modules/channels/views/channel_videos_view.dart';
 import 'package:podtube/app/presentation/modules/feed/views/feed_view.dart';
 import 'package:podtube/app/presentation/modules/playlists/views/playlists_view.dart';
 import 'package:podtube/app/presentation/modules/popular/views/popular_view.dart';
@@ -58,6 +59,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       path: 'search',
                       builder: (context, state) => const SearchView(),
                     ),
+                    if (tab == AppTab.channels)
+                      GoRoute(
+                        path: 'channel/:channelId',
+                        builder: (context, state) => ChannelVideosView(
+                          channelId: state.pathParameters['channelId']!,
+                          name: state.uri.queryParameters['name'] ?? '',
+                        ),
+                      ),
                   ],
                 ),
               ],

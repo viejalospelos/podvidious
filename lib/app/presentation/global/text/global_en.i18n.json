@@ -41,5 +41,14 @@
       "one": "{n} year ago",
       "other": "{n} years ago"
     }
-  }
+  },
+  "noSubscriptions": "You are not subscribed to any channel",
+  "noVideos": "No videos",
+  "recorded": "Stream",
+  "unavailable": "Unavailable",
+  "unavailableTitle": "Not available to listen yet",
+  "reasonLive": "It is live. The app does not stream: you can listen once it ends and the recording is uploaded.",
+  "reasonUpcoming": "It has not been broadcast yet. You can listen once it has ended and is fully uploaded.",
+  "reasonProcessing": "YouTube is still processing it. Try again later.",
+  "gotIt": "Got it"
 }

@@ -91,4 +91,18 @@ void main() {
 
     expect(find.text('Todavía no está disponible'), findsOneWidget);
   });
+
+  testWidgets('pulsar un directo avisa sin consultar nada', (tester) async {
+    final videos = FakeVideoRepository(popularVideos: [video('a', live: true)]);
+    await pumpApp(tester, videos: videos);
+
+    await tester.tap(find.text('Vídeo a'));
+    await tester.pumpAndSettle();
+
+    expect(videos.asked, isEmpty);
+    expect(find.textContaining('no hace streaming'), findsOneWidget);
+    await tester.tap(find.text('Entendido'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('no hace streaming'), findsNothing);
+  });
 }

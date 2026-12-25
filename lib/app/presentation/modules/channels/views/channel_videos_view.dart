@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:podtube/app/generated/translations.g.dart';
+import 'package:podtube/app/presentation/global/widgets/video_list.dart';
+import 'package:podtube/app/presentation/modules/channels/controller/channel_videos_controller.dart';
+import 'package:podtube/app/presentation/routes/app_tab.dart';
+
+class ChannelVideosView extends ConsumerWidget {
+  const ChannelVideosView({
+    super.key,
+    required this.channelId,
+    required this.name,
+  });
+
+  final String channelId;
+  final String name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
+    final provider = channelVideosControllerProvider(channelId);
+    final state = ref.watch(provider);
+    final controller = ref.read(provider.notifier);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(name),
+        actions: [
+          IconButton(
+            tooltip: t.global.search,
+            icon: const Icon(Icons.search),
+            // Encima del canal, para volver a él con «atrás».
+            onPressed: () => context.push(AppTab.channels.searchPath),
+          ),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: controller.load,
+        child: VideoList(
+          videos: state.timeline.videos,
+          loading: state.loading,
+          failure: state.failure,
+          emptyMessage: t.global.noVideos,
+          onRetry: controller.retry,
+          onEndReached: state.timeline.next == null
+              ? null
+              : controller.loadMore,
+        ),
+      ),
+    );
+  }
+}

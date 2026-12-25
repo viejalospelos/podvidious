@@ -6,6 +6,7 @@ enum FailureCode {
   invalidInstanceUrl,
   browserUnavailable,
   invalidToken,
+  sessionExpired,
   tokenNotRevoked,
   playlistUrl,
   nothingDownloaded,

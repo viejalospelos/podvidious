@@ -1,0 +1,25 @@
+import 'package:podtube/app/core/either/either.dart';
+import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/models/channel.dart';
+import 'package:podtube/app/application/models/session.dart';
+import 'package:podtube/app/application/models/video_page.dart';
+import 'package:podtube/app/application/services/channel_timeline.dart';
+
+abstract class ChannelRepository {
+  /// Canales suscritos, por orden alfabético.
+  Future<Either<Failure, List<Channel>>> subscriptions(
+    String instanceUrl,
+    Session session,
+  );
+
+  /// Vídeos o directos de un canal, del más reciente al más antiguo.
+  Future<Either<Failure, VideoPage>> videos(
+    String instanceUrl,
+    String channelId, {
+    ChannelSource source = ChannelSource.videos,
+    String? continuation,
+  });
+
+  /// URL del avatar, o `null` si no se puede obtener.
+  Future<String?> avatar(String instanceUrl, String channelId);
+}

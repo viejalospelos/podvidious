@@ -9,5 +9,6 @@
   "playlistUrl": "That URL is a playlist, not a video.",
   "nothingDownloaded": "Nothing was downloaded (is it a live stream?).",
   "updateHashMismatch": "The download of {detail} is corrupted.",
-  "updateNoEjsVersion": "Could not find the yt-dlp-ejs version required by yt-dlp."
+  "updateNoEjsVersion": "Could not find the yt-dlp-ejs version required by yt-dlp.",
+  "sessionExpired": "Your session is no longer valid. Log in again in Settings."
 }

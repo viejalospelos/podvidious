@@ -1,9 +1,16 @@
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/models/video.dart';
+import 'package:podtube/app/application/models/video_availability.dart';
 
 abstract class VideoRepository {
   Future<Either<Failure, List<Video>>> popular(String instanceUrl);
+
+  /// Consulta la ficha del vídeo para saber si se puede descargar.
+  Future<Either<Failure, VideoAvailability>> availability(
+    String instanceUrl,
+    String videoId,
+  );
 
   /// Las páginas empiezan en 1. Una lista vacía indica que no hay más.
   Future<Either<Failure, List<Video>>> search(

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/models/video.dart';
-import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/presentation/global/widgets/failure_view.dart';
+import 'package:podtube/app/presentation/global/widgets/centered_scrollable.dart';
 import 'package:podtube/app/presentation/global/widgets/video_tile.dart';
+import 'package:podtube/app/presentation/global/widgets/open_video.dart';
 
 /// Lista de vídeos con sus estados: cargando, fallo, vacía y más páginas.
 class VideoList extends StatelessWidget {
@@ -37,16 +38,7 @@ class VideoList extends StatelessWidget {
           ? FailureView(failure, onRetry: onRetry)
           : Text(emptyMessage);
 
-      // Desplazable aunque esté vacía, para poder deslizar y actualizar.
-      return CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Center(child: state),
-          ),
-        ],
-      );
+      return CenteredScrollable(child: state);
     }
 
     final hasFooter = failure != null || onEndReached != null;
@@ -58,10 +50,7 @@ class VideoList extends StatelessWidget {
         if (index < videos.length) {
           return VideoTile(
             videos[index],
-            // Reproducir y encolar llegan en el paso 8.
-            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(context.t.global.comingSoon)),
-            ),
+            onTap: () => openVideo(context, videos[index]),
           );
         }
         if (failure != null) return FailureView(failure, onRetry: onRetry);

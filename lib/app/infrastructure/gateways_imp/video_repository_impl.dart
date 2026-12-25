@@ -3,6 +3,7 @@ import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/contracts/video_repository.dart';
 import 'package:podtube/app/application/models/video.dart';
+import 'package:podtube/app/application/models/video_availability.dart';
 import 'package:podtube/app/infrastructure/services/http/http_client.dart';
 
 class VideoRepositoryImpl implements VideoRepository {
@@ -24,6 +25,43 @@ class VideoRepositoryImpl implements VideoRepository {
     'type': 'video',
     'page': page,
   });
+
+  @override
+  Future<Either<Failure, VideoAvailability>> availability(
+    String instanceUrl,
+    String videoId,
+  ) async {
+    final dio = client(instanceUrl);
+    try {
+      final data = (await dio.get<Object?>(
+        '/api/v1/videos/$videoId',
+        queryParameters: {'fields': 'liveNow,isUpcoming,lengthSeconds'},
+      )).data;
+      if (data is! Map) {
+        return Either.left(const Failure(FailureCode.notInvidious));
+      }
+
+      return Either.right(switch (data) {
+        {'liveNow': true} => VideoAvailability.live,
+        {'isUpcoming': true} => VideoAvailability.upcoming,
+        {'lengthSeconds': final int seconds} when seconds > 0 =>
+          VideoAvailability.available,
+        _ => VideoAvailability.processing,
+      });
+    } on DioException catch (e) {
+      // De lo programado, la instancia responde con el error de YouTube.
+      final body = e.response?.data;
+      final error = body is Map ? '${body['error']}' : '';
+      return RegExp(
+            'will begin|Premieres',
+            caseSensitive: false,
+          ).hasMatch(error)
+          ? Either.right(VideoAvailability.upcoming)
+          : Either.left(failureFromDio(e));
+    } finally {
+      dio.close();
+    }
+  }
 
   Future<Either<Failure, List<Video>>> _videos(
     String instanceUrl,
@@ -50,7 +88,11 @@ class VideoRepositoryImpl implements VideoRepository {
 
 /// Lee una lista de vídeos de la API, ignorando lo que no lo sea (canales o
 /// listas en una búsqueda).
-List<Video> videosFromJson(List<Object?> items, String instanceUrl) => [
+List<Video> videosFromJson(
+  List<Object?> items,
+  String instanceUrl, {
+  bool streams = false,
+}) => [
   for (final item in items)
     if (item case {'videoId': final String id, 'title': final String title})
       Video(
@@ -63,6 +105,11 @@ List<Video> videosFromJson(List<Object?> items, String instanceUrl) => [
         published: _date(item['published']),
         live: item['liveNow'] == true,
         upcoming: item['isUpcoming'] == true,
+        recorded:
+            streams &&
+            item['liveNow'] != true &&
+            item['isUpcoming'] != true &&
+            (item['lengthSeconds'] as int? ?? 0) > 0,
       ),
 ];
 

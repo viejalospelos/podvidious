@@ -72,7 +72,7 @@ class SessionRepositoryImpl implements SessionRepository {
     try {
       await dio.get<Object?>(
         '/api/v1/auth/subscriptions',
-        options: _authorization(session),
+        options: authorization(session),
       );
     } on DioException catch (e) {
       return Either.left(failureFromDio(e));
@@ -94,7 +94,7 @@ class SessionRepositoryImpl implements SessionRepository {
       await dio.post<Object?>(
         '/api/v1/auth/tokens/unregister',
         data: {'session': session.sessionId},
-        options: _authorization(session),
+        options: authorization(session),
       );
       return true;
     } on DioException catch (e) {
@@ -104,9 +104,4 @@ class SessionRepositoryImpl implements SessionRepository {
       dio.close();
     }
   }
-
-  Options _authorization(Session session) => Options(
-    contentType: Headers.jsonContentType,
-    headers: {'Authorization': 'Bearer ${session.token}'},
-  );
 }

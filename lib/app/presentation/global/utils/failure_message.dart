@@ -12,6 +12,7 @@ String failureMessage(Translations t, Failure failure) {
     FailureCode.invalidInstanceUrl => errors.invalidInstanceUrl,
     FailureCode.browserUnavailable => errors.browserUnavailable,
     FailureCode.invalidToken => errors.invalidToken,
+    FailureCode.sessionExpired => errors.sessionExpired,
     FailureCode.tokenNotRevoked => errors.tokenNotRevoked,
     FailureCode.playlistUrl => errors.playlistUrl,
     FailureCode.nothingDownloaded => errors.nothingDownloaded,

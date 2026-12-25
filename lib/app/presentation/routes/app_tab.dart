@@ -30,6 +30,12 @@ enum AppTab {
   String get path => '/$name';
   String get searchPath => '$path/search';
 
+  /// Los vídeos de un canal, dentro de la pestaña Canales.
+  static String channelPath(String id, String name) => Uri(
+    path: '${channels.path}/channel/$id',
+    queryParameters: {'name': name},
+  ).toString();
+
   /// Sin sesión no hay novedades, listas ni canales; con ella, Novedades
   /// sustituye a Populares.
   static List<AppTab> visible({required bool hasSession}) => hasSession

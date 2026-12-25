@@ -41,5 +41,14 @@
       "one": "hace {n} año",
       "other": "hace {n} años"
     }
-  }
+  },
+  "noSubscriptions": "No estás suscrito a ningún canal",
+  "noVideos": "No hay vídeos",
+  "recorded": "Directo",
+  "unavailable": "No disponible",
+  "unavailableTitle": "Todavía no se puede escuchar",
+  "reasonLive": "Está en directo. La app no hace streaming: se podrá escuchar cuando termine y se haya subido la grabación.",
+  "reasonUpcoming": "Todavía no se ha emitido. Se podrá escuchar cuando haya terminado y se haya subido completo.",
+  "reasonProcessing": "YouTube todavía lo está procesando. Prueba más tarde.",
+  "gotIt": "Entendido"
 }

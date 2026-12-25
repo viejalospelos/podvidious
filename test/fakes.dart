@@ -7,6 +7,11 @@ import 'package:dio/dio.dart';
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/contracts/download_engine.dart';
+import 'package:podtube/app/application/contracts/channel_repository.dart';
+import 'package:podtube/app/application/models/channel.dart';
+import 'package:podtube/app/application/models/video_page.dart';
+import 'package:podtube/app/application/models/video_availability.dart';
+import 'package:podtube/app/application/services/channel_timeline.dart';
 import 'package:podtube/app/application/contracts/instance_repository.dart';
 import 'package:podtube/app/application/contracts/session_repository.dart';
 import 'package:podtube/app/application/contracts/video_repository.dart';
@@ -119,12 +124,15 @@ Video video(
   DateTime? published,
   bool live = false,
   bool upcoming = false,
+  bool recorded = false,
+  Duration duration = const Duration(minutes: 62, seconds: 3),
 }) => Video(
   id: id,
   title: 'Vídeo $id',
   author: 'Canal',
   authorId: 'UC',
-  duration: const Duration(minutes: 62, seconds: 3),
+  duration: duration,
+  recorded: recorded,
   published: published,
   live: live,
   upcoming: upcoming,
@@ -137,6 +145,17 @@ class FakeVideoRepository implements VideoRepository {
   final List<List<Video>> pages;
   FailureCode? error;
   final searched = <(String, int)>[];
+  VideoAvailability reason = VideoAvailability.upcoming;
+  final asked = <String>[];
+
+  @override
+  Future<Either<Failure, VideoAvailability>> availability(
+    String instanceUrl,
+    String videoId,
+  ) async {
+    asked.add(videoId);
+    return Either.right(reason);
+  }
 
   @override
   Future<Either<Failure, List<Video>>> popular(String instanceUrl) async =>
@@ -162,6 +181,7 @@ class RoutesAdapter implements HttpClientAdapter {
 
   final Map<String, (int, Object)> routes;
   final requests = <Uri>[];
+  final headers = <Map<String, dynamic>>[];
 
   @override
   Future<ResponseBody> fetch(
@@ -170,6 +190,7 @@ class RoutesAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options.uri);
+    headers.add(options.headers);
     final (status, body) = routes[options.uri.path]!;
     return ResponseBody.fromString(
       jsonEncode(body),
@@ -182,4 +203,54 @@ class RoutesAdapter implements HttpClientAdapter {
 
   @override
   void close({bool force = false}) {}
+}
+
+class FakeChannelRepository implements ChannelRepository {
+  FakeChannelRepository({
+    this.channels = const [],
+    this.pages = const [],
+    this.streams = const [],
+  });
+
+  /// Tandas de directos grabados.
+  final List<List<Video>> streams;
+
+  List<Channel> channels;
+
+  /// La continuación de cada tanda es el índice de la siguiente.
+  final List<List<Video>> pages;
+  FailureCode? error;
+  final requested = <String?>[];
+
+  @override
+  Future<Either<Failure, List<Channel>>> subscriptions(
+    String instanceUrl,
+    Session session,
+  ) async =>
+      error == null ? Either.right(channels) : Either.left(Failure(error!));
+
+  @override
+  Future<Either<Failure, VideoPage>> videos(
+    String instanceUrl,
+    String channelId, {
+    ChannelSource source = ChannelSource.videos,
+    String? continuation,
+  }) async {
+    final videoSource = source == ChannelSource.videos;
+    final pages = videoSource ? this.pages : streams;
+    if (videoSource) requested.add(continuation);
+    if (error != null) return Either.left(Failure(error!));
+
+    final index = int.parse(continuation ?? '0');
+    if (index >= pages.length) return Either.right(const VideoPage([]));
+    return Either.right(
+      VideoPage(
+        pages[index],
+        continuation: index + 1 < pages.length ? '${index + 1}' : null,
+      ),
+    );
+  }
+
+  @override
+  Future<String?> avatar(String instanceUrl, String channelId) async => null;
 }

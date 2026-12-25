@@ -10,6 +10,7 @@ class Video {
     this.published,
     this.live = false,
     this.upcoming = false,
+    this.recorded = false,
   });
 
   final String id;
@@ -22,7 +23,14 @@ class Video {
   final String? thumbnail;
   final DateTime? published;
 
-  /// Directo en curso o estreno programado: no se pueden descargar.
+  /// Directo en curso o estreno programado.
   final bool live;
   final bool upcoming;
+
+  /// Directo ya terminado.
+  final bool recorded;
+
+  /// Solo se puede descargar lo que ya está subido entero. En los canales, lo
+  /// que está en directo o programado llega sin marcar, pero sin duración.
+  bool get playable => !live && !upcoming && duration > Duration.zero;
 }

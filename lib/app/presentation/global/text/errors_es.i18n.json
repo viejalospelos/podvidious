@@ -9,5 +9,6 @@
   "playlistUrl": "La URL es de una lista, no de un vídeo.",
   "nothingDownloaded": "No se descargó nada (¿es un directo en curso?).",
   "updateHashMismatch": "La descarga de {detail} está dañada.",
-  "updateNoEjsVersion": "No se encontró la versión de yt-dlp-ejs que necesita yt-dlp."
+  "updateNoEjsVersion": "No se encontró la versión de yt-dlp-ejs que necesita yt-dlp.",
+  "sessionExpired": "La sesión ya no es válida. Vuelve a iniciar sesión en Ajustes."
 }

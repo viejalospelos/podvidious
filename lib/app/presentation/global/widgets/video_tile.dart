@@ -45,12 +45,55 @@ class VideoTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: muted,
                   ),
-                  if (published != null)
-                    Text(formatTimeAgo(t, published), style: muted),
+                  // En lo no disponible la fecha de la instancia no dice nada.
+                  if (video.playable)
+                    Row(
+                      spacing: 6,
+                      children: [
+                        if (video.recorded) _Tag(t.global.recorded),
+                        if (published != null)
+                          Flexible(
+                            child: Text(
+                              formatTimeAgo(t, published),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: muted,
+                            ),
+                          ),
+                      ],
+                    ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Etiqueta pequeña junto a la antigüedad.
+class _Tag extends StatelessWidget {
+  const _Tag(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+        child: Text(
+          text,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: theme.colorScheme.onSecondaryContainer,
+          ),
         ),
       ),
     );
@@ -79,9 +122,9 @@ class _Thumbnail extends StatelessWidget {
         ? t.global.live
         : video.upcoming
         ? t.global.upcoming
-        : video.duration > Duration.zero
+        : video.playable
         ? formatDuration(video.duration)
-        : null;
+        : t.global.unavailable;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
@@ -102,29 +145,28 @@ class _Thumbnail extends StatelessWidget {
                             .round(),
                     errorBuilder: (_, _, _) => placeholder,
                   ),
-            if (badge != null)
-              Positioned(
-                right: 4,
-                bottom: 4,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: video.live ? Colors.red.shade800 : Colors.black87,
-                    borderRadius: BorderRadius.circular(4),
+            Positioned(
+              right: 4,
+              bottom: 4,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: video.live ? Colors.red.shade800 : Colors.black87,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 1,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 1,
-                    ),
-                    child: Text(
-                      badge,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.labelSmall?.copyWith(color: Colors.white),
-                    ),
+                  child: Text(
+                    badge,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: Colors.white),
                   ),
                 ),
               ),
+            ),
           ],
         ),
       ),

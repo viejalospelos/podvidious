@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/models/video_availability.dart';
 import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/video_repository_impl.dart';
 import 'package:podtube/app/presentation/global/utils/formats.dart';
@@ -51,6 +52,28 @@ void main() {
     expect(popular.code, FailureCode.instanceError);
     expect(popular.detail, '403: Disabled');
     expect(search.code, FailureCode.notInvidious);
+  });
+
+  test('averigua por qué no está disponible', () async {
+    Future<Object?> ask((int, Object) response) async {
+      final result = await repository(
+        RoutesAdapter({'/api/v1/videos/x': response}),
+      ).availability(url, 'x');
+      return (result as dynamic).value;
+    }
+
+    expect(await ask((200, {'liveNow': true})), VideoAvailability.live);
+    expect(await ask((200, {'isUpcoming': true})), VideoAvailability.upcoming);
+    expect(
+      await ask((200, {'lengthSeconds': 0})),
+      VideoAvailability.processing,
+    );
+    expect(await ask((200, {'lengthSeconds': 9})), VideoAvailability.available);
+    expect(
+      await ask((500, {'error': 'This live event will begin in 2 days.'})),
+      VideoAvailability.upcoming,
+    );
+    expect(await ask((500, {'error': 'otra cosa'})), isA<Failure>());
   });
 
   test('duraciones', () {
