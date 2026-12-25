@@ -105,4 +105,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('no hace streaming'), findsNothing);
   });
+
+  testWidgets('las visualizaciones van en una etiqueta, si hay dato', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      videos: FakeVideoRepository(
+        popularVideos: [video('a', views: 7047), video('b', views: 0)],
+      ),
+    );
+
+    expect(find.text('7K'), findsOneWidget);
+    expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
+    expect(find.textContaining('visualizaciones'), findsNothing);
+  });
 }

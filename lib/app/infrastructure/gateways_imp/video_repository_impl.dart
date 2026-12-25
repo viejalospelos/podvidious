@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
 import 'package:podtube/app/application/contracts/video_repository.dart';
+import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/application/models/video.dart';
 import 'package:podtube/app/application/models/video_availability.dart';
 import 'package:podtube/app/infrastructure/services/http/http_client.dart';
@@ -25,6 +26,44 @@ class VideoRepositoryImpl implements VideoRepository {
     'type': 'video',
     'page': page,
   });
+
+  /// Cuántos vídeos del feed se piden cada vez.
+  static const feedPageSize = 60;
+
+  @override
+  Future<Either<Failure, List<Video>>> feed(
+    String instanceUrl,
+    Session session, {
+    int page = 1,
+  }) async {
+    final dio = client(instanceUrl);
+    try {
+      final data = (await dio.get<Object?>(
+        '/api/v1/auth/feed',
+        queryParameters: {'max_results': feedPageSize, 'page': page},
+        options: authorization(session),
+      )).data;
+      if (data is! Map) {
+        return Either.left(const Failure(FailureCode.notInvidious));
+      }
+
+      // La instancia aparta en `notifications` los que la cuenta no ha visto,
+      // y ordena según sus preferencias: se juntan y se ordenan por fecha.
+      final seen = <String>{};
+      final videos = videosFromJson([
+        ...?data['notifications'] as List?,
+        ...?data['videos'] as List?,
+      ], instanceUrl).where((video) => seen.add(video.id)).toList();
+      DateTime date(Video video) => video.published ?? DateTime(0);
+      videos.sort((a, b) => date(b).compareTo(date(a)));
+
+      return Either.right(videos);
+    } on DioException catch (e) {
+      return Either.left(failureFromAuthorized(e));
+    } finally {
+      dio.close();
+    }
+  }
 
   @override
   Future<Either<Failure, VideoAvailability>> availability(
@@ -103,8 +142,10 @@ List<Video> videosFromJson(
         duration: Duration(seconds: item['lengthSeconds'] as int? ?? 0),
         thumbnail: _thumbnail(item['videoThumbnails'], instanceUrl),
         published: _date(item['published']),
+        views: item['viewCount'] as int?,
         live: item['liveNow'] == true,
         upcoming: item['isUpcoming'] == true,
+        partial: item['type'] == 'shortVideo',
         recorded:
             streams &&
             item['liveNow'] != true &&

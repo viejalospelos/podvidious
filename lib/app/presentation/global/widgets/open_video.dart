@@ -12,21 +12,32 @@ import 'package:podtube/app/presentation/global/utils/failure_message.dart';
 
 /// Qué pasa al pulsar un vídeo.
 void openVideo(BuildContext context, Video video) {
-  if (video.playable) {
-    // Reproducir y encolar llegan en el paso 8.
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(context.t.global.comingSoon)));
+  // Con duración y sin marcas, está subido.
+  if (!video.live && !video.upcoming && video.duration > Duration.zero) {
+    _play(context);
     return;
   }
-  showDialog<void>(context: context, builder: (_) => _UnavailableDialog(video));
+  showDialog<void>(
+    context: context,
+    builder: (_) =>
+        _UnavailableDialog(video, onAvailable: () => _play(context)),
+  );
 }
 
-/// Explica por qué un vídeo no se puede escuchar todavía.
+void _play(BuildContext context) {
+  // Reproducir y encolar llegan en el paso 8.
+  ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(context.t.global.comingSoon)));
+}
+
+/// Explica por qué un vídeo no se puede escuchar todavía. Si al consultar su
+/// ficha resulta que sí se puede, se cierra y sigue como cualquier otro.
 class _UnavailableDialog extends HookConsumerWidget {
-  const _UnavailableDialog(this.video);
+  const _UnavailableDialog(this.video, {required this.onAvailable});
 
   final Video video;
+  final VoidCallback onAvailable;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,6 +57,20 @@ class _UnavailableDialog extends HookConsumerWidget {
       return ref.read(videoRepositoryProvider).availability(url, video.id);
     });
     final result = useFuture(request).data;
+    final available =
+        result != null &&
+        result is Right<Failure, VideoAvailability> &&
+        result.value == VideoAvailability.available;
+
+    useEffect(() {
+      if (!available) return null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) return;
+        Navigator.of(context).pop();
+        onAvailable();
+      });
+      return null;
+    }, [available]);
 
     final reason = switch (result) {
       null => null,
@@ -54,14 +79,18 @@ class _UnavailableDialog extends HookConsumerWidget {
         VideoAvailability.live => t.global.reasonLive,
         VideoAvailability.upcoming => t.global.reasonUpcoming,
         VideoAvailability.processing => t.global.reasonProcessing,
-        // La lista estaba desfasada.
-        VideoAvailability.available => t.global.comingSoon,
+        VideoAvailability.available => null,
       },
     };
 
+    // Mientras se consulta no se sabe todavía si habrá algo que explicar.
+    if (reason == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
     return AlertDialog(
       title: Text(t.global.unavailableTitle),
-      content: reason == null ? const LinearProgressIndicator() : Text(reason),
+      content: Text(reason),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),

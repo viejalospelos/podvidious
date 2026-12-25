@@ -8,9 +8,11 @@ class Video {
     required this.duration,
     this.thumbnail,
     this.published,
+    this.views,
     this.live = false,
     this.upcoming = false,
     this.recorded = false,
+    this.partial = false,
   });
 
   final String id;
@@ -23,6 +25,9 @@ class Video {
   final String? thumbnail;
   final DateTime? published;
 
+  /// Visualizaciones según la instancia al pedir la lista.
+  final int? views;
+
   /// Directo en curso o estreno programado.
   final bool live;
   final bool upcoming;
@@ -30,7 +35,13 @@ class Video {
   /// Directo ya terminado.
   final bool recorded;
 
-  /// Solo se puede descargar lo que ya está subido entero. En los canales, lo
-  /// que está en directo o programado llega sin marcar, pero sin duración.
-  bool get playable => !live && !upcoming && duration > Duration.zero;
+  /// Viene de Novedades o Populares, que no siempre traen la duración ni
+  /// marcan los directos: la instancia los lee del RSS del canal.
+  final bool partial;
+
+  /// Seguro que todavía no se puede descargar. En los canales y el buscador, lo
+  /// que está en directo o programado puede llegar sin marcar, pero sin
+  /// duración; en una lista parcial eso no dice nada.
+  bool get unavailable =>
+      live || upcoming || (!partial && duration == Duration.zero);
 }

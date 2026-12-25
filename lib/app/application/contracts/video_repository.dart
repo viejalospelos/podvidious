@@ -1,10 +1,19 @@
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/application/models/video.dart';
 import 'package:podtube/app/application/models/video_availability.dart';
 
 abstract class VideoRepository {
   Future<Either<Failure, List<Video>>> popular(String instanceUrl);
+
+  /// Vídeos de los canales suscritos, del más reciente al más antiguo. Las
+  /// páginas empiezan en 1.
+  Future<Either<Failure, List<Video>>> feed(
+    String instanceUrl,
+    Session session, {
+    int page = 1,
+  });
 
   /// Consulta la ficha del vídeo para saber si se puede descargar.
   Future<Either<Failure, VideoAvailability>> availability(

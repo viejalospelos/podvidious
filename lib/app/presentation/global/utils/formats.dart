@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:podtube/app/generated/translations.g.dart';
 
 /// `1:02:03` o `4:05`.
@@ -22,4 +23,16 @@ String formatTimeAgo(Translations t, DateTime date, {DateTime? now}) {
   if (days >= 1) return ago.days(n: days);
   if (elapsed.inHours >= 1) return ago.hours(n: elapsed.inHours);
   return ago.minutes(n: elapsed.inMinutes < 1 ? 1 : elapsed.inMinutes);
+}
+
+/// `523`, `7K`, `2,1M`. Con un decimal solo por debajo de 10, y sin redondear
+/// hacia arriba, como YouTube.
+String formatCount(int count, String languageCode) {
+  if (count < 1000) return '$count';
+
+  final (unit, suffix) = count < 1000000 ? (1000, 'K') : (1000000, 'M');
+  final value = count < 10 * unit
+      ? (count * 10 ~/ unit) / 10
+      : (count ~/ unit).toDouble();
+  return '${NumberFormat('0.#', languageCode).format(value)}$suffix';
 }

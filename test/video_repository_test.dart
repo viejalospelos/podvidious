@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podtube/app/core/either/either.dart';
 import 'package:podtube/app/core/failure/failure.dart';
+import 'package:podtube/app/application/models/session.dart';
 import 'package:podtube/app/application/models/video_availability.dart';
 import 'package:podtube/app/generated/translations.g.dart';
 import 'package:podtube/app/infrastructure/gateways_imp/video_repository_impl.dart';
@@ -74,6 +75,51 @@ void main() {
       VideoAvailability.upcoming,
     );
     expect(await ask((500, {'error': 'otra cosa'})), isA<Failure>());
+  });
+
+  test('junta las dos listas del feed y las ordena por fecha', () async {
+    Map<String, Object> item(String id, int published) => {
+      'type': 'shortVideo',
+      'videoId': id,
+      'title': id,
+      'published': published,
+      'lengthSeconds': 0,
+    };
+    final adapter = RoutesAdapter({
+      '/api/v1/auth/feed': (
+        200,
+        {
+          'notifications': [item('b', 200)],
+          'videos': [item('c', 100), item('a', 300), item('b', 200)],
+        },
+      ),
+    });
+    const session = Session(token: 'tok', sessionId: 's', username: 'pepe');
+
+    final result = await repository(adapter).feed(url, session, page: 2);
+    final videos = (result as Right).value;
+
+    expect(videos.map((v) => v.id), ['a', 'b', 'c']);
+    expect(adapter.requests.single.queryParameters, {
+      'max_results': '60',
+      'page': '2',
+    });
+    expect(adapter.headers.single['Authorization'], 'Bearer tok');
+    // Sin duración, pero no por ello no disponible.
+    expect(videos.first.partial, isTrue);
+    expect(videos.first.unavailable, isFalse);
+  });
+
+  test('visualizaciones con K y M', () {
+    expect(formatCount(523, 'es'), '523');
+    expect(formatCount(1000, 'es'), '1K');
+    expect(formatCount(7047, 'es'), '7K');
+    expect(formatCount(7950, 'es'), '7,9K');
+    expect(formatCount(7950, 'en'), '7.9K');
+    expect(formatCount(45678, 'es'), '45K');
+    expect(formatCount(999999, 'es'), '999K');
+    expect(formatCount(2132146, 'es'), '2,1M');
+    expect(formatCount(1500000000, 'en'), '1500M');
   });
 
   test('duraciones', () {

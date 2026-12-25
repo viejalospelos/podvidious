@@ -125,6 +125,8 @@ Video video(
   bool live = false,
   bool upcoming = false,
   bool recorded = false,
+  bool partial = false,
+  int? views,
   Duration duration = const Duration(minutes: 62, seconds: 3),
 }) => Video(
   id: id,
@@ -133,13 +135,22 @@ Video video(
   authorId: 'UC',
   duration: duration,
   recorded: recorded,
+  partial: partial,
+  views: views,
   published: published,
   live: live,
   upcoming: upcoming,
 );
 
 class FakeVideoRepository implements VideoRepository {
-  FakeVideoRepository({this.popularVideos = const [], this.pages = const []});
+  FakeVideoRepository({
+    this.popularVideos = const [],
+    this.pages = const [],
+    this.feedPages = const [],
+  });
+
+  final List<List<Video>> feedPages;
+  final feedRequested = <int>[];
 
   List<Video> popularVideos;
   final List<List<Video>> pages;
@@ -155,6 +166,19 @@ class FakeVideoRepository implements VideoRepository {
   ) async {
     asked.add(videoId);
     return Either.right(reason);
+  }
+
+  @override
+  Future<Either<Failure, List<Video>>> feed(
+    String instanceUrl,
+    Session session, {
+    int page = 1,
+  }) async {
+    feedRequested.add(page);
+    if (error != null) return Either.left(Failure(error!));
+    return Either.right(
+      page <= feedPages.length ? feedPages[page - 1] : const [],
+    );
   }
 
   @override
