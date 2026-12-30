@@ -46,7 +46,9 @@ void main() {
 /// Todo lo que hace falta antes de enseñar la primera pantalla.
 Future<ProviderContainer> _initialize() async {
   final session = await AudioSession.instance;
-  await session.configure(const AudioSessionConfiguration.speech());
+  // `music` y no `speech`: así una notificación solo baja el volumen. Declarado
+  // como voz, Android no atenúa y el audio se corta.
+  await session.configure(const AudioSessionConfiguration.music());
 
   final database = AppDatabase();
   final settingsRepository = SettingsRepositoryImpl(database);
