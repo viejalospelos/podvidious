@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:podvidious/app/my_app.dart';
@@ -106,6 +107,42 @@ void main() {
 
     expect(find.text('Buscar vídeos'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('«atrás» sale de la app aunque otra pestaña tenga algo abierto', (
+    tester,
+  ) async {
+    var exits = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.pop') exits++;
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+
+    await pumpApp(tester, hasSession: false);
+    await tester.tap(find.byTooltip('Buscar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cola'));
+    await tester.pumpAndSettle();
+
+    await tester.binding.handlePopRoute();
+    expect(exits, 1);
+
+    // En su pestaña, «atrás» sigue cerrando lo abierto.
+    await tester.tap(find.text('Populares'));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Buscar vídeos'), findsNothing);
+    expect(exits, 1);
   });
 
   testWidgets('cambiar de pestaña', (tester) async {
