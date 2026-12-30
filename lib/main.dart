@@ -7,6 +7,7 @@ import 'package:app_links/app_links.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:podvidious/app/bootstrap.dart';
+import 'package:podvidious/app/presentation/global/utils/native_licenses.dart';
 import 'package:podvidious/app/presentation/modules/splash/views/splash_view.dart';
 import 'package:podvidious/app/providers.dart';
 import 'package:podvidious/app/generated/translations.g.dart';
@@ -20,6 +21,8 @@ import 'package:podvidious/app/infrastructure/services/audio/podvidious_audio_ha
 
 void main() {
   final binding = WidgetsFlutterBinding.ensureInitialized();
+
+  registerNativeLicenses();
 
   // Hasta que el icono esté cargado se sigue viendo la pantalla de Android: así
   // no hay un parpadeo en blanco entre las dos.

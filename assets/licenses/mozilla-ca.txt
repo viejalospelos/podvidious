@@ -1,0 +1,4 @@
+The list of root certificates (cacert.pem) comes from Mozilla and is distributed under the Mozilla Public License 2.0.
+
+License: https://www.mozilla.org/MPL/2.0/
+Source: https://curl.se/docs/caextract.html

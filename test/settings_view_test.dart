@@ -26,6 +26,17 @@ Future<void> tapOn(WidgetTester tester, String text) async {
 }
 
 void main() {
+  testWidgets('«Licencias» abre la página y «atrás» la cierra', (tester) async {
+    await pumpApp(tester);
+    await openSettings(tester);
+    await tapOn(tester, 'Licencias');
+
+    expect(find.byType(LicensePage), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(LicensePage), findsNothing);
+  });
+
   testWidgets('actualizar yt-dlp ofrece reiniciar', (tester) async {
     final engine = FakeDownloadEngine()
       ..updateResult = Either.right((updated: true, version: '2027.1.1'));

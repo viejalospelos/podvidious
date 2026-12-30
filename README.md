@@ -41,7 +41,7 @@ Signing in happens on your instance's own page in the browser. The app never see
 
 ### Requirements
 
-- Flutter 3.38.5 or later.
+- Flutter 3.38.5. Newer releases require newer Android build tools than this project uses yet.
 - Android SDK with NDK 28.2.13676358 and CMake 3.22.1.
 - Java 21.
 - Python 3.13 on the `PATH` (Chaquopy uses it at build time).
@@ -76,6 +76,20 @@ Release builds are currently signed with the debug key: set up your own signing 
 flutter test
 python3 -B -m unittest discover -s test/python
 ```
+
+## Third-party software
+
+| Component | Used for | License |
+|---|---|---|
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Downloading the audio | Unlicense |
+| [yt-dlp-ejs](https://github.com/yt-dlp/ejs) | Solving YouTube's JavaScript challenges (includes meriyah and astring) | Unlicense, ISC, MIT |
+| [QuickJS-NG](https://github.com/quickjs-ng/quickjs) | Running that JavaScript | MIT |
+| [Chaquopy](https://chaquo.com/chaquopy/) and [Python](https://www.python.org/) | Running yt-dlp on Android | MIT, PSF |
+| [Flutter](https://flutter.dev/) | The app | BSD-3-Clause |
+| [just_audio](https://pub.dev/packages/just_audio), [audio_service](https://pub.dev/packages/audio_service), [audio_session](https://pub.dev/packages/audio_session) | Playback | Apache-2.0, MIT |
+| [Riverpod](https://riverpod.dev/), [drift](https://drift.simonbinder.eu/), [dio](https://pub.dev/packages/dio), [go_router](https://pub.dev/packages/go_router), [slang](https://pub.dev/packages/slang) | State, storage, networking, routing, translations | MIT, BSD-3-Clause |
+
+The full list, with every license text, is in the app under **Settings → Licenses**.
 
 ## Disclaimer
 

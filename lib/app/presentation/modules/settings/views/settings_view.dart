@@ -5,6 +5,7 @@ import 'package:podvidious/app/presentation/modules/settings/views/widgets/appea
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/engine_card.dart';
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/instance_card.dart';
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/language_card.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/licenses_card.dart';
 import 'package:podvidious/app/presentation/modules/settings/views/widgets/session_card.dart';
 import 'package:podvidious/app/presentation/routes/app_tab.dart';
 
@@ -24,6 +25,7 @@ class SettingsView extends StatelessWidget {
           AppearanceCard(),
           LanguageCard(),
           EngineCard(),
+          LicensesCard(),
         ],
       ),
     );

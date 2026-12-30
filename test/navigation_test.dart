@@ -7,6 +7,7 @@ import 'package:podvidious/app/providers.dart';
 import 'package:podvidious/app/application/models/app_settings.dart';
 import 'package:podvidious/app/core/failure/failure.dart';
 import 'package:podvidious/app/generated/translations.g.dart';
+import 'package:podvidious/app/presentation/modules/settings/views/widgets/language_card.dart';
 import 'package:podvidious/app/application/models/session.dart';
 
 import 'fakes.dart';
@@ -221,7 +222,10 @@ void main() {
     await tester.pumpAndSettle();
 
     Future<void> choose(String language) async {
-      final row = find.widgetWithIcon(ListTile, Icons.chevron_right);
+      final row = find.descendant(
+        of: find.byType(LanguageCard),
+        matching: find.byType(ListTile),
+      );
       await tester.scrollUntilVisible(
         row,
         200,
@@ -256,7 +260,10 @@ void main() {
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
 
-    final row = find.widgetWithIcon(ListTile, Icons.chevron_right);
+    final row = find.descendant(
+      of: find.byType(LanguageCard),
+      matching: find.byType(ListTile),
+    );
     await tester.scrollUntilVisible(
       row,
       200,

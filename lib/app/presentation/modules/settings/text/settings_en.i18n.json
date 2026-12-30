@@ -29,5 +29,6 @@
   "themeSystem": "Automatic",
   "themeDark": "Dark",
   "themeLight": "Light",
+  "licenses": "Licenses",
   "seedColor": "Main colour"
 }
