@@ -25,6 +25,12 @@ Future<void> tapOn(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> confirmUpdate(WidgetTester tester) async {
+  await tapOn(tester, 'Actualizar');
+  await tester.tap(find.text('Descargar'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('«Licencias» abre la página y «atrás» la cierra', (tester) async {
     await pumpApp(tester);
@@ -43,12 +49,25 @@ void main() {
     await pumpApp(tester, engine: engine);
     await openSettings(tester);
 
-    await tapOn(tester, 'Actualizar');
+    await confirmUpdate(tester);
     expect(find.textContaining('2027.1.1 descargado'), findsOneWidget);
     expect(find.text('Pendiente: 2027.1.1'), findsOneWidget);
 
     await tapOn(tester, 'Reiniciar');
     expect(engine.restarts, 1);
+  });
+
+  testWidgets('sin confirmar no se descarga nada', (tester) async {
+    final engine = FakeDownloadEngine();
+    await pumpApp(tester, engine: engine);
+    await openSettings(tester);
+
+    await tapOn(tester, 'Actualizar');
+    expect(find.textContaining('pypi.org'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+
+    expect(engine.updates, 0);
   });
 
   testWidgets('si la actualización falla, lo explica', (tester) async {
@@ -59,7 +78,7 @@ void main() {
     await pumpApp(tester, engine: engine);
     await openSettings(tester);
 
-    await tapOn(tester, 'Actualizar');
+    await confirmUpdate(tester);
 
     expect(find.textContaining('yt-dlp-ejs'), findsOneWidget);
     expect(find.text('Reiniciar'), findsNothing);

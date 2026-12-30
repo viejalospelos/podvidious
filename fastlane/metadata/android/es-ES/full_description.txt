@@ -1,0 +1,21 @@
+Podvidious es un cliente de Invidious solo de audio, al estilo de una app de podcasts. Primero descarga el audio y después lo reproduce: no hay streaming ni vídeo.
+
+<b>Necesitas una instancia de Invidious.</b> Casi ninguna pública deja la API abierta, así que en la práctica hay que tener una propia o usar una que permita la API.
+
+<b>Funciones</b>
+
+<ul>
+<li>Populares, buscador y canales, sin cuenta.</li>
+<li>Con una cuenta en tu instancia: novedades de tus suscripciones, tus canales y tus listas.</li>
+<li>Cola que se puede reordenar, avanza sola y descarga en segundo plano el audio actual y el siguiente.</li>
+<li>Guardar la cola como lista.</li>
+<li>Reproducción en segundo plano, con controles en la notificación y en los auriculares.</li>
+<li>Calidad de audio baja, media o alta, y volumen original o nivelado.</li>
+<li>Tema claro u oscuro, en español o en inglés.</li>
+</ul>
+
+El audio lo descarga yt-dlp en el móvil directamente de YouTube, sin pasar por tu instancia.
+
+El inicio de sesión se hace en la página de tu instancia: la app no ve tu contraseña.
+
+Podvidious no tiene relación con YouTube, Google ni el proyecto Invidious. Descargar de YouTube puede ir contra sus condiciones de uso; el uso que hagas es responsabilidad tuya.

@@ -17,7 +17,28 @@ class EngineCard extends ConsumerWidget {
     final versions = state.versions;
     final pending = versions?.pending;
 
+    // La actualización baja código y la app lo ejecuta: se dice y se pide
+    // permiso antes (lo exige F-Droid).
     Future<void> update() async {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(t.settings.updateTitle),
+          content: Text(t.settings.updateBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialog).pop(false),
+              child: Text(t.global.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialog).pop(true),
+              child: Text(t.settings.download),
+            ),
+          ],
+        ),
+      );
+      if (!(confirmed ?? false)) return;
+
       final result = await controller.update();
       if (!context.mounted) return;
       final message = switch (result) {

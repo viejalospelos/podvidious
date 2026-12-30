@@ -132,10 +132,12 @@ class FakeDownloadEngine implements DownloadEngine {
     (updated: false, version: '2026.1.1'),
   );
   String? pending;
+  int updates = 0;
   int restarts = 0;
 
   @override
   Future<Either<Failure, ({bool updated, String version})>> update() async {
+    updates++;
     if (updateResult case Right(value: (updated: true, :final version))) {
       pending = version;
     }

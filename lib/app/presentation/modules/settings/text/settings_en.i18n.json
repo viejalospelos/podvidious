@@ -30,5 +30,8 @@
   "themeDark": "Dark",
   "themeLight": "Light",
   "licenses": "Licenses",
+  "updateTitle": "Update yt-dlp",
+  "updateBody": "The latest version will be looked up on pypi.org and downloaded if it is new. The app will run that code.",
+  "download": "Download",
   "seedColor": "Main colour"
 }
